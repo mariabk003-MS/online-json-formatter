@@ -13,8 +13,9 @@ import { PAGES } from './pages.js'
 import { inject } from '@vercel/analytics'
 
 // Counts page visits with Vercel Web Analytics: no cookies, and no JSON or
-// other text you type is ever sent. Turn it on in the Vercel dashboard.
-inject()
+// other text you type is ever sent. It only works on Vercel's own address, so
+// on other hosting (Hostinger) it stays off instead of loading a missing script.
+if (window.location.hostname.endsWith('.vercel.app')) inject()
 
 // Each page's HTML is already written at build time (for Google and other
 // search engines). Here we load only the code for the current page, then
