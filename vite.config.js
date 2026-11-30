@@ -24,6 +24,7 @@ export default defineConfig({
         jsonToExcel: fileURLToPath(new URL('./convert-json-to-excel.html', import.meta.url)),
         jsonCompare: fileURLToPath(new URL('./json-compare.html', import.meta.url)),
         jsonSorter: fileURLToPath(new URL('./json-sorter.html', import.meta.url)),
+        jsonFlatten: fileURLToPath(new URL('./json-flatten.html', import.meta.url)),
         jsonToTypescript: fileURLToPath(new URL('./json-to-typescript.html', import.meta.url)),
         jsonToZod: fileURLToPath(new URL('./json-to-zod.html', import.meta.url)),
         xmlFormatter: fileURLToPath(new URL('./xml-formatter.html', import.meta.url)),

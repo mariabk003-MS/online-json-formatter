@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JSON Flatten and Unflatten Online - Dot Notation Keys</title>
+    <meta name="description" content="Flatten nested JSON into dot-notation keys like user.address.city, or unflatten them back. Choose the separator and array style. Free and private." />
+    <link rel="canonical" href="https://online-json-formatter-ten.vercel.app/json-flatten" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Online JSON Formatter" />
+    <meta property="og:title" content="JSON Flatten and Unflatten Online - Dot Notation Keys" />
+    <meta property="og:description" content="Flatten nested JSON into dot-notation keys like user.address.city, or unflatten them back. Choose the separator and array style. Free and private." />
+    <meta property="og:url" content="https://online-json-formatter-ten.vercel.app/json-flatten" />
+    <meta property="og:image" content="https://online-json-formatter-ten.vercel.app/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OnlineJSON – 45+ free JSON tools in your browser" />
+    <meta name="twitter:image" content="https://online-json-formatter-ten.vercel.app/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSON Flatten and Unflatten Online - Dot Notation Keys" />
+    <meta name="twitter:description" content="Flatten nested JSON into dot-notation keys like user.address.city, or unflatten them back. Choose the separator and array style. Free and private." />
+
+    <!-- Structured data for Google -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "dateModified": "2026-11-30",
+      "name": "JSON Flatten and Unflatten",
+      "url": "https://online-json-formatter-ten.vercel.app/json-flatten",
+      "description": "Flatten nested JSON into dot-notation keys like user.address.city, or unflatten them back. Choose the separator and array style. Free and private.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I flatten nested JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the JSON and click Flatten. Every value gets one key that spells out its path, such as user.address.city, so the result has a single level. You can pick the separator and how arrays are written."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I unflatten dot-notation keys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste a flat object such as {\"user.name\": \"Emily\"} and click Unflatten. The keys are split at the separator and rebuilt into nested objects; numeric parts like items.0 become arrays unless you turn that off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does flattening lose any data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Empty objects and lists are kept, so flattening and unflattening return the same JSON. Only keys that already contain the separator cannot be split back exactly, and the tool tells you when that happens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my JSON uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Flattening and unflattening run in your browser and your data never leaves your device."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://online-json-formatter-ten.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "JSON Flatten and Unflatten",
+          "item": "https://online-json-formatter-ten.vercel.app/json-flatten"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+
+  <body>
+    <main id="root"></main>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -120,7 +120,8 @@ function JsonSorter() {
           sorting never changes what the data means. Array order is different:
           <code> [1, 2, 3]</code> and <code>[3, 2, 1]</code> are different values, which
           is why arrays keep their order unless you turn on sorting for simple
-          arrays.
+          arrays. Need one level of keys instead of nesting? Use
+          <a href="/json-flatten"> JSON Flatten</a>.
         </p>
         <Code label="Sort keys in code">{`json.dumps(data, sort_keys=True, indent=2)   # Python, every level
 jq -S . data.json                            # command line, every level`}</Code>

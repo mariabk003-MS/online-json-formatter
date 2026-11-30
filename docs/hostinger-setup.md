@@ -44,4 +44,8 @@ push to `main` builds and uploads the site automatically.
    once: it checks clean URLs, the 404 page, sitemap, feed, headers, caching and
    the HTTPS / www redirects.
 4. Add the domain in Google Search Console and Bing Webmaster Tools, submit
-   `sitemap.xml` and `feed.xml`, and run `npm run indexnow`.
+   `sitemap.xml` and `feed.xml`, and run `npm.cmd run indexnow -- --all` (all pages once, for the new domain).
+5. Google had indexed pages on the vercel.app address, so in the OLD property use
+   Search Console → Settings → **Change of address** to point it at the new domain
+   (needs the 301 redirect from step 1 to be live). Bing has the same tool under
+   Site Move.

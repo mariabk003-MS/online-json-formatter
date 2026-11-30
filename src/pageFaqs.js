@@ -50,6 +50,12 @@ export const FAQS = {
     ['What if the JSON cannot be repaired?', 'The tool shows the line and column where the problem is and highlights it, so you can fix the rest by hand.'],
     ['Is my JSON sent to a server?', 'No. The repair runs in your browser. Your JSON stays on your device.'],
   ],
+  'json-flatten': [
+    ["How do I flatten nested JSON?", "Paste the JSON and click Flatten. Every value gets one key that spells out its path, such as user.address.city, so the result has a single level. You can pick the separator and how arrays are written."],
+    ["How do I unflatten dot-notation keys?", "Paste a flat object such as {\"user.name\": \"Emily\"} and click Unflatten. The keys are split at the separator and rebuilt into nested objects; numeric parts like items.0 become arrays unless you turn that off."],
+    ["Does flattening lose any data?", "No. Empty objects and lists are kept, so flattening and unflattening return the same JSON. Only keys that already contain the separator cannot be split back exactly, and the tool tells you when that happens."],
+    ["Is my JSON uploaded?", "No. Flattening and unflattening run in your browser and your data never leaves your device."],
+  ],
   'json-sorter': [
     ["What does a JSON sorter do?", "It puts the keys of every JSON object in alphabetical order, from A to Z or Z to A, at every level. The values stay the same."],
     ["Why sort JSON keys?", "Sorted keys make JSON easier to read, easier to compare in Git or a diff tool, and make it simple to spot missing or duplicate fields."],

@@ -68,6 +68,7 @@ export const TOOL_GROUPS = [
       { href: '/json-minifier', label: 'JSON Minifier', text: 'Remove spaces to make JSON smaller.' },
       { href: '/json-repair', label: 'JSON Repair', text: 'Fix broken JSON automatically.' },
       { href: '/json-sorter', label: 'JSON Sorter', text: 'Sort JSON keys from A to Z.' },
+      { href: '/json-flatten', label: 'JSON Flatten / Unflatten', text: 'Turn nested JSON into dot keys, or back.' },
       { href: '/xml-formatter', label: 'XML Formatter', text: 'Beautify, validate or minify XML.' },
       { href: '/yaml-formatter', label: 'YAML Formatter', text: 'Validate and beautify YAML.' },
       { href: '/json5-formatter', label: 'JSON5 / JSONC Formatter', text: 'Format JSON with comments and keep them.' },

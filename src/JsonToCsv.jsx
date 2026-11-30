@@ -368,7 +368,9 @@ function JsonToCsv() {
           Nested objects are flattened using dot notation. For example,
           {' '}<code>{'{"contact": {"email": "a@b.com"}}'}</code> becomes a
           column named <code>contact.email</code>. Arrays inside a value are
-          kept as JSON text in a single cell.
+          kept as JSON text in a single cell. To flatten JSON without making a
+          CSV, or to rebuild nested JSON from dotted keys, use
+          <a href="/json-flatten"> JSON Flatten / Unflatten</a>.
         </p>
 
         <h3>Why would I use a semicolon separator?</h3>

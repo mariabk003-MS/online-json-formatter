@@ -19,6 +19,7 @@ export const PAGES = {
   '/convert-json-to-excel': () => import('./JsonToExcelGuide.jsx'),
   '/json-compare': () => import('./JsonCompare.jsx'),
   '/json-sorter': () => import('./JsonSorter.jsx'),
+  '/json-flatten': () => import('./JsonFlatten.jsx'),
   '/json-to-typescript': () => import('./JsonToTypescript.jsx'),
   '/json-to-zod': () => import('./JsonToZod.jsx'),
   '/xml-formatter': () => import('./XmlFormatter.jsx'),

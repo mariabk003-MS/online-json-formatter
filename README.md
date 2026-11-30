@@ -86,6 +86,7 @@
 | [JSON Minifier](https://online-json-formatter-ten.vercel.app/json-minifier) | Remove spaces to make JSON smaller. |
 | [JSON Repair](https://online-json-formatter-ten.vercel.app/json-repair) | Fix broken JSON automatically. |
 | [JSON Sorter](https://online-json-formatter-ten.vercel.app/json-sorter) | Sort JSON keys from A to Z. |
+| [JSON Flatten / Unflatten](https://online-json-formatter-ten.vercel.app/json-flatten) | Turn nested JSON into dot keys, or back. |
 | [XML Formatter](https://online-json-formatter-ten.vercel.app/xml-formatter) | Beautify, validate or minify XML. |
 | [YAML Formatter](https://online-json-formatter-ten.vercel.app/yaml-formatter) | Validate and beautify YAML. |
 | [JSON5 / JSONC Formatter](https://online-json-formatter-ten.vercel.app/json5-formatter) | Format JSON with comments and keep them. |

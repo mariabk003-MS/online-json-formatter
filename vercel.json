@@ -247,6 +247,10 @@
       "destination": "/json-in-typescript.html"
     },
     {
+      "source": "/json-flatten",
+      "destination": "/json-flatten.html"
+    },
+    {
       "source": "/json-path",
       "destination": "/json-path.html"
     },
