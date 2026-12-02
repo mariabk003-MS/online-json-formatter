@@ -39,7 +39,8 @@ ${datasets}
 
 `
 
-let readme = readFileSync('README.md', 'utf8')
+// Windows checkouts may have CRLF line endings; work with LF (Git stores LF).
+let readme = readFileSync('README.md', 'utf8').replace(/\r\n/g, '\n')
 const start = readme.indexOf('## Tools\n')
 const end = readme.indexOf('## Built with')
 if (start < 0 || end < 0) throw new Error('README sections not found')

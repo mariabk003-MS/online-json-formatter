@@ -109,6 +109,7 @@ function JsonMinifier() {
           <li><strong>Minify</strong> JSON that is sent over the network, stored in a database or cache, embedded in a web page, or saved in large numbers of files.</li>
           <li><strong>Keep it formatted</strong> in files people read and edit, such as config files in a Git repository, so changes are easy to review.</li>
           <li>Servers usually also compress responses with gzip or Brotli. Minifying and compressing together give the smallest result. See both sizes with the <a href="/json-size-calculator">JSON Size Calculator</a>.</li>
+          <li><strong>Sending JSON to ChatGPT or Claude?</strong> <a href="/json-to-toon">JSON to TOON</a> often makes lists of records even smaller than minified JSON, so the prompt uses fewer tokens.</li>
         </ul>
 
         <h2>Minify JSON in Code</h2>

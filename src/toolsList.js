@@ -26,6 +26,8 @@ export const TOOL_GROUPS = [
       { href: '/yaml-to-json', label: 'YAML to JSON', text: 'Convert YAML config files into JSON.' },
       { href: '/json-to-toml', label: 'JSON to TOML', text: 'Turn JSON into a TOML config file.' },
       { href: '/toml-to-json', label: 'TOML to JSON', text: 'Convert TOML config files into JSON.' },
+      { href: '/json-to-toon', label: 'JSON to TOON', text: 'Shrink JSON for LLM prompts with fewer tokens.' },
+      { href: '/toon-to-json', label: 'TOON to JSON', text: 'Turn TOON from an LLM back into JSON.' },
       { href: '/json-to-sql', label: 'JSON to SQL', text: 'Create CREATE TABLE and INSERT statements.' },
       { href: '/sql-to-json', label: 'SQL to JSON', text: 'Turn SQL INSERT statements into JSON.' },
     ],

@@ -123,6 +123,7 @@ export function MoreMenu({ items, label, title = 'More actions', disabled = fals
 const OPEN_IN_TARGETS = [
   '/', '/json-viewer', '/json-editor', '/json-validator', '/json-compare', '/json-to-csv', '/json-to-excel',
   '/json-to-html-table', '/json-to-markdown-table', '/json-to-typescript', '/json-to-python', '/json-schema-generator', '/json-path',
+  '/json-to-toon',
 ]
 const TOOL_LABELS = new Map(TOOL_GROUPS.flatMap((group) => group.tools).map((tool) => [tool.href, tool.label]))
 

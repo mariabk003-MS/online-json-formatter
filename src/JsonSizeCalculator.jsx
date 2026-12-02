@@ -145,6 +145,7 @@ function JsonSizeCalculator() {
           <li><strong>Remove unused fields</strong> from API responses, or let clients choose the fields they need.</li>
           <li><strong>Shorten repeated data:</strong> send IDs instead of full nested objects when the client already has them.</li>
           <li><strong>Paginate</strong> long lists instead of sending everything at once.</li>
+          <li><strong>For LLM prompts</strong>, convert the data with <a href="/json-to-toon">JSON to TOON</a> to cut the token count.</li>
         </ul>
         <p>
           To find which part of your data is the biggest, open it in the

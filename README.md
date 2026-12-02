@@ -44,6 +44,8 @@
 | [YAML to JSON](https://onlinejsonhub.com/yaml-to-json) | Convert YAML config files into JSON. |
 | [JSON to TOML](https://onlinejsonhub.com/json-to-toml) | Turn JSON into a TOML config file. |
 | [TOML to JSON](https://onlinejsonhub.com/toml-to-json) | Convert TOML config files into JSON. |
+| [JSON to TOON](https://onlinejsonhub.com/json-to-toon) | Shrink JSON for LLM prompts with fewer tokens. |
+| [TOON to JSON](https://onlinejsonhub.com/toon-to-json) | Turn TOON from an LLM back into JSON. |
 | [JSON to SQL](https://onlinejsonhub.com/json-to-sql) | Create CREATE TABLE and INSERT statements. |
 | [SQL to JSON](https://onlinejsonhub.com/sql-to-json) | Turn SQL INSERT statements into JSON. |
 

@@ -264,6 +264,14 @@
       "destination": "/json-flatten.html"
     },
     {
+      "source": "/json-to-toon",
+      "destination": "/json-to-toon.html"
+    },
+    {
+      "source": "/toon-to-json",
+      "destination": "/toon-to-json.html"
+    },
+    {
       "source": "/json-path",
       "destination": "/json-path.html"
     },

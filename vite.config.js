@@ -38,6 +38,8 @@ export default defineConfig({
         yamlToJson: fileURLToPath(new URL('./yaml-to-json.html', import.meta.url)),
         jsonToToml: fileURLToPath(new URL('./json-to-toml.html', import.meta.url)),
         tomlToJson: fileURLToPath(new URL('./toml-to-json.html', import.meta.url)),
+        jsonToToon: fileURLToPath(new URL('./json-to-toon.html', import.meta.url)),
+        toonToJson: fileURLToPath(new URL('./toon-to-json.html', import.meta.url)),
         jsonEscape: fileURLToPath(new URL('./json-escape.html', import.meta.url)),
         jsonMinifier: fileURLToPath(new URL('./json-minifier.html', import.meta.url)),
         jsonRepair: fileURLToPath(new URL('./json-repair.html', import.meta.url)),

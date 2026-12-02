@@ -62,6 +62,18 @@ export const FAQS = {
     ["Are arrays sorted too?", "Array order is kept by default, because order matters in arrays. You can turn on the option to also sort simple arrays of text or numbers."],
     ["Is my JSON uploaded?", "No. Sorting happens in your browser and your data never leaves your device."],
   ],
+  'json-to-toon': [
+    ["What is TOON?", "TOON (Token-Oriented Object Notation) is a compact, readable format for the same data as JSON. It lists the keys of an array of objects once, like a table header, so the data uses fewer tokens when you send it to an LLM such as ChatGPT, Claude or Gemini."],
+    ["How much smaller is TOON than JSON?", "It depends on the data. For lists of records with the same keys it is often 30 to 60 percent smaller than formatted JSON. For deeply nested data with different keys the saving is smaller. The tool shows the exact character count and an estimated token count for your JSON."],
+    ["Can I convert TOON back to JSON?", "Yes. Use the TOON to JSON converter. TOON keeps every value and type, so converting back gives the same JSON data."],
+    ["Is my JSON uploaded?", "No. The conversion runs in your browser and your data never leaves your device."],
+  ],
+  'toon-to-json': [
+    ["How do I convert TOON to JSON?", "Paste your TOON and click Convert to JSON. Tables like users[2]{id,name}: become arrays of objects, indented lines become nested objects, and you can copy or download the JSON."],
+    ["Why do I get Expected 3 tabular rows, but got 2?", "The [N] in an array header must match the number of rows. An LLM sometimes shortens a list without changing the count. Fix the number, or turn off Strict length check to accept the rows that are there."],
+    ["Does it support tab and pipe delimiters?", "Yes. The delimiter is read from each array header, so TOON written with commas, tabs or pipes all converts without any setting."],
+    ["Is my data uploaded?", "No. The conversion runs in your browser and your data never leaves your device."],
+  ],
   'json-to-zod': [
     ["How do I create a Zod schema from JSON?", "Paste an example of your JSON, such as an API response, choose Zod 4 or Zod 3 and click Generate Zod. You get one schema per object, z.infer TypeScript types, and optional and nullable fields marked for you."],
     ["Does it support Zod 4?", "Yes. Zod 4 output uses the new top-level checks such as z.email(), z.url(), z.uuid() and z.iso.datetime(). Choose Zod 3 to get z.string().email() and the other older forms."],
