@@ -41,6 +41,8 @@ const lines = [
   '  # /page.html → /page and /index.html → / (one address per page)',
   '  RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?] [NC]',
   '  RewriteRule ^index\\.html$ / [R=301,L]',
+  '  # (search engine verification files like google1234abcd.html must load as they are)',
+  '  RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\\.html$ [NC]',
   '  RewriteCond %{THE_REQUEST} \\s/([^.?\\s]+)\\.html[\\s?] [NC]',
   '  RewriteRule ^ /%1 [R=301,L]',
   '',
