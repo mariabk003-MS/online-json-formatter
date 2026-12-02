@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { TOOL_GROUPS, GUIDES, DATASETS } from '../src/toolsList.js'
 
-const SITE = 'https://online-json-formatter-ten.vercel.app'
+const SITE = 'https://onlinejsonhub.com'
 const url = (href) => SITE + href
 const cell = (text) => text.replace(/\|/g, '\\|')
 

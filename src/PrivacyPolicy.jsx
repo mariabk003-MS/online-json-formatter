@@ -21,7 +21,7 @@ function PrivacyPolicy() {
     if (canonical) {
       canonical.setAttribute(
         'href',
-        'https://online-json-formatter-ten.vercel.app/privacy-policy'
+        'https://onlinejsonhub.com/privacy-policy'
       )
     }
 
@@ -37,7 +37,7 @@ function PrivacyPolicy() {
       <NavBar />
       <main className="privacy-policy">
         <h1>Privacy Policy</h1>
-        <p>Last updated: November 9, 2026</p>
+        <p>Last updated: December 2, 2026</p>
 
         <h2>Your Privacy Matters</h2>
         <p>
@@ -63,16 +63,17 @@ function PrivacyPolicy() {
 
         <h2>Cookies and Analytics</h2>
         <p>
-          We use Vercel Web Analytics to count page visits, so we can see
-          which tools are popular and improve the site. It does not use
-          cookies and does not identify you personally. It records
-          anonymous information such as the page visited, the referring
-          website, the country, and the browser and device type.
+          We do not use cookies, advertising trackers or third-party
+          analytics scripts on this website. To see which pages are visited,
+          we use the anonymous statistics our hosting provider and search
+          engines (such as Google Search Console and Bing Webmaster Tools)
+          provide, for example page views, countries and the search terms
+          that led to the site. They do not identify you personally.
         </p>
         <p>
           The JSON, CSV, XML, YAML or other text you type, paste or upload
-          into our tools is never sent to Vercel Analytics or to any other
-          service. It stays in your browser.
+          into our tools is never sent to us or to any other service. It
+          stays in your browser.
         </p>
         <p>
           We only store one small setting in your browser: your light or
@@ -82,17 +83,18 @@ function PrivacyPolicy() {
 
         <h2>Third-Party Services</h2>
         <p>
-          This website is hosted by Vercel. Its infrastructure may process
-          technical information needed to deliver the website. Please review
-          Vercel's privacy policy for details.
+          This website is hosted by Hostinger. Like every web host, its
+          servers process technical information needed to deliver the
+          website, such as your IP address and browser type in server logs.
+          Please review Hostinger's privacy policy for details.
         </p>
         <p>
           <a
-            href="https://vercel.com/legal/privacy-policy"
+            href="https://www.hostinger.com/legal/privacy-policy"
             target="_blank"
             rel="noreferrer"
           >
-            Vercel Privacy Policy
+            Hostinger Privacy Policy
           </a>
         </p>
 

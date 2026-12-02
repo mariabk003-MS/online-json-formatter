@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const host = 'online-json-formatter-ten.vercel.app'
+const host = 'onlinejsonhub.com'
 
 const keyFile = readdirSync(`${root}public`).find((name) => /^[a-f0-9]{32}\.txt$/.test(name))
 if (!keyFile) throw new Error('No IndexNow key file (32 hex characters + .txt) found in public/')

@@ -10,8 +10,11 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const vercel = JSON.parse(readFileSync(`${root}vercel.json`, 'utf8'))
 
 const quote = (value) => `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
-const global = vercel.headers.find((rule) => rule.source === '/(.*)')?.headers || []
-const perFile = vercel.headers.filter((rule) => rule.source !== '/(.*)')
+// Rules with "has" (e.g. noindex only on the old vercel.app host) are Vercel-only
+// and are never copied to other hosting.
+const plain = vercel.headers.filter((rule) => !rule.has)
+const global = plain.find((rule) => rule.source === '/(.*)')?.headers || []
+const perFile = plain.filter((rule) => rule.source !== '/(.*)')
 
 // Rewrites that are not the plain "/x → /x.html" pattern get their own rule.
 const special = vercel.rewrites.filter((r) => r.destination !== `${r.source}.html`)

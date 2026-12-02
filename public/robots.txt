@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://online-json-formatter-ten.vercel.app/sitemap.xml
+Sitemap: https://onlinejsonhub.com/sitemap.xml

@@ -38,7 +38,7 @@ console.log(`Prerendered ${count} pages.`)
 // llms.txt (https://llmstxt.org): a short Markdown map of the site for AI assistants.
 // Built from the same lists as the menu, with each page's own meta description.
 const { TOOL_GROUPS, GUIDES, DATASETS } = await import(pathToFileURL(`${root}src/toolsList.js`).href)
-const site = 'https://online-json-formatter-ten.vercel.app'
+const site = 'https://onlinejsonhub.com'
 const describe = (href) => {
   const html = readFileSync(`${root}dist/${href === '/' ? 'index' : href.slice(1)}.html`, 'utf8')
   const match = html.match(/name="description"\s+content="([^"]*)"/)

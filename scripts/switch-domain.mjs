@@ -25,7 +25,8 @@ if (host === OLD) {
 }
 
 const TEXT = /\.(html|jsx?|mjs|json|xml|txt|md|css)$/i
-const SKIP = new Set(['package-lock.json', 'scripts/switch-domain.mjs'])
+// vercel.json keeps the old host on purpose (the noindex and redirect rules for it).
+const SKIP = new Set(['package-lock.json', 'scripts/switch-domain.mjs', 'vercel.json'])
 const files = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' })
   .split('\n')
   .filter((f) => f && TEXT.test(f) && !SKIP.has(f))
