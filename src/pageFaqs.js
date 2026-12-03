@@ -74,6 +74,12 @@ export const FAQS = {
     ["Does it support tab and pipe delimiters?", "Yes. The delimiter is read from each array header, so TOON written with commas, tabs or pipes all converts without any setting."],
     ["Is my data uploaded?", "No. The conversion runs in your browser and your data never leaves your device."],
   ],
+  'json-generator': [
+    ["How do I generate random JSON data?", "Write a JSON template with placeholders such as {{fullName}}, {{email}} or {{int(1, 100)}}, enter how many records you need and click Generate JSON. Each click gives new random values."],
+    ["Can I generate nested objects and arrays?", "Yes. Nested objects are filled too, and an array that starts with {{repeat(n)}} or {{repeat(min, max)}} repeats the item after it, so you can create lists of any length."],
+    ["Is the generated data real?", "No. Names, emails, phone numbers and companies are made up. Emails use example domains and phone numbers use the fictional 555 range, so the data is safe to use in tests."],
+    ["Is my template uploaded?", "No. The data is generated in your browser and nothing leaves your device."],
+  ],
   'json-to-zod': [
     ["How do I create a Zod schema from JSON?", "Paste an example of your JSON, such as an API response, choose Zod 4 or Zod 3 and click Generate Zod. You get one schema per object, z.infer TypeScript types, and optional and nullable fields marked for you."],
     ["Does it support Zod 4?", "Yes. Zod 4 output uses the new top-level checks such as z.email(), z.url(), z.uuid() and z.iso.datetime(). Choose Zod 3 to get z.string().email() and the other older forms."],

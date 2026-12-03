@@ -48,6 +48,7 @@ export default defineConfig({
         jsonToExcelTool: fileURLToPath(new URL('./json-to-excel.html', import.meta.url)),
         jsonSchemaValidator: fileURLToPath(new URL('./json-schema-validator.html', import.meta.url)),
         jsonSchemaGenerator: fileURLToPath(new URL('./json-schema-generator.html', import.meta.url)),
+        jsonGenerator: fileURLToPath(new URL('./json-generator.html', import.meta.url)),
         jsonToSql: fileURLToPath(new URL('./json-to-sql.html', import.meta.url)),
         sqlToJson: fileURLToPath(new URL('./sql-to-json.html', import.meta.url)),
         jsonToPython: fileURLToPath(new URL('./json-to-python.html', import.meta.url)),

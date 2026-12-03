@@ -132,6 +132,7 @@ function DatasetsLibrary() {
           <li>Click Copy to put the JSON on your clipboard, or Download to save the .json file.</li>
           <li>Click Open to explore it in the JSON Formatter as code, a tree or a graph.</li>
           <li>Convert it with our tools, for example <a href="/json-to-csv">JSON to CSV</a>, <a href="/json-to-excel">JSON to Excel</a> or <a href="/json-to-typescript">JSON to TypeScript</a>.</li>
+          <li>Need data in your own shape? Make it with the <a href="/json-generator">JSON Generator</a>.</li>
         </ol>
 
         <FaqSection faqs={FAQS.datasets} />

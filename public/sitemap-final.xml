@@ -90,7 +90,7 @@
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-typescript</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-03</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/xml-formatter</loc>
@@ -126,7 +126,7 @@
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-schema-generator</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-03</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-sql</loc>
@@ -194,7 +194,7 @@
 </url>
 <url>
 <loc>https://onlinejsonhub.com/datasets</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-03</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/unexpected-token-in-json</loc>
@@ -315,6 +315,10 @@
 <url>
 <loc>https://onlinejsonhub.com/toon-to-json</loc>
 <lastmod>2026-12-02</lastmod>
+</url>
+<url>
+<loc>https://onlinejsonhub.com/json-generator</loc>
+<lastmod>2026-12-03</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-zod</loc>

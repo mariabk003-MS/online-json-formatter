@@ -123,7 +123,7 @@ function JsonSchemaGenerator() {
           <li><strong>API validation:</strong> reject requests with missing or wrong fields before they reach your code.</li>
           <li><strong>Documentation:</strong> OpenAPI specs describe request and response bodies with JSON Schema.</li>
           <li><strong>Editor help:</strong> VS Code uses schemas to autocomplete and check config files like package.json.</li>
-          <li><strong>Forms and tests:</strong> generate forms or test data from one shared definition.</li>
+          <li><strong>Forms and tests:</strong> generate forms or test data from one shared definition. For quick random test data, try the <a href="/json-generator">JSON Generator</a>.</li>
         </ul>
 
         <FaqSection faqs={FAQS['json-schema-generator']} />

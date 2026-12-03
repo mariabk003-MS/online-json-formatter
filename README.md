@@ -2,9 +2,9 @@
 
 **Live site: [onlinejsonhub.com](https://onlinejsonhub.com/)**
 
-45+ free JSON tools that run entirely in your browser: format, validate, repair, compare and convert JSON. No uploads, no sign-up, no ads in the way.
+50+ free JSON tools that run entirely in your browser: format, validate, repair, compare and convert JSON. No uploads, no sign-up, no ads in the way.
 
-![Online JSON Formatter: 45+ free JSON tools in your browser](docs/cover.png)
+![Online JSON Formatter: 50+ free JSON tools in your browser](docs/cover.png)
 
 ## Why use it
 
@@ -65,6 +65,7 @@
 | [JSON to Rust](https://onlinejsonhub.com/json-to-rust) | Generate Rust structs for serde. |
 | [JSON to PHP](https://onlinejsonhub.com/json-to-php) | Convert JSON to a PHP array or classes. |
 | [JSON Schema Generator](https://onlinejsonhub.com/json-schema-generator) | Create a JSON Schema from an example. |
+| [JSON Generator](https://onlinejsonhub.com/json-generator) | Create fake JSON test data from a template. |
 
 ### Check & query
 

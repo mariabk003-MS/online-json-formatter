@@ -43,6 +43,7 @@ export const PAGES = {
   '/json-to-excel': () => import('./JsonToExcel.jsx'),
   '/json-schema-validator': () => import('./JsonSchemaValidator.jsx'),
   '/json-schema-generator': () => import('./JsonSchemaGenerator.jsx'),
+  '/json-generator': () => import('./JsonGenerator.jsx'),
   '/json-to-sql': () => import('./JsonToSql.jsx'),
   '/sql-to-json': () => import('./SqlToJson.jsx'),
   '/json-to-python': () => import('./JsonToPython.jsx'),

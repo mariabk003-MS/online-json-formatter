@@ -272,6 +272,10 @@
       "destination": "/toon-to-json.html"
     },
     {
+      "source": "/json-generator",
+      "destination": "/json-generator.html"
+    },
+    {
       "source": "/json-path",
       "destination": "/json-path.html"
     },

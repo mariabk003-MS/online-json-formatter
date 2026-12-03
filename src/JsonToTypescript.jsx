@@ -210,6 +210,7 @@ export interface Order {
           <li><strong>Check null values.</strong> A field that is <code>null</code> in your sample becomes <code>null</code>. If it can also be a string, change it to <code>string | null</code>.</li>
           <li><strong>Types are not checked at runtime.</strong> TypeScript types disappear after compiling. To validate real API data, use a JSON Schema with the <a href="/json-schema-generator">JSON Schema Generator</a> and <a href="/json-schema-validator">JSON Schema Validator</a>, or create a Zod schema with <a href="/json-to-zod">JSON to Zod</a>.</li>
           <li><strong>Typing JSON.parse and fetch results:</strong> see <a href="/json-in-typescript">JSON in TypeScript</a> for why <code>as User</code> is unsafe and what to use instead.</li>
+          <li><strong>Need sample data for your types?</strong> Create realistic mock records with the <a href="/json-generator">JSON Generator</a>.</li>
         </ul>
 
         <h2>Interface or Type?</h2>
