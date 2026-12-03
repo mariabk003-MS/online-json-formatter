@@ -163,8 +163,8 @@ echo $order->customer->name;   // James O'Brien`}</Code>
         </ul>
         <p>
           Your JSON never leaves your browser. Need another language? Try
-          <a href="/json-to-typescript"> JSON to TypeScript</a>, <a href="/json-to-java">JSON to Java</a> or
-          <a href="/json-to-python"> JSON to Python</a>.
+          <a href="/json-to-typescript"> JSON to TypeScript</a>, <a href="/json-to-java">JSON to Java</a>,
+          <a href="/json-to-ruby"> JSON to Ruby</a> or <a href="/json-to-python">JSON to Python</a>.
         </p>
 
         <FaqSection faqs={FAQS['json-to-php']} />

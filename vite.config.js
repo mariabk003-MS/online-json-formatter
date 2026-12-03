@@ -82,6 +82,7 @@ export default defineConfig({
         markdownTableToJson: fileURLToPath(new URL('./markdown-table-to-json.html', import.meta.url)),
         jsonEditor: fileURLToPath(new URL('./json-editor.html', import.meta.url)),
         jsonToPhp: fileURLToPath(new URL('./json-to-php.html', import.meta.url)),
+        jsonToRuby: fileURLToPath(new URL('./json-to-ruby.html', import.meta.url)),
         circularJson: fileURLToPath(new URL('./converting-circular-structure-to-json.html', import.meta.url)),
         badEscape: fileURLToPath(new URL('./bad-escaped-character-in-json.html', import.meta.url)),
         prettyPrintJson: fileURLToPath(new URL('./pretty-print-json.html', import.meta.url)),

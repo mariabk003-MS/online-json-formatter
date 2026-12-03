@@ -162,6 +162,7 @@ function JsonToPython() {
           <li><strong>Pydantic</strong>: validates data when you load it. Popular with FastAPI. Keys like firstName are mapped with an alias.</li>
           <li><strong>TypedDict</strong>: keeps your data as normal dictionaries, but adds type hints.</li>
         </ul>
+        <p>Working in Ruby instead? <a href="/json-to-ruby">JSON to Ruby</a> creates classes with from_hash and to_h.</p>
 
         <h2>Example</h2>
         <Code label="JSON">{`{

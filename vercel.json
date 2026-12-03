@@ -292,6 +292,10 @@
       "destination": "/how-to-create-json-file.html"
     },
     {
+      "source": "/json-to-ruby",
+      "destination": "/json-to-ruby.html"
+    },
+    {
       "source": "/json-path",
       "destination": "/json-path.html"
     },

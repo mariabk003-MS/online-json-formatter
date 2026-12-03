@@ -104,6 +104,12 @@ export const FAQS = {
     ["Why does my JSON file fail at line 1, column 1?", "The file was probably saved with a UTF-8 BOM or as UTF-16, which Windows PowerShell 5.1 does with > and Set-Content. Save it again as plain UTF-8 without a BOM."],
     ["Can I create a JSON file online?", "Yes. Paste or type your data into an online JSON formatter, click Format to check and fix it, then click Download to save a .json file."],
   ],
+  'json-to-ruby': [
+    ["How do I convert JSON to a Ruby class?", "Paste a sample of your JSON and click Generate Ruby. You get one class per object with attributes, a from_hash method that also builds nested classes, and to_h and to_json to write the same JSON back."],
+    ["Should I use a class or Data.define?", "Data.define (Ruby 3.2+) makes immutable value objects that are equal when their values are equal, which suits API responses. Use a class with attr_accessor when you need to change values or support older Ruby."],
+    ["What happens to keys like class or firstName?", "Keys become snake_case attributes, so firstName is first_name. Keys that clash with Ruby keywords or core methods get a suffix, like class_value, and to_h still writes the original key."],
+    ["Is my JSON uploaded?", "No. The classes are generated in your browser and your data never leaves your device."],
+  ],
   'json-to-zod': [
     ["How do I create a Zod schema from JSON?", "Paste an example of your JSON, such as an API response, choose Zod 4 or Zod 3 and click Generate Zod. You get one schema per object, z.infer TypeScript types, and optional and nullable fields marked for you."],
     ["Does it support Zod 4?", "Yes. Zod 4 output uses the new top-level checks such as z.email(), z.url(), z.uuid() and z.iso.datetime(). Choose Zod 3 to get z.string().email() and the other older forms."],

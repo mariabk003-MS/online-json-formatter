@@ -136,7 +136,7 @@ Get-Content data.json -Raw | ConvertFrom-Json`}</Code>
       </p>
       <p>
         Want classes instead of maps? Generate them from an example with <a href="/json-to-java">JSON to Java</a>,{' '}
-        <a href="/json-to-csharp">C#</a>, <a href="/json-to-go">Go</a>, <a href="/json-to-python">Python</a> or{' '}
+        <a href="/json-to-csharp">C#</a>, <a href="/json-to-go">Go</a>, <a href="/json-to-python">Python</a>, <a href="/json-to-ruby">Ruby</a> or{' '}
         <a href="/json-to-typescript">TypeScript</a>.
       </p>
 

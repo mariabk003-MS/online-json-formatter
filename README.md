@@ -66,6 +66,7 @@
 | [JSON to Swift](https://onlinejsonhub.com/json-to-swift) | Generate Swift Codable structs. |
 | [JSON to Rust](https://onlinejsonhub.com/json-to-rust) | Generate Rust structs for serde. |
 | [JSON to PHP](https://onlinejsonhub.com/json-to-php) | Convert JSON to a PHP array or classes. |
+| [JSON to Ruby](https://onlinejsonhub.com/json-to-ruby) | Generate Ruby classes or Data objects. |
 | [JSON Schema Generator](https://onlinejsonhub.com/json-schema-generator) | Create a JSON Schema from an example. |
 | [JSON Generator](https://onlinejsonhub.com/json-generator) | Create fake JSON test data from a template. |
 
