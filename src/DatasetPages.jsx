@@ -16,6 +16,7 @@ export function HttpStatusCodesPage() {
       intro={`All ${HTTP_STATUS_CODES.length} standard HTTP status codes with their names, categories and plain-English meanings, as free JSON to copy or download.`}
       data={HTTP_STATUS_CODES}
       fileName="http-status-codes.json"
+      license
       faqKey="http-status-codes-json"
       related={[
         ['/json-to-csv', 'Turn this list into CSV'],
@@ -58,6 +59,7 @@ export function ProgrammingLanguagesPage() {
       intro={`${PROGRAMMING_LANGUAGES.length} popular programming languages with the year they first appeared, their creators, typing and file extensions, as free JSON.`}
       data={PROGRAMMING_LANGUAGES}
       fileName="programming-languages.json"
+      license
       faqKey="programming-languages-json"
       related={[
         ['/file-extensions-json', 'File extensions & MIME types JSON'],
@@ -101,6 +103,7 @@ export function FileExtensionsPage() {
       intro={`${FILE_EXTENSIONS.length} common file extensions with their MIME types (content types) and categories, as free JSON for servers, uploads and downloads.`}
       data={FILE_EXTENSIONS}
       fileName="file-extensions-mime-types.json"
+      license
       faqKey="file-extensions-json"
       related={[
         ['/programming-languages-json', 'Programming languages JSON'],

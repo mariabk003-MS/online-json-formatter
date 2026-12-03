@@ -41,7 +41,7 @@ export function ArticlePage({ h1, intro, updated, faqKey, related, children }) {
 }
 
 // A dataset page: the JSON in a viewer with Copy / Download, then the explanation.
-export function DatasetPage({ h1, intro, data, fileName, faqKey, related, children }) {
+export function DatasetPage({ h1, intro, data, fileName, faqKey, related, license = false, children }) {
   const text = JSON.stringify(data, null, 2)
   const [view, setView] = useState('code')
   const [copied, setCopied] = useState(false)
@@ -85,6 +85,14 @@ export function DatasetPage({ h1, intro, data, fileName, faqKey, related, childr
         {view === 'code' ? <JsonHighlight text={text} /> : <JsonTreeView data={data} />}
       </ToolPanel>
       <article className="seo-content article-body">
+        {license && (
+          <p>
+            <strong>License:</strong>{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>.
+            Free to use in personal and commercial projects; please credit Online JSON Formatter with a link to
+            this page.
+          </p>
+        )}
         {children}
         {faqKey && FAQS[faqKey] && <FaqSection faqs={FAQS[faqKey]} />}
         {related && <RelatedTools links={related} />}
