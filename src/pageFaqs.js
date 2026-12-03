@@ -86,6 +86,12 @@ export const FAQS = {
     ["Why does JSON.parse change my large numbers?", "JavaScript numbers are exact only up to 9,007,199,254,740,991. Larger integers, such as 19-digit ids, are rounded. The parser warns about each one so you can send them as strings instead."],
     ["Is my JSON uploaded?", "No. Parsing happens in your browser and your data never leaves your device."],
   ],
+  'json-to-tsv': [
+    ["How do I convert JSON to TSV?", "Paste a JSON array of objects and click Convert to TSV. Each object becomes a row and each key a column, with a tab between values. Copy the result or download a .tsv file."],
+    ["How do I paste JSON data into Excel or Google Sheets?", "Convert it to TSV here, click Copy, then click a cell in your sheet and press Ctrl + V. Spreadsheets split pasted text on tabs, so every value lands in its own cell."],
+    ["What happens to tabs and line breaks inside values?", "TSV fields cannot contain them, so they are written as \\t and \\n by default, the format PostgreSQL and MySQL read. You can also replace them with a space."],
+    ["Is my JSON uploaded?", "No. The conversion runs in your browser and your data never leaves your device."],
+  ],
   'json-to-zod': [
     ["How do I create a Zod schema from JSON?", "Paste an example of your JSON, such as an API response, choose Zod 4 or Zod 3 and click Generate Zod. You get one schema per object, z.infer TypeScript types, and optional and nullable fields marked for you."],
     ["Does it support Zod 4?", "Yes. Zod 4 output uses the new top-level checks such as z.email(), z.url(), z.uuid() and z.iso.datetime(). Choose Zod 3 to get z.string().email() and the other older forms."],

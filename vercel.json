@@ -280,6 +280,10 @@
       "destination": "/json-parser.html"
     },
     {
+      "source": "/json-to-tsv",
+      "destination": "/json-to-tsv.html"
+    },
+    {
       "source": "/json-path",
       "destination": "/json-path.html"
     },

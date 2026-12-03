@@ -34,6 +34,7 @@
 |---|---|
 | [JSON to CSV](https://onlinejsonhub.com/json-to-csv) | Turn JSON into a spreadsheet file. |
 | [CSV to JSON](https://onlinejsonhub.com/csv-to-json) | Turn spreadsheet rows into clean JSON. |
+| [JSON to TSV](https://onlinejsonhub.com/json-to-tsv) | Tab-separated rows to paste into a spreadsheet. |
 | [JSON to Excel](https://onlinejsonhub.com/json-to-excel) | Download JSON as a real .xlsx file. |
 | [Excel to JSON](https://onlinejsonhub.com/excel-to-json) | Turn an .xlsx spreadsheet into JSON. |
 | [JSON to XML](https://onlinejsonhub.com/json-to-xml) | Convert JSON into well-formed XML. |

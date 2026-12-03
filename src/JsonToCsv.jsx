@@ -340,7 +340,7 @@ function JsonToCsv() {
         <ul>
           <li><strong>Comma</strong> is the standard and works in most programs.</li>
           <li><strong>Semicolon</strong> is better if Excel puts everything in one column. Many European versions of Excel expect semicolons because they use the comma as a decimal mark.</li>
-          <li><strong>Tab</strong> is handy for pasting straight into a spreadsheet, and when your values contain lots of commas.</li>
+          <li><strong>Tab</strong> is handy for pasting straight into a spreadsheet, and when your values contain lots of commas. For a proper TSV file with escaped tabs and line breaks, use <a href="/json-to-tsv">JSON to TSV</a>.</li>
         </ul>
 
         <h2>CSV Limits to Know</h2>

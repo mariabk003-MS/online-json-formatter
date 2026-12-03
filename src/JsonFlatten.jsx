@@ -139,7 +139,7 @@ function JsonFlatten() {
 
         <h2>Tips</h2>
         <ul>
-          <li>Going to a spreadsheet? <a href="/json-to-csv">JSON to CSV</a> and <a href="/json-to-excel">JSON to Excel</a> flatten nested objects into columns for you.</li>
+          <li>Going to a spreadsheet? <a href="/json-to-csv">JSON to CSV</a>, <a href="/json-to-tsv">JSON to TSV</a> and <a href="/json-to-excel">JSON to Excel</a> flatten nested objects into columns for you.</li>
           <li>Need to find values instead of flattening everything? Try the <a href="/json-path">JSONPath Tester</a>.</li>
           <li>Want the keys in order after flattening? Run the result through the <a href="/json-sorter">JSON Sorter</a>.</li>
         </ul>

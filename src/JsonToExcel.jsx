@@ -144,6 +144,7 @@ function JsonToExcel() {
           <li>To open the file in Google Sheets, go to File → Import and upload the .xlsx file.</li>
           <li>Doing this in code? See <a href="/json-to-csv-python">JSON to CSV in Python</a> or the <a href="/convert-json-to-excel">JSON to Excel guide</a>.</li>
           <li>Have an Excel file and need JSON? Use <a href="/excel-to-json">Excel to JSON</a>.</li>
+          <li>Only need to paste the rows into an open sheet? <a href="/json-to-tsv">JSON to TSV</a> gives text that drops into cells with Ctrl + V.</li>
         </ul>
 
         <FaqSection faqs={FAQS['json-to-excel']} />

@@ -9,6 +9,7 @@ export const PAGES = {
   '/about': () => import('./About.jsx'),
   '/404': () => import('./NotFound.jsx'),
   '/csv-to-json': () => import('./CsvToJson.jsx'),
+  '/json-to-tsv': () => import('./JsonToTsv.jsx'),
   '/json-validator': () => import('./JsonValidator.jsx'),
   '/json-parser': () => import('./JsonParser.jsx'),
   '/common-json-errors': () => import('./JsonErrorsGuide.jsx'),
