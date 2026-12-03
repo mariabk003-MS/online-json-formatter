@@ -8,6 +8,7 @@ export const TOOL_GROUPS = [
       { href: '/json-viewer', label: 'JSON Viewer', text: 'Explore JSON as a collapsible tree.' },
       { href: '/json-editor', label: 'JSON Editor', text: 'Edit JSON as a tree, with undo.' },
       { href: '/json-validator', label: 'JSON Validator', text: 'Find the exact line and column of any error.' },
+      { href: '/json-parser', label: 'JSON Parser', text: 'Parse JSON and see every path, type and value.' },
     ],
   },
   {

@@ -26,6 +26,7 @@
 | [JSON Viewer](https://onlinejsonhub.com/json-viewer) | Explore JSON as a collapsible tree. |
 | [JSON Editor](https://onlinejsonhub.com/json-editor) | Edit JSON as a tree, with undo. |
 | [JSON Validator](https://onlinejsonhub.com/json-validator) | Find the exact line and column of any error. |
+| [JSON Parser](https://onlinejsonhub.com/json-parser) | Parse JSON and see every path, type and value. |
 
 ### Convert
 

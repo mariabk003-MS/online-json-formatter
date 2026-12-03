@@ -162,7 +162,7 @@ back = json.loads(json.loads(escaped))`}</Code>
 
         <h2>Common Mistakes</h2>
         <ul>
-          <li><strong>Double escaping:</strong> if you see <code>\\\&quot;</code> in your data, the JSON was escaped twice. Unescape it once more.</li>
+          <li><strong>Double escaping:</strong> if you see <code>\\\&quot;</code> in your data, the JSON was escaped twice. Unescape it once more, or let the <a href="/json-parser">JSON Parser</a> unwrap every layer at once.</li>
           <li><strong>Escaping by hand:</strong> replacing quotes yourself easily misses backslashes, tabs or line breaks. Let a tool or <code>JSON.stringify</code> do it.</li>
           <li><strong>Using it for HTML or URLs:</strong> JSON escaping does not make text safe for HTML pages or links. For links, use <a href="/url-encode-decode">URL Encode</a>.</li>
         </ul>

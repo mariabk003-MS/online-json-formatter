@@ -80,6 +80,7 @@ const OUTPUTS = {
 //   urlInput                  show the URL button (off for plain text tools like Base64)
 //   autoRun                   run the main action on JSON sent with "Open in" (false when it downloads a file)
 //   preview                   optional: (output) => safe HTML string shown under the result (JSON to HTML Table)
+//   previewTitle              heading above that preview (default "Preview")
 //   children                  the SEO text section shown under the tool
 // "Generate Schema" → "generate schema", but names stay as they are: "Generate C#", "Format XML", "Generate Python".
 const KEEP_CASE = new Set(['Go', 'Java', 'Python', 'Excel', 'TypeScript', 'Kotlin', 'Dart', 'Swift', 'Rust'])
@@ -104,6 +105,7 @@ function ConverterPage({
   download,
   options,
   preview,
+  previewTitle = 'Preview',
   autoRun = true,
   urlInput = true,
   children,
@@ -310,8 +312,8 @@ function ConverterPage({
       <Messages error={error} success={success} location={errorLocation} />
 
       {preview && output && (
-        <section className="html-preview" aria-label="Preview">
-          <h2>Preview</h2>
+        <section className="html-preview" aria-label={previewTitle}>
+          <h2>{previewTitle}</h2>
           {/* The generator escapes every value, so this markup contains no user HTML. */}
           <div className="html-preview-box" dangerouslySetInnerHTML={{ __html: preview(output) }} />
         </section>

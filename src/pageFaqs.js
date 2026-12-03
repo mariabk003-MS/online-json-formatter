@@ -80,6 +80,12 @@ export const FAQS = {
     ["Is the generated data real?", "No. Names, emails, phone numbers and companies are made up. Emails use example domains and phone numbers use the fictional 555 range, so the data is safe to use in tests."],
     ["Is my template uploaded?", "No. The data is generated in your browser and nothing leaves your device."],
   ],
+  'json-parser': [
+    ["What is a JSON parser?", "A JSON parser reads JSON text and turns it into data a program can use, like JSON.parse() in JavaScript or json.loads() in Python. This online parser also shows every value with its path and type."],
+    ["How do I parse a JSON string that has escaped quotes?", "Paste it as it is, for example {\\\"a\\\":1} from a log or \"{\\\"a\\\":1}\" from code. The parser removes the escaping, even several layers, and shows the real JSON."],
+    ["Why does JSON.parse change my large numbers?", "JavaScript numbers are exact only up to 9,007,199,254,740,991. Larger integers, such as 19-digit ids, are rounded. The parser warns about each one so you can send them as strings instead."],
+    ["Is my JSON uploaded?", "No. Parsing happens in your browser and your data never leaves your device."],
+  ],
   'json-to-zod': [
     ["How do I create a Zod schema from JSON?", "Paste an example of your JSON, such as an API response, choose Zod 4 or Zod 3 and click Generate Zod. You get one schema per object, z.infer TypeScript types, and optional and nullable fields marked for you."],
     ["Does it support Zod 4?", "Yes. Zod 4 output uses the new top-level checks such as z.email(), z.url(), z.uuid() and z.iso.datetime(). Choose Zod 3 to get z.string().email() and the other older forms."],

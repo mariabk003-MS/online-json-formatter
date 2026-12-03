@@ -10,6 +10,7 @@ export const PAGES = {
   '/404': () => import('./NotFound.jsx'),
   '/csv-to-json': () => import('./CsvToJson.jsx'),
   '/json-validator': () => import('./JsonValidator.jsx'),
+  '/json-parser': () => import('./JsonParser.jsx'),
   '/common-json-errors': () => import('./JsonErrorsGuide.jsx'),
   '/json-viewer': () => import('./JsonViewer.jsx'),
   '/json-to-xml': () => import('./JsonToXml.jsx'),

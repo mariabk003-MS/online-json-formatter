@@ -350,7 +350,8 @@ function JsonValidator() {
           See wrong and correct examples for each error in our{' '}
           <a href="/common-json-errors">Common JSON Errors guide</a>, or learn
           what each message means in{' '}
-          <a href="/unexpected-token-in-json">Unexpected Token in JSON</a>.
+          <a href="/unexpected-token-in-json">Unexpected Token in JSON</a>. Valid JSON can still hide duplicate
+          keys or numbers too large for JavaScript; the <a href="/json-parser">JSON Parser</a> warns about both.
         </p>
 
         <h2>Frequently Asked Questions</h2>

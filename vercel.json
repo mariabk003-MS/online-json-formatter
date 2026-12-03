@@ -276,6 +276,10 @@
       "destination": "/json-generator.html"
     },
     {
+      "source": "/json-parser",
+      "destination": "/json-parser.html"
+    },
+    {
       "source": "/json-path",
       "destination": "/json-path.html"
     },

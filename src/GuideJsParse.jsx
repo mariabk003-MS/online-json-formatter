@@ -86,6 +86,10 @@ JSON.stringify(user, (k, v) => (k === 'password' ? undefined : v))   // hide one
         <li><strong><a href="/bad-escaped-character-in-json">Bad escaped character in JSON</a></strong>: a backslash in a string, often in a Windows path, is not a valid escape.</li>
       </ul>
       <p>
+        To see what <code>JSON.parse</code> will return before you write any code, including duplicate keys it
+        drops silently and large numbers it rounds, paste the text into the <a href="/json-parser">JSON Parser</a>.
+      </p>
+      <p>
         Paste broken JSON into the <a href="/">JSON Formatter</a> to see the exact
         line of the error and fix common mistakes automatically, or read the full
         guide to <a href="/unexpected-token-in-json">Unexpected token in JSON</a>. Using TypeScript? Read
