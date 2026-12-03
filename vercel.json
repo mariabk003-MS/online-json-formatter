@@ -284,6 +284,14 @@
       "destination": "/json-to-tsv.html"
     },
     {
+      "source": "/json-cheat-sheet",
+      "destination": "/json-cheat-sheet.html"
+    },
+    {
+      "source": "/how-to-create-json-file",
+      "destination": "/how-to-create-json-file.html"
+    },
+    {
       "source": "/json-path",
       "destination": "/json-path.html"
     },

@@ -92,6 +92,18 @@ export const FAQS = {
     ["What happens to tabs and line breaks inside values?", "TSV fields cannot contain them, so they are written as \\t and \\n by default, the format PostgreSQL and MySQL read. You can also replace them with a space."],
     ["Is my JSON uploaded?", "No. The conversion runs in your browser and your data never leaves your device."],
   ],
+  'json-cheat-sheet': [
+    ["What is a JSON cheat sheet?", "A one-page reference with the JSON syntax, escape sequences and the code to read and write JSON in common languages, so you do not have to search for each detail."],
+    ["How do I parse JSON in different languages?", "JavaScript uses JSON.parse, Python json.loads, PHP json_decode, Java Jackson's ObjectMapper.readValue, C# JsonSerializer.Deserialize, Go json.Unmarshal, Ruby JSON.parse and PowerShell ConvertFrom-Json."],
+    ["Which characters must be escaped in JSON?", "Inside strings, the double quote and backslash must be escaped as \\\" and \\\\, and control characters such as line breaks and tabs as \\n and \\t. Any character can also be written as \\u followed by four hex digits."],
+    ["How do I pretty print JSON quickly?", "Use JSON.stringify(data, null, 2) in JavaScript, json.dumps(data, indent=2) in Python, jq . file.json on the command line, or paste it into an online JSON formatter."],
+  ],
+  'how-to-create-json-file': [
+    ["How do I create a JSON file in Notepad?", "Type or paste your JSON, choose File \u2192 Save as, set Save as type to All files, enter a name like data.json and keep the encoding on UTF-8. Then check the file in a JSON validator."],
+    ["Why does my JSON file end in .txt?", "Windows hides file extensions and Notepad may add .txt. Turn on File name extensions in File Explorer and rename the file so it ends in .json."],
+    ["Why does my JSON file fail at line 1, column 1?", "The file was probably saved with a UTF-8 BOM or as UTF-16, which Windows PowerShell 5.1 does with > and Set-Content. Save it again as plain UTF-8 without a BOM."],
+    ["Can I create a JSON file online?", "Yes. Paste or type your data into an online JSON formatter, click Format to check and fix it, then click Download to save a .json file."],
+  ],
   'json-to-zod': [
     ["How do I create a Zod schema from JSON?", "Paste an example of your JSON, such as an API response, choose Zod 4 or Zod 3 and click Generate Zod. You get one schema per object, z.infer TypeScript types, and optional and nullable fields marked for you."],
     ["Does it support Zod 4?", "Yes. Zod 4 output uses the new top-level checks such as z.email(), z.url(), z.uuid() and z.iso.datetime(). Choose Zod 3 to get z.string().email() and the other older forms."],

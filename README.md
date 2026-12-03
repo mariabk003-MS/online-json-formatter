@@ -111,6 +111,8 @@
 
 - [What Is JSON?](https://onlinejsonhub.com/what-is-json)
 - [JSON Syntax Rules](https://onlinejsonhub.com/json-syntax-rules)
+- [JSON Cheat Sheet](https://onlinejsonhub.com/json-cheat-sheet)
+- [How to Create a JSON File](https://onlinejsonhub.com/how-to-create-json-file)
 - [Common JSON Errors](https://onlinejsonhub.com/common-json-errors)
 - [Unexpected Token in JSON](https://onlinejsonhub.com/unexpected-token-in-json)
 - [Unexpected End of JSON Input](https://onlinejsonhub.com/unexpected-end-of-json-input)

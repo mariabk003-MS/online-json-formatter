@@ -93,6 +93,8 @@ export const TOOL_GROUPS = [
 export const GUIDES = [
   { href: '/what-is-json', label: 'What Is JSON?' },
   { href: '/json-syntax-rules', label: 'JSON Syntax Rules' },
+  { href: '/json-cheat-sheet', label: 'JSON Cheat Sheet' },
+  { href: '/how-to-create-json-file', label: 'How to Create a JSON File' },
   { href: '/common-json-errors', label: 'Common JSON Errors' },
   { href: '/unexpected-token-in-json', label: 'Unexpected Token in JSON' },
   { href: '/unexpected-end-of-json-input', label: 'Unexpected End of JSON Input' },

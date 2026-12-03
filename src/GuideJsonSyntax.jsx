@@ -95,6 +95,10 @@ function GuideJsonSyntax() {
         which rule it points to, and <a href="/json-repair">JSON Repair</a> fixes the
         most common ones automatically.
       </p>
+      <p>
+        Want the rules, escape sequences and the code for eight languages on one page? See the{' '}
+        <a href="/json-cheat-sheet">JSON Cheat Sheet</a>.
+      </p>
     </ArticlePage>
   )
 }

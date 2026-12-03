@@ -121,7 +121,8 @@ function HowToOpenJson() {
           into the <a href="/">JSON Formatter</a>, or open big files as a tree in the
           <a href="/json-viewer"> JSON Viewer</a>. For Python, JavaScript and the
           command line, see <a href="/pretty-print-json">How to Pretty Print JSON</a>. To change values
-          without touching the raw text, use the <a href="/json-editor">JSON Editor</a>.
+          without touching the raw text, use the <a href="/json-editor">JSON Editor</a>. Need to make a new file
+          instead? See <a href="/how-to-create-json-file">How to Create a JSON File</a>.
         </p>
 
         <h2>Frequently Asked Questions</h2>

@@ -51,6 +51,10 @@ export const QUICK_ANSWERS = {
     "The object points back to itself or a parent, so JSON.stringify would loop forever and throws instead. Read the error to find the property that closes the circle, then stringify only the data you need, drop that key with a replacer, or replace real loops with \"[Circular]\".",
   'bad-escaped-character-in-json':
     "A backslash in a JSON string is followed by an invalid escape (often a Windows path like C:\\Users), or a real line break or tab sits inside the quotes. Double the backslashes or use forward slashes, write line breaks as \\n, and generate JSON with JSON.stringify or json.dumps.",
+  'json-cheat-sheet':
+    "JSON values are objects { }, arrays [ ], strings in double quotes, numbers, true, false and null; no comments or trailing commas. Parse with JSON.parse (JavaScript), json.loads (Python) or json_decode (PHP), and write with JSON.stringify(data, null, 2) or json.dumps(data, indent=2).",
+  'how-to-create-json-file':
+    "Write valid JSON in a plain text editor and save it with a .json extension and UTF-8 encoding. In Notepad choose Save as type: All files and name it data.json; in code use json.dump (Python) or fs.writeFileSync with JSON.stringify (Node.js). Avoid smart quotes and a UTF-8 BOM.",
   'convert-json-to-excel':
     'The fastest way is an online converter that downloads a real .xlsx file. In Excel itself, use Data → Get Data → From File → From JSON (Power Query). For many files, use Python with pandas: pd.json_normalize(data).to_excel("data.xlsx").',
 }

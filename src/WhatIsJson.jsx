@@ -163,7 +163,8 @@ XML:   <person><name>Ali</name><age>30</age></person>`}</pre>
 
         <h2>Where to Go Next</h2>
         <ul>
-          <li>Learn every rule in <a href="/json-syntax-rules">JSON Syntax Rules</a>.</li>
+          <li>Learn every rule in <a href="/json-syntax-rules">JSON Syntax Rules</a>, or keep the <a href="/json-cheat-sheet">JSON Cheat Sheet</a> open.</li>
+          <li>Make your first file: <a href="/how-to-create-json-file">How to Create a JSON File</a>.</li>
           <li>Use JSON in code: <a href="/javascript-json-parse">JSON.parse in JavaScript</a> or <a href="/json-in-python">JSON in Python</a>.</li>
           <li>Make messy JSON readable: <a href="/pretty-print-json">How to Pretty Print JSON</a>.</li>
           <li>Compare formats: <a href="/json-vs-yaml">JSON vs YAML</a>, <a href="/json-vs-xml">JSON vs XML</a> and <a href="/json-vs-csv">JSON vs CSV</a>.</li>
