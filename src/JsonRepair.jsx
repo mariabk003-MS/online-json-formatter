@@ -2,7 +2,10 @@ import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
-import { parseJsonLenient, describeFixes } from './toolUtils.js'
+import { parseJsonLenientExact, describeFixes } from './toolUtils.js'
+import { restoreBigNumbers } from './exactNumbers.js'
+
+const bigNote = (n) => (n ? ` ${n === 1 ? '1 large number' : `${n} large numbers`} kept exactly as written.` : '')
 
 // A broken record with many typical mistakes, to show what the tool can fix.
 const SAMPLE = [
@@ -33,10 +36,10 @@ function JsonRepair() {
         {
           label: 'Repair JSON',
           run: (text) => {
-            const { data, report } = parseJsonLenient(text, 'JSON')
+            const { data, report, bigNumbers } = parseJsonLenientExact(text, 'JSON')
             return {
-              output: JSON.stringify(data, null, 2),
-              message: report ? describeFixes(report) : 'Your JSON was already valid. It has been formatted.',
+              output: restoreBigNumbers(JSON.stringify(data, null, 2)),
+              message: (report ? describeFixes(report) : 'Your JSON was already valid. It has been formatted.') + bigNote(bigNumbers),
             }
           },
         },

@@ -3,7 +3,8 @@ import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
-import { parseJsonLenient } from './toolUtils.js'
+import { parseJsonLenientExact } from './toolUtils.js'
+import { restoreBigNumbers } from './exactNumbers.js'
 import { sortJson } from './jsonTransform.js'
 
 const SAMPLE = JSON.stringify(
@@ -37,9 +38,9 @@ function JsonSorter() {
         {
           label: 'Sort JSON',
           run: (text) => {
-            const { data } = parseJsonLenient(text, 'JSON')
+            const { data } = parseJsonLenientExact(text, 'JSON')
             return {
-              output: JSON.stringify(sortJson(data, order === 'desc', sortArrays), null, 2),
+              output: restoreBigNumbers(JSON.stringify(sortJson(data, order === 'desc', sortArrays), null, 2)),
               message: `Keys sorted ${order === 'desc' ? 'Z to A' : 'A to Z'} at every level.`,
             }
           },

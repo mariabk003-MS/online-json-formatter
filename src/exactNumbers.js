@@ -61,6 +61,11 @@ export function restoreBigNumbers(json) {
   return json.replace(/"\\u0000N:(-?[0-9.eE+-]+)"/g, '$1')
 }
 
+// A protected big number → its nearest JavaScript number (for sorting); anything else → undefined.
+export function markerNumber(value) {
+  return typeof value === 'string' && value.startsWith(MARK) ? Number(value.slice(MARK.length)) : undefined
+}
+
 // For views that need a real value (tree, graph): the nearest JavaScript number.
 export function unprotectValue(value) {
   if (typeof value === 'string' && value.startsWith(MARK)) return Number(value.slice(MARK.length))

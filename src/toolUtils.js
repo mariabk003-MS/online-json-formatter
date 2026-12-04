@@ -1,6 +1,7 @@
 // Small helpers shared by all tool pages (Formatter, Viewer, Validator, converters).
 import { useEffect, useMemo } from 'react'
 import { safeFix } from './safeFix.js'
+import { parseExact } from './exactNumbers.js'
 
 // Finds the line and column of a JSON.parse error, and the text of that line.
 // Returns { line, column, snippet, pointer } or null.
@@ -144,6 +145,26 @@ export function parseJsonOrThrow(text, what = 'input') {
 // Like parseJsonOrThrow, but first quietly repairs common mistakes
 // (trailing commas, single quotes, comments ...). Returns { data, report }:
 // report is null when the JSON was already valid, else safeFix's fix counts.
+// Like parseJsonLenient, but numbers JavaScript cannot hold exactly (19-digit ids,
+// long decimals) stay as markers. Write the result with
+// restoreBigNumbers(JSON.stringify(data)) to get the original digits back.
+// Returns { data, report, bigNumbers }.
+export function parseJsonLenientExact(text, what = 'input') {
+  try {
+    const { value, count } = parseExact(text)
+    return { data: value, report: null, bigNumbers: count }
+  } catch {
+    try {
+      const report = {}
+      const { value, count } = parseExact(safeFix(text.trim(), report))
+      return { data: value, report, bigNumbers: count }
+    } catch {
+      parseJsonOrThrow(text, what) // throws with the error location of the original text
+    }
+  }
+  return { data: undefined, report: null, bigNumbers: 0 }
+}
+
 export function parseJsonLenient(text, what = 'input') {
   try {
     return { data: JSON.parse(text), report: null }

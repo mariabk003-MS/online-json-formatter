@@ -15,6 +15,7 @@ import {
   useJsonHandoff,
   useUrlParam,
 } from './toolUtils.js'
+import { parseExact, restoreBigNumbers } from './exactNumbers.js'
 
 // Gives a simple tip for the most common JSON mistakes.
 function getHint(text, message) {
@@ -92,7 +93,7 @@ function JsonValidator() {
       setStatus({
         valid: true,
         parsed,
-        formatted: JSON.stringify(parsed, null, 2),
+        formatted: restoreBigNumbers(JSON.stringify(parseExact(text).value, null, 2)),
         type: isArray ? 'Array' : isObject ? 'Object' : typeof parsed,
         count: isArray ? parsed.length : isObject ? Object.keys(parsed).length : null,
         depth: getDepth(parsed),
