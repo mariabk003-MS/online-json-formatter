@@ -9,6 +9,7 @@ import JsonHighlight from './JsonHighlight.jsx'
 import { JsonTreeView } from './JsonTree.jsx'
 import { JsonGraph } from './JsonGraph.jsx'
 import { ToolPanel, Tool, StatusBadge, Tabs, EmptyBox, Messages, MoreMenu, OpenInMenu } from './ToolLayout.jsx'
+import { parseExact, restoreBigNumbers, unprotectValue } from './exactNumbers.js'
 import {
   getErrorLocation,
   useLiveJsonCheck,
@@ -116,21 +117,29 @@ function App() {
       value = sortJson(value)
       notes.push('Keys sorted A to Z.')
     }
-    showResult(minify ? JSON.stringify(value) : JSON.stringify(value, null, getIndent()), value)
+    const text = minify ? JSON.stringify(value) : JSON.stringify(value, null, getIndent())
+    // Big numbers were kept as markers while parsing; put the original digits back.
+    showResult(restoreBigNumbers(text), unprotectValue(value))
     return notes.join(' ')
   }
 
   const withNote = (message, note) => (note ? `${message} ${note}` : message)
 
+  // Numbers too big for JavaScript (19-digit ids, long decimals) are kept exactly as written.
   function parseWithFix(text) {
     try {
-      return { parsed: JSON.parse(text), fixedText: null, report: null }
+      const { value, count } = parseExact(text)
+      return { parsed: value, fixedText: null, report: null, bigNumbers: count }
     } catch {
       const report = {}
       const fixed = safeFix(text.trim(), report)
-      return { parsed: JSON.parse(fixed), fixedText: fixed, report }
+      const { value, count } = parseExact(fixed)
+      return { parsed: value, fixedText: fixed, report, bigNumbers: count }
     }
   }
+
+  const bigNote = (count) =>
+    count ? `${count === 1 ? '1 large number' : `${count} large numbers`} kept exactly as written.` : ''
 
   // Shows where the ORIGINAL input is broken (line, column and a pointer).
   function showParseError(prefix) {
@@ -161,8 +170,8 @@ function App() {
 
     lastAction.current = 'format'
     try {
-      const { parsed, fixedText, report } = parseWithFix(json)
-      const note = showCleaned(parsed, false, options)
+      const { parsed, fixedText, report, bigNumbers } = parseWithFix(json)
+      const note = [showCleaned(parsed, false, options), bigNote(bigNumbers)].filter(Boolean).join(' ')
 
       if (fixedText) {
         setJson(fixedText)
@@ -183,8 +192,8 @@ function App() {
 
     lastAction.current = 'minify'
     try {
-      const { parsed, report } = parseWithFix(json)
-      const note = showCleaned(parsed, true, options)
+      const { parsed, report, bigNumbers } = parseWithFix(json)
+      const note = [showCleaned(parsed, true, options), bigNote(bigNumbers)].filter(Boolean).join(' ')
       showSuccess(
         withNote(report ? `JSON minified. ${describeFixes(report)}` : 'JSON minified successfully!', note)
       )
@@ -284,9 +293,9 @@ function App() {
   function formatInto(text, message) {
     handleInputChange(text)
     try {
-      const { parsed, fixedText, report } = parseWithFix(text)
+      const { parsed, fixedText, report, bigNumbers } = parseWithFix(text)
       lastAction.current = 'format'
-      const note = showCleaned(parsed, false)
+      const note = [showCleaned(parsed, false), bigNote(bigNumbers)].filter(Boolean).join(' ')
       if (fixedText) setJson(fixedText)
       showSuccess(withNote(report ? `${message} ${describeFixes(report)}` : message, note))
     } catch {
@@ -533,7 +542,7 @@ function App() {
           <li>Choose 2, 3 or 4 spaces, or Tab indentation.</li>
           <li>Click Fix &amp; Format JSON to format your data, or Minify to compress it into one line.</li>
           <li>Review the output in the result panel.</li>
-          <li>Click Copy, or open the ⋯ menu next to Share and choose Download .json to save your output.</li>
+          <li>Click Copy, or open the ⋯ menu next to Open in and choose Download .json to save your output.</li>
         </ol>
 
         <h2>Benefits of Our Online JSON Formatter</h2>
@@ -542,6 +551,7 @@ function App() {
           <li>Choose your preferred indentation: 2, 3 or 4 spaces, or Tab.</li>
           <li>Minify JSON to remove extra spaces and reduce file size.</li>
           <li>Sort keys from A to Z and remove null values while you format, without changing your input.</li>
+          <li>Large numbers stay exact: 19-digit IDs like <code>1849302746519283746</code> and long decimals are not rounded, unlike JSON.parse in JavaScript.</li>
           <li>Need to change values? Edit JSON as a tree, with undo, in the <a href="/json-editor">JSON Editor</a>.</li>
           <li>Upload JSON files directly from your computer.</li>
           <li>Check JSON syntax and see the exact line and column of any error.</li>
@@ -554,7 +564,7 @@ function App() {
           <li>Line numbers, live “Valid / Invalid” check and the error line highlighted in red.</li>
           <li>Colored result with line numbers, a Tree view you can expand and collapse, and a Graph view that draws your JSON as a diagram.</li>
           <li>Dark mode, full screen editing and drag &amp; drop file upload.</li>
-          <li>Share your JSON with a private link, load JSON from a URL, auto-format on paste and print.</li>
+          <li>Share your JSON with a private link (in the ⋯ menu), load JSON from a URL, auto-format on paste and print.</li>
           <li>Copy the formatted JSON, or download it from the ⋯ menu.</li>
           <li>Open the result in the JSON Viewer, Editor, Validator or a converter with one click, using Open in.</li>
           <li>Process JSON directly in your browser.</li>
