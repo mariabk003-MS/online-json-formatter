@@ -344,7 +344,7 @@ function CsvToJson() {
         </ToolPanel>
 
         <ToolPanel
-          title="JSON Result"
+          title="Result"
           tabs={
             <Tabs
               value={tab}

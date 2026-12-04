@@ -305,7 +305,7 @@ function App() {
 
   async function shareLink() {
     if (!json.trim()) {
-      showError('Please paste your JSON first, then click Share.')
+      showError('Please paste your JSON first, then choose Share link from the ⋯ menu.')
       return
     }
     try {
@@ -482,12 +482,10 @@ function App() {
           tools={
             <>
               <Tool onClick={copyResult} disabled={!result}>Copy</Tool>
-              <Tool onClick={shareLink} disabled={!json.trim()} title="Copy a link that opens this JSON">
-                Share
-              </Tool>
               <OpenInMenu getText={() => result} disabled={!result} onError={showError} />
               <MoreMenu
                 items={[
+                  { label: 'Share link', onClick: shareLink, disabled: !json.trim() },
                   { label: 'Download .json', onClick: downloadJSON, disabled: !result },
                   { label: 'Use as input (edit)', onClick: useResultAsInput, disabled: !result },
                   { label: 'Print', onClick: printResult, disabled: !result },
