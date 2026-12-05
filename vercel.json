@@ -3,6 +3,17 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "online-json-formatter-ten.vercel.app"
+        }
+      ],
+      "destination": "https://onlinejsonhub.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
