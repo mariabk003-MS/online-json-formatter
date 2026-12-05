@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>JSON to Java Class Generator - POJO &amp; Records</title>
-    <meta name="description" content="Generate Java classes or records from JSON with Jackson annotations. Includes an example and how to read JSON with ObjectMapper. Free, private." />
+    <meta name="description" content="Generate Java classes or records from JSON with Jackson annotations, and convert a JSON string in Java with Jackson, Gson or org.json. Free, private." />
     <link rel="canonical" href="https://onlinejsonhub.com/json-to-java" />
     <meta name="robots" content="index, follow" />
 
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Online JSON Formatter" />
     <meta property="og:title" content="JSON to Java Class Generator - POJO &amp; Records" />
-    <meta property="og:description" content="Generate Java classes or records from JSON with Jackson annotations. Includes an example and how to read JSON with ObjectMapper. Free, private." />
+    <meta property="og:description" content="Generate Java classes or records from JSON with Jackson annotations, and convert a JSON string in Java with Jackson, Gson or org.json. Free, private." />
     <meta property="og:url" content="https://onlinejsonhub.com/json-to-java" />
     <meta property="og:image" content="https://onlinejsonhub.com/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -23,7 +23,7 @@
     <meta name="twitter:image" content="https://onlinejsonhub.com/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="JSON to Java Class Generator - POJO &amp; Records" />
-    <meta name="twitter:description" content="Generate Java classes or records from JSON with Jackson annotations. Includes an example and how to read JSON with ObjectMapper. Free, private." />
+    <meta name="twitter:description" content="Generate Java classes or records from JSON with Jackson annotations, and convert a JSON string in Java with Jackson, Gson or org.json. Free, private." />
 
     <!-- Structured data for Google -->
     <script type="application/ld+json">
@@ -32,10 +32,10 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-05",
       "name": "JSON to Java Generator",
       "url": "https://onlinejsonhub.com/json-to-java",
-      "description": "Generate Java classes or records from JSON with Jackson annotations. Includes an example and how to read JSON with ObjectMapper. Free, private.",
+      "description": "Generate Java classes or records from JSON with Jackson annotations, and convert a JSON string in Java with Jackson, Gson or org.json. Free, private.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any",
       "offers": {
@@ -77,6 +77,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. The code is generated in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert a String to JSON in Java?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a library. With Jackson, new ObjectMapper().readTree(text) gives a JsonNode you can read with get(\"name\").asText(). With Gson, JsonParser.parseString(text).getAsJsonObject(). With org.json, new JSONObject(text). To map into a class, use mapper.readValue(text, User.class) or new Gson().fromJson(text, User.class)."
           }
         }
       ]

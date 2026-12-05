@@ -247,6 +247,7 @@ export const FAQS = {
     ["Should I use classes or records?", "Records (Java 16+) are short and immutable, which is ideal for API data. Classes with getters and setters work with older Java versions and frameworks that need setters."],
     ["Why are some types Long or Boolean instead of long or boolean?", "Boxed types are used when a value can be missing or null, because primitive types like long cannot hold null."],
     ["Is my JSON uploaded?", "No. The code is generated in your browser."],
+    ["How do I convert a String to JSON in Java?", "Use a library. With Jackson, new ObjectMapper().readTree(text) gives a JsonNode you can read with get(\"name\").asText(). With Gson, JsonParser.parseString(text).getAsJsonObject(). With org.json, new JSONObject(text). To map into a class, use mapper.readValue(text, User.class) or new Gson().fromJson(text, User.class)."],
   ],
   'json-path': [
     ["What is JSONPath used for?", "JSONPath picks values out of JSON, like XPath does for XML. It is used in Postman tests, kubectl, AWS Step Functions and many libraries."],
@@ -429,6 +430,7 @@ export const FAQS = {
   'file-extensions-json': [
     ["What is a MIME type?", "A MIME type (media type) tells browsers and servers what kind of file they are handling, for example application/json for JSON or image/png for PNG images."],
     ["What MIME type should I use for JSON?", "Use application/json. For JSON Lines, application/x-ndjson is common, and for JSON-LD use application/ld+json."],
+    ["Is text/json a valid MIME type?", "No. text/json is not a registered media type, although some old servers send it. The official type, defined in RFC 8259, is application/json."],
     ["Can I use this list in my code?", "Yes. Download the JSON and use it to look up content types for uploads, downloads or server responses."],
   ],
   'package-json-template': [
@@ -445,6 +447,7 @@ export const FAQS = {
     ["Are these JSON datasets free?", "Yes. Every dataset is free to copy, download and use in personal and commercial projects, tests and tutorials."],
     ["Is the reference data accurate?", "Reference datasets use official codes, such as ISO 3166 for countries, ISO 4217 for currencies, ISO 639-1 for languages and IATA for airports. Always check critical data against the official source."],
     ["Is the mock data real?", "No. Mock users, products, orders, todos and posts are made up, so they are safe to use in demos, screenshots and tests."],
+    ["Can I use these files as a free JSON database?", "Yes, for prototypes and tests. Download a dataset and serve it as a fake REST API, for example with json-server (npx json-server db.json), or load it in your app. For real data that changes, use a proper database."],
     ["How do I use a dataset in my code?", "Click Download to save the .json file and import it, or Copy and paste it into your project. Click Open to explore it in the JSON Formatter first."],
   ],
 }

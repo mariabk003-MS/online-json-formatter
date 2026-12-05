@@ -112,6 +112,30 @@ export function FileExtensionsPage() {
         ['/how-to-open-json-file', 'How to open a JSON file'],
       ]}
     >
+      <h2>What Is the MIME Type for JSON?</h2>
+      <p>
+        The MIME type (media type) for JSON is <strong><code>application/json</code></strong>, defined in RFC 8259.
+        A server sends it in the response header <code>Content-Type: application/json</code>, and a client sends
+        the same header when it posts JSON. JSON is always UTF-8 on the web, so no <code>charset</code> parameter is
+        needed. <code>text/json</code> is not a registered type.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Format</th><th>MIME type</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>JSON</td><td><code>application/json</code></td></tr>
+          <tr><td>JSON-LD (linked data)</td><td><code>application/ld+json</code></td></tr>
+          <tr><td>JSON Patch</td><td><code>application/json-patch+json</code></td></tr>
+          <tr><td>API error details (RFC 9457)</td><td><code>application/problem+json</code></td></tr>
+          <tr><td>JSON Lines / NDJSON</td><td><code>application/x-ndjson</code> (common, not registered)</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Any type ending in <code>+json</code> is JSON underneath, so JSON tools can read it. More about the format in
+        the <a href="/json-cheat-sheet">JSON Cheat Sheet</a> and <a href="/json-lines">JSON Lines</a>.
+      </p>
+
       <h2>How to Use This List</h2>
       <p>
         Servers send a MIME type in the <code>Content-Type</code> header so the

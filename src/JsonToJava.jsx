@@ -206,6 +206,47 @@ System.out.println(user.firstName());`}</Code>
           <code> FAIL_ON_UNKNOWN_PROPERTIES</code> turned off.
         </p>
 
+        <h2>How to Convert a String to JSON in Java</h2>
+        <p>
+          Java has no built-in JSON parser, so you use a library. These are the three most common ways to turn a
+          JSON string into something you can read. The examples use a text block (Java 15+) so the quotes need no
+          escaping.
+        </p>
+        <Code label="Java: the JSON string">{`String text = """
+    {"name": "Emily", "age": 30, "tags": ["admin"]}
+    """;`}</Code>
+        <Code label="Jackson (com.fasterxml.jackson.core:jackson-databind)">{`ObjectMapper mapper = new ObjectMapper();
+JsonNode node = mapper.readTree(text);          // no class needed
+String name = node.get("name").asText();        // "Emily"
+int age = node.get("age").asInt();              // 30
+
+User user = mapper.readValue(text, User.class); // into a class or record`}</Code>
+        <Code label="Gson (com.google.code.gson:gson)">{`JsonObject obj = JsonParser.parseString(text).getAsJsonObject();
+String name = obj.get("name").getAsString();
+
+User user = new Gson().fromJson(text, User.class);`}</Code>
+        <Code label="org.json (org.json:json)">{`JSONObject obj = new JSONObject(text);
+String name = obj.getString("name");
+int age = obj.getInt("age");`}</Code>
+        <table>
+          <thead>
+            <tr><th>Library</th><th>Good for</th><th>Object back to a JSON string</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Jackson</td><td>Spring Boot (included by default), large apps, records</td><td><code>mapper.writeValueAsString(user)</code></td></tr>
+            <tr><td>Gson</td><td>Android and small projects</td><td><code>new Gson().toJson(user)</code></td></tr>
+            <tr><td>org.json</td><td>Quick scripts where you only read a few values</td><td><code>obj.toString()</code></td></tr>
+          </tbody>
+        </table>
+        <p>
+          Jackson&apos;s <code>readTree</code> and <code>readValue</code> throw a checked{' '}
+          <code>JsonProcessingException</code> when the text is not valid JSON, so wrap them in{' '}
+          <code>try...catch</code> or declare it. If the string comes from a log or a database and fails to parse,
+          check it first in the <a href="/json-validator">JSON Validator</a> or fix it with{' '}
+          <a href="/json-repair">JSON Repair</a>. For mapping into classes, generate them above instead of writing
+          them by hand.
+        </p>
+
         <h2>Records or Classes?</h2>
         <ul>
           <li><strong>Records</strong> (Java 16+) are short and immutable: perfect for API responses you only read.</li>

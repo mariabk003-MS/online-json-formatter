@@ -134,6 +134,10 @@ function DatasetsLibrary() {
           <li>Convert it with our tools, for example <a href="/json-to-csv">JSON to CSV</a>, <a href="/json-to-excel">JSON to Excel</a> or <a href="/json-to-typescript">JSON to TypeScript</a>.</li>
           <li>Need data in your own shape? Make it with the <a href="/json-generator">JSON Generator</a>.</li>
         </ol>
+        <p>
+          Need a small free JSON database for a prototype? Download a dataset and serve it as a fake REST API, for
+          example with <code>npx json-server db.json</code>, or import the file straight into your app.
+        </p>
 
         <FaqSection faqs={FAQS.datasets} />
       </section>
