@@ -1778,3 +1778,30 @@ body.dark .dataset-actions {
   font-size: 14px;
   font-weight: 600;
 }
+
+/* ---------- Phones: nothing may make the page wider than the screen ---------- */
+@media (max-width: 700px) {
+  /* Wide tables scroll inside themselves instead of widening the page */
+  .seo-content table,
+  .article-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Long inline code (paths, error messages, method chains) may break anywhere */
+  .seo-content code,
+  .article-body code {
+    overflow-wrap: anywhere;
+  }
+
+  .option {
+    max-width: 100%;
+  }
+
+  .option select {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+}
