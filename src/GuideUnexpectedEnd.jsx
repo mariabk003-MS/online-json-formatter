@@ -5,7 +5,7 @@ function GuideUnexpectedEnd() {
     <ArticlePage
       h1="SyntaxError: Unexpected End of JSON Input (How to Fix It)"
       intro="'Unexpected end of JSON input' means JavaScript reached the end of the text before the JSON was complete. Usually the text is empty: an API returned no body. Here are the causes, tested in Node.js 24 and Chrome's engine, and the fix for each."
-      updated="November 20, 2026"
+      updated="December 6, 2026"
       faqKey="unexpected-end-of-json-input"
       related={[
         ['/unexpected-token-in-json', 'Unexpected Token in JSON'],
@@ -102,6 +102,60 @@ JSON.parse('   ')   // SyntaxError: Unexpected end of JSON input`}</Code>
         <a href="/json-repair"> JSON Repair</a> can close missing brackets for you.
       </p>
 
+      <h2>Cause 4: An Empty JSON File in Node.js</h2>
+      <p>
+        Reading a config or data file that exists but is empty gives the same error, because{' '}
+        <code>readFileSync</code> returns an empty string:
+      </p>
+      <Code label="JavaScript (Node.js)">{`import { readFileSync } from 'node:fs'
+
+JSON.parse(readFileSync('config.json', 'utf8'))   // config.json is empty`}</Code>
+      <Code label="Output">{`SyntaxError: Unexpected end of JSON input`}</Code>
+      <p>Check for a missing or empty file first and fall back to a default:</p>
+      <Code label="JavaScript (Node.js)">{`import { readFileSync, existsSync } from 'node:fs'
+
+function readJson(path, fallback = {}) {
+  if (!existsSync(path)) return fallback
+  const text = readFileSync(path, 'utf8').trim()
+  return text ? JSON.parse(text) : fallback
+}
+
+readJson('config.json')                          // {}
+readJson('missing.json', { theme: 'light' })     // { theme: 'light' }`}</Code>
+      <p>
+        More ways to read and write files safely are in{' '}
+        <a href="/read-json-file-nodejs">Read a JSON File in Node.js</a>.
+      </p>
+
+      <h2>Cause 5: npm &quot;Unexpected end of JSON input while parsing&quot;</h2>
+      <p>
+        When <code>npm install</code> stops with{' '}
+        <code>npm ERR! Unexpected end of JSON input while parsing near &apos;...&apos;</code> (newer npm prints{' '}
+        <code>npm error</code>), npm itself tried to parse a JSON file that is empty or cut off. That is usually a
+        damaged entry in npm&apos;s download cache, or a <code>package.json</code> or{' '}
+        <code>package-lock.json</code> that was only half written, for example after an interrupted install or a
+        merge conflict. Try these in order:
+      </p>
+      <Code label="Terminal">{`npm cache verify            # checks the cache and removes broken entries
+npm cache clean --force     # if that was not enough: empty the cache
+npm install`}</Code>
+      <p>
+        If it still fails, paste your <code>package.json</code> into the{' '}
+        <a href="/json-validator">JSON Validator</a> to make sure it is complete, then delete{' '}
+        <code>node_modules</code> and <code>package-lock.json</code> and run <code>npm install</code> again so the
+        lock file is rebuilt. A clean template is on the{' '}
+        <a href="/package-json-template">package.json template</a> page.
+      </p>
+
+      <h2>The Same Problem in Python</h2>
+      <p>
+        Python reports empty text differently: <code>json.loads(&quot;&quot;)</code> raises{' '}
+        <code>JSONDecodeError: Expecting value: line 1 column 1 (char 0)</code>. The causes (an empty response or
+        file) are the same, and it has its own guide:{' '}
+        <a href="/jsondecodeerror-expecting-value">JSONDecodeError: Expecting value</a>. For every other JSON error
+        message, see <a href="/common-json-errors">Common JSON Errors</a>.
+      </p>
+
       <h2>Quick Checklist</h2>
       <ol>
         <li>Log <code>response.status</code>. Is it 204, or an error code?</li>
@@ -109,6 +163,7 @@ JSON.parse('   ')   // SyntaxError: Unexpected end of JSON input`}</Code>
         <li>Does the server send JSON on every path, including errors?</li>
         <li>If the text is not empty, does it end where it should, with <code>{'}'}</code> or <code>]</code>?</li>
         <li>Parsing <code>localStorage</code> or a file? Check for an empty value first.</li>
+        <li>Error from <code>npm install</code>? Run <code>npm cache verify</code> and check <code>package.json</code>.</li>
       </ol>
     </ArticlePage>
   )

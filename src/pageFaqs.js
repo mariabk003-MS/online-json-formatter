@@ -343,6 +343,8 @@ export const FAQS = {
     ["What does Unexpected end of JSON input mean?", "JavaScript reached the end of the text before the JSON was complete. Most often the text is empty, for example a 204 No Content response or an API that returned an empty body."],
     ["Why does response.json() throw Unexpected end of JSON input?", "The response has no body. A 204 response never has one, and some servers end the response without sending JSON. Read it with response.text() and only call JSON.parse when the text is not empty."],
     ["Does JSON.parse(null) throw an error?", "No. JSON.parse(null) returns null, so a missing localStorage key does not throw. JSON.parse('') throws Unexpected end of JSON input, and JSON.parse(undefined) throws \"undefined\" is not valid JSON."],
+    ["How do I fix npm Unexpected end of JSON input while parsing?", "npm read a JSON file that is empty or cut off, usually a damaged cache entry or a half-written package.json or package-lock.json. Run npm cache verify, then npm cache clean --force if needed, check that package.json is valid JSON, and reinstall."],
+    ["Why does reading a JSON file in Node.js throw Unexpected end of JSON input?", "The file exists but is empty, so readFileSync returns an empty string. Check for an empty or missing file before calling JSON.parse and use a default value instead."],
     ["How do I know if my JSON was cut off?", "If the position in the error equals the length of the text, the JSON stops early. Compare the Content-Length header with what you received, or check that the text ends with } or ]."],
   ],
   'object-is-not-json-serializable': [

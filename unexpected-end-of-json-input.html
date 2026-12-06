@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Unexpected End of JSON Input: Causes &amp; Fixes</title>
-    <meta name="description" content="Fix 'Unexpected end of JSON input' in JavaScript: empty and 204 responses, JSON.parse(''), localStorage and cut-off JSON, with tested examples." />
+    <meta name="description" content="Fix SyntaxError: Unexpected end of JSON input: empty fetch responses and strings, cut-off JSON, empty Node.js files and the npm install error. Tested fixes." />
     <link rel="canonical" href="https://onlinejsonhub.com/unexpected-end-of-json-input" />
     <meta name="robots" content="index, follow" />
 
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Online JSON Formatter" />
     <meta property="og:title" content="Unexpected End of JSON Input: Causes &amp; Fixes" />
-    <meta property="og:description" content="Fix 'Unexpected end of JSON input' in JavaScript: empty and 204 responses, JSON.parse(''), localStorage and cut-off JSON, with tested examples." />
+    <meta property="og:description" content="Fix SyntaxError: Unexpected end of JSON input: empty fetch responses and strings, cut-off JSON, empty Node.js files and the npm install error. Tested fixes." />
     <meta property="og:url" content="https://onlinejsonhub.com/unexpected-end-of-json-input" />
     <meta property="og:image" content="https://onlinejsonhub.com/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -23,7 +23,7 @@
     <meta name="twitter:image" content="https://onlinejsonhub.com/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Unexpected End of JSON Input: Causes &amp; Fixes" />
-    <meta name="twitter:description" content="Fix 'Unexpected end of JSON input' in JavaScript: empty and 204 responses, JSON.parse(''), localStorage and cut-off JSON, with tested examples." />
+    <meta name="twitter:description" content="Fix SyntaxError: Unexpected end of JSON input: empty fetch responses and strings, cut-off JSON, empty Node.js files and the npm install error. Tested fixes." />
 
     <!-- Structured data for Google -->
     <script type="application/ld+json">
@@ -34,10 +34,10 @@
       "@type": "TechArticle",
       "headline": "SyntaxError: Unexpected End of JSON Input (How to Fix It)",
       "name": "SyntaxError: Unexpected End of JSON Input (How to Fix It)",
-      "description": "Fix 'Unexpected end of JSON input' in JavaScript: empty and 204 responses, JSON.parse(''), localStorage and cut-off JSON, with tested examples.",
+      "description": "Fix SyntaxError: Unexpected end of JSON input: empty fetch responses and strings, cut-off JSON, empty Node.js files and the npm install error. Tested fixes.",
       "url": "https://onlinejsonhub.com/unexpected-end-of-json-input",
       "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-12-06",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -75,6 +75,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. JSON.parse(null) returns null, so a missing localStorage key does not throw. JSON.parse('') throws Unexpected end of JSON input, and JSON.parse(undefined) throws \"undefined\" is not valid JSON."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix npm Unexpected end of JSON input while parsing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "npm read a JSON file that is empty or cut off, usually a damaged cache entry or a half-written package.json or package-lock.json. Run npm cache verify, then npm cache clean --force if needed, check that package.json is valid JSON, and reinstall."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does reading a JSON file in Node.js throw Unexpected end of JSON input?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The file exists but is empty, so readFileSync returns an empty string. Check for an empty or missing file before calling JSON.parse and use a default value instead."
           }
         },
         {
