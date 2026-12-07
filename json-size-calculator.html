@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>JSON Size Calculator - Check JSON File Size Free</title>
-    <meta name="description" content="Check the size of JSON in bytes, minified and gzipped. Learn why characters and bytes differ, and 5 ways to make JSON smaller. Free and private." />
+    <meta name="description" content="Check JSON size in bytes, minified and gzipped, find the biggest fields, and compare with limits of Express, AWS Lambda, DynamoDB and MongoDB. Free." />
     <link rel="canonical" href="https://onlinejsonhub.com/json-size-calculator" />
     <meta name="robots" content="index, follow" />
 
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Online JSON Formatter" />
     <meta property="og:title" content="JSON Size Calculator - Check JSON File Size Free" />
-    <meta property="og:description" content="Check the size of JSON in bytes, minified and gzipped. Learn why characters and bytes differ, and 5 ways to make JSON smaller. Free and private." />
+    <meta property="og:description" content="Check JSON size in bytes, minified and gzipped, find the biggest fields, and compare with limits of Express, AWS Lambda, DynamoDB and MongoDB. Free." />
     <meta property="og:url" content="https://onlinejsonhub.com/json-size-calculator" />
     <meta property="og:image" content="https://onlinejsonhub.com/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -23,7 +23,7 @@
     <meta name="twitter:image" content="https://onlinejsonhub.com/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="JSON Size Calculator - Check JSON File Size Free" />
-    <meta name="twitter:description" content="Check the size of JSON in bytes, minified and gzipped. Learn why characters and bytes differ, and 5 ways to make JSON smaller. Free and private." />
+    <meta name="twitter:description" content="Check JSON size in bytes, minified and gzipped, find the biggest fields, and compare with limits of Express, AWS Lambda, DynamoDB and MongoDB. Free." />
 
     <!-- Structured data for Google -->
     <script type="application/ld+json">
@@ -32,10 +32,10 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-07",
       "name": "JSON Size Calculator",
       "url": "https://onlinejsonhub.com/json-size-calculator",
-      "description": "Check the size of JSON in bytes, minified and gzipped. Learn why characters and bytes differ, and 5 ways to make JSON smaller. Free and private.",
+      "description": "Check JSON size in bytes, minified and gzipped, find the biggest fields, and compare with limits of Express, AWS Lambda, DynamoDB and MongoDB. Free.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any",
       "offers": {
@@ -69,6 +69,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Sizes are counted in bytes of UTF-8 text, the same way files and HTTP requests are measured. 1 KB is 1024 bytes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum size of a JSON file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The JSON format has no size limit. Limits come from the tools around it: for example Express accepts 100 KB request bodies by default, AWS Lambda 6 MB per synchronous request, DynamoDB 400 KB per item and MongoDB 16 MB per document."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the size of JSON in JavaScript?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Count bytes, not characters: new TextEncoder().encode(JSON.stringify(data)).length in the browser, or Buffer.byteLength(text, 'utf8') in Node.js. string.length counts UTF-16 code units, which is wrong for emoji and many non-English letters."
           }
         },
         {

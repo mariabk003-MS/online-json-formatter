@@ -3,15 +3,28 @@ import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
-import { parseJsonLenient } from './toolUtils.js'
+import { parseJsonLenientExact } from './toolUtils.js'
+import { markerText, restoreBigNumbers } from './exactNumbers.js'
 import { makeXlsx } from './xlsx.js'
+
+// Excel keeps only 15 significant digits, so a longer integer (an ID like 1849302746519283746)
+// is written as text: every digit stays, instead of becoming 1.8493E+18 with zeros at the end.
+const longNumbers = { count: 0 }
+function cellValue(value) {
+  const exact = markerText(value)
+  if (exact !== undefined || (typeof value === 'number' && Number.isInteger(value) && Math.abs(value) >= 1e15)) {
+    longNumbers.count++
+    return exact ?? String(value)
+  }
+  return value
+}
 
 // { user: { name: 'Emily' } } → { 'user.name': 'Emily' }; arrays stay as JSON text.
 function flatten(object, prefix = '', out = {}) {
   for (const [key, value] of Object.entries(object)) {
     const name = prefix ? `${prefix}.${key}` : key
     if (value !== null && typeof value === 'object' && !Array.isArray(value)) flatten(value, name, out)
-    else out[name] = Array.isArray(value) ? JSON.stringify(value) : value
+    else out[name] = Array.isArray(value) ? restoreBigNumbers(JSON.stringify(value)) : cellValue(value)
   }
   return out
 }
@@ -28,7 +41,7 @@ function findRows(data) {
 
 function toTable(data) {
   const rows = findRows(data).map((row) =>
-    row !== null && typeof row === 'object' && !Array.isArray(row) ? flatten(row) : { value: row }
+    row !== null && typeof row === 'object' && !Array.isArray(row) ? flatten(row) : { value: cellValue(row) }
   )
   if (rows.length === 0) throw new Error('The JSON array is empty, so there is nothing to put in Excel.')
   const headers = []
@@ -71,13 +84,17 @@ function JsonToExcel() {
         {
           label: 'Download Excel',
           run: (text) => {
-            const { data, report } = parseJsonLenient(text, 'JSON')
+            const { data, report } = parseJsonLenientExact(text, 'JSON')
+            longNumbers.count = 0
             const table = toTable(data)
+            const longNote = longNumbers.count
+              ? ` ${longNumbers.count} long number${longNumbers.count === 1 ? ' was' : 's were'} saved as text so Excel keeps every digit.`
+              : ''
             const name = (fileName || 'data').replace(/[\\/:*?"<>|]+/g, '-')
             return {
               output: preview(table),
               download: { blob: makeXlsx(table.headers, table.rows, name), fileName: `${name}.xlsx` },
-              message: `Excel file "${name}.xlsx" created with ${table.rows.length} rows and ${table.headers.length} columns.${report ? ' Small JSON mistakes were fixed first.' : ''}`,
+              message: `Excel file "${name}.xlsx" created with ${table.rows.length} rows and ${table.headers.length} columns.${report ? ' Small JSON mistakes were fixed first.' : ''}${longNote}`,
             }
           },
         },
@@ -128,6 +145,42 @@ function JsonToExcel() {
           <code> contact</code> object becomes the <code>contact.email</code> column.
           The <code>orders</code> column holds real numbers, so Excel formulas like
           <code> =SUM(D2:D3)</code> work straight away.
+        </p>
+
+        <h2>Common Problems When Putting JSON Data in Excel</h2>
+        <table>
+          <thead>
+            <tr><th>Problem</th><th>Why it happens</th><th>What this tool does</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>An ID like <code>1849302746519283746</code> shows as <code>1.8493E+18</code>, and the last digits turn into zeros</td>
+              <td>Excel stores numbers with only 15 significant digits</td>
+              <td>Integers longer than 15 digits are saved as text, so every digit stays</td>
+            </tr>
+            <tr>
+              <td>Leading zeros disappear, so ZIP code <code>&quot;02134&quot;</code> becomes <code>2134</code></td>
+              <td>Excel turns number-like text from a CSV into numbers</td>
+              <td>Strings in your JSON stay text cells</td>
+            </tr>
+            <tr>
+              <td>Letters like é, ü or 日本 look broken</td>
+              <td>A UTF-8 CSV opened without the right import settings</td>
+              <td>.xlsx stores text as Unicode, so it always shows correctly</td>
+            </tr>
+            <tr>
+              <td>Opening the .json file in Excel shows one long column</td>
+              <td>Excel does not read JSON directly without Power Query</td>
+              <td>Turns each object into a row and each key into a column</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Dates</strong> such as <code>&quot;2026-11-01T10:00:00Z&quot;</code> arrive as text, because JSON
+          has no date type. To get a real Excel date from a cell in column A, use a formula that works in every
+          language setting: <code>=DATE(LEFT(A2,4), MID(A2,6,2), MID(A2,9,2))</code>, then format the column as a
+          date. To import JSON inside Excel itself with Power Query, follow the{' '}
+          <a href="/convert-json-to-excel">JSON to Excel guide</a>.
         </p>
 
         <h2>Excel or CSV?</h2>

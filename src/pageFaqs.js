@@ -168,6 +168,7 @@ export const FAQS = {
     ["Is the file a real Excel file?", "Yes. The tool creates a real .xlsx workbook with a bold, frozen header row. It opens in Microsoft Excel, Google Sheets, Apple Numbers and LibreOffice."],
     ["How are nested objects converted?", "Nested objects become columns with dotted names, such as contact.email. Arrays are written as JSON text in a single cell."],
     ["Is there a size limit?", "There is no fixed limit, but very large files (tens of MB) may be slow in the browser. Excel itself allows up to 1,048,576 rows per sheet."],
+    ["Why does Excel show my ID as 1.8493E+18?", "Excel keeps only 15 significant digits, so longer numbers such as 19-digit IDs are rounded and shown in scientific notation. This converter saves integers longer than 15 digits as text, so every digit is kept."],
     ["Is my data uploaded?", "No. The Excel file is created in your browser and saved straight to your computer."],
   ],
   'json-schema-validator': [
@@ -259,6 +260,8 @@ export const FAQS = {
     ["Why is the gzip size so much smaller?", "JSON repeats the same keys and characters a lot, so it compresses very well. Most web servers send JSON gzipped, so the gzip size is close to what really goes over the network."],
     ["Does minifying change my data?", "No. Minifying only removes spaces and line breaks outside of strings. The data stays exactly the same."],
     ["How is the size counted?", "Sizes are counted in bytes of UTF-8 text, the same way files and HTTP requests are measured. 1 KB is 1024 bytes."],
+    ["What is the maximum size of a JSON file?", "The JSON format has no size limit. Limits come from the tools around it: for example Express accepts 100 KB request bodies by default, AWS Lambda 6 MB per synchronous request, DynamoDB 400 KB per item and MongoDB 16 MB per document."],
+    ["How do I get the size of JSON in JavaScript?", "Count bytes, not characters: new TextEncoder().encode(JSON.stringify(data)).length in the browser, or Buffer.byteLength(text, 'utf8') in Node.js. string.length counts UTF-16 code units, which is wrong for emoji and many non-English letters."],
     ["Is my JSON uploaded?", "No. Everything is measured in your browser."],
   ],
   'json-in-python': [

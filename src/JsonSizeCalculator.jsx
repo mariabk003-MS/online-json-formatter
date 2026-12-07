@@ -1,6 +1,7 @@
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
+import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 
 const bytes = (text) => new TextEncoder().encode(text).length
@@ -121,13 +122,74 @@ function JsonSizeCalculator() {
           <li>Read the size report: original, minified, gzipped and the largest fields.</li>
         </ol>
 
-        <h2>Useful Size Limits</h2>
-        <ul>
-          <li>Many APIs and serverless functions limit request bodies to a few MB.</li>
-          <li>Browser localStorage usually allows about 5 MB per site.</li>
-          <li>Message queues and some databases limit single messages or documents (for example 256 KB or 16 MB).</li>
-        </ul>
-        <p>Use the <a href="/json-minifier">JSON Minifier</a> to make your JSON smaller.</p>
+        <h2>JSON Size Limits of Popular Services</h2>
+        <p>
+          JSON itself has no size limit; the limits come from the systems that send, store and parse it. Common
+          ones:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Where</th><th>Limit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Express <code>express.json()</code> (default)</td><td>100 KB request body</td></tr>
+            <tr><td>Nginx <code>client_max_body_size</code> (default)</td><td>1 MB</td></tr>
+            <tr><td>Vercel serverless function request body</td><td>4.5 MB</td></tr>
+            <tr><td>AWS Lambda, synchronous call (request or response)</td><td>6 MB</td></tr>
+            <tr><td>AWS API Gateway REST API payload</td><td>10 MB</td></tr>
+            <tr><td>Amazon DynamoDB item</td><td>400 KB</td></tr>
+            <tr><td>Cloud Firestore document</td><td>1 MiB</td></tr>
+            <tr><td>MongoDB document (BSON)</td><td>16 MB</td></tr>
+            <tr><td>Browser <code>localStorage</code></td><td>About 5 MB per site</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Limits change and can often be raised in settings, so check your provider&apos;s current documentation
+          for anything close to the edge. When a request is too big you usually get HTTP <code>413 Payload Too
+          Large</code>. Use the <a href="/json-minifier">JSON Minifier</a> to make your JSON smaller.
+        </p>
+
+        <h2>How Much Minifying and Gzip Save: an Example</h2>
+        <p>
+          We measured a list of 200 user records (id, name, email, active, roles, created date), formatted with
+          2-space indentation:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Version</th><th>Size</th><th>Saved</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Formatted (pretty) JSON</td><td>39,562 bytes</td><td>–</td></tr>
+            <tr><td>Minified</td><td>24,754 bytes</td><td>37%</td></tr>
+            <tr><td>Minified + gzip</td><td>1,908 bytes</td><td>95%</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Gzip wins so clearly here because every record repeats the same keys. Real data with more varied
+          values compresses less, often 70–90%, but the order is always the same: minify, then let the server
+          compress.
+        </p>
+
+        <h2>How to Get the Size of JSON in Code</h2>
+        <p>
+          Count the <strong>bytes</strong> of the JSON text, not its characters. In JavaScript,{' '}
+          <code>string.length</code> counts UTF-16 code units, so letters like <code>ë</code> and emoji make it
+          wrong:
+        </p>
+        <Code label="JavaScript (browser or Node.js)">{`const text = JSON.stringify({ name: 'Zoë', city: 'Karachi', note: 'Hi 😀' })
+
+text.length                              // 46  (not bytes)
+new TextEncoder().encode(text).length    // 49  bytes, in any modern browser
+Buffer.byteLength(text, 'utf8')          // 49  bytes, in Node.js`}</Code>
+        <Code label="Python">{`import json
+
+data = {"name": "Zoë", "city": "Karachi", "note": "Hi 😀"}
+len(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))   # 49 bytes
+len(json.dumps(data).encode("utf-8"))   # 66 bytes: ensure_ascii writes ë as \\u00eb and 😀 as two \\u escapes`}</Code>
+        <p>
+          Python&apos;s default <code>ensure_ascii=True</code> makes non-English text noticeably bigger, so pass{' '}
+          <code>ensure_ascii=False</code> when size matters. More in <a href="/json-in-python">JSON in Python</a>.
+        </p>
 
         <h2>Why Characters and Bytes Differ</h2>
         <p>

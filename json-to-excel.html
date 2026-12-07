@@ -32,7 +32,7 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-07",
       "name": "JSON to Excel Converter",
       "url": "https://onlinejsonhub.com/json-to-excel",
       "description": "Convert JSON to a real Excel .xlsx file with a bold, frozen header and real numbers. Nested objects become columns. Free, runs in your browser.",
@@ -69,6 +69,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "There is no fixed limit, but very large files (tens of MB) may be slow in the browser. Excel itself allows up to 1,048,576 rows per sheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Excel show my ID as 1.8493E+18?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Excel keeps only 15 significant digits, so longer numbers such as 19-digit IDs are rounded and shown in scientific notation. This converter saves integers longer than 15 digits as text, so every digit is kept."
           }
         },
         {
