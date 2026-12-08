@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { jsonToZod } from './zodGen.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   {
@@ -82,6 +83,7 @@ function JsonToZod() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-zod" label="In short" />
         <h2>What Is Zod?</h2>
         <p>
           Zod is a TypeScript library that checks data while your app runs. A TypeScript type disappears

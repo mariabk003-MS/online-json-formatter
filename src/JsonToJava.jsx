@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { inferModel, splitNullable, toCamelCase, toPascalCase } from './typeModel.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const BOXED = { int: 'Integer', long: 'Long', double: 'Double', boolean: 'Boolean' }
 
@@ -141,6 +142,7 @@ function JsonToJava() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-java" label="In short" />
         <h2>What Is a JSON to Java Converter?</h2>
         <p>
           A JSON to Java converter reads example JSON and writes matching Java

@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { jsonToRust } from './rustGen.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   {"name":"rg-lite","version":"0.4.1","type":"binary","downloads":125034,"stable":true,"repository":{"url":"https://github.com/example/rg-lite","stars":842},"releases":[{"tag":"v0.4.1","size_mb":3.2},{"tag":"v0.4.0","size_mb":3.1,"yanked":true}]},
@@ -54,6 +55,7 @@ function JsonToRust() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-rust" label="In short" />
         <h2>What Is a JSON to Rust Converter?</h2>
         <p>
           In Rust, JSON is almost always read with <strong>serde</strong> and

@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { jsonToDart } from './dartGen.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   {"id":312,"title":"Garlic Butter Pasta","rating":4.7,"is_vegan":false,"photo_url":null,"tags":["quick","dinner"],"author":{"name":"Olivia Brown","verified":true},"ingredients":[{"name":"Spaghetti","grams":200},{"name":"Garlic","grams":15,"optional":false}]},
@@ -54,6 +55,7 @@ function JsonToDart() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-dart" label="In short" />
         <h2>What Is a JSON to Dart Converter?</h2>
         <p>
           Flutter apps get their data as JSON, but Dart code works best with

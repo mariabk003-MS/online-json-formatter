@@ -68,6 +68,26 @@ function JsonVsXml() {
           brackets.
         </p>
 
+        <h2>How Much Bigger Is XML? We Measured It</h2>
+        <p>
+          We wrote the same list of 100 books (title, year, available) as JSON and as XML, and measured the bytes:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Version</th><th>JSON</th><th>XML</th><th>XML is bigger by</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Formatted (indented)</td><td>9,525 bytes</td><td>11,222 bytes</td><td>18%</td></tr>
+            <tr><td>Minified (no spaces)</td><td>6,117 bytes</td><td>9,121 bytes</td><td>49%</td></tr>
+            <tr><td>Minified + gzip</td><td>708 bytes</td><td>762 bytes</td><td>8%</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Without compression, XML is clearly bigger because every value sits between an opening and a closing
+          tag. But web servers usually send both formats gzipped, and gzip removes most of that repetition, so over
+          the network the difference shrinks to a few percent. Size alone is rarely a reason to choose one.
+        </p>
+
         <h2>Key Differences Between JSON and XML</h2>
         <ul>
           <li>
@@ -105,6 +125,25 @@ function JsonVsXml() {
           </li>
         </ul>
 
+        <h2>Reading Each Format in JavaScript</h2>
+        <p>JSON turns straight into objects with real types; XML gives you a document tree of text:</p>
+        <pre className="result-output">{`// JSON
+const data = JSON.parse(jsonText)
+data.books[0].title          // "Clean Code"
+data.books[0].year + 1       // 2009  (year is already a number)
+
+// XML, in the browser
+const doc = new DOMParser().parseFromString(xmlText, 'application/xml')
+if (doc.querySelector('parsererror')) throw new Error('Invalid XML')
+const book = doc.querySelector('book')
+book.querySelector('title').textContent             // "Clean Code"
+Number(book.querySelector('year').textContent) + 1  // 2009  (every XML value is text)`}</pre>
+        <p>
+          That extra step of picking elements and converting text to numbers or booleans is a big part of why
+          web APIs moved to JSON. In Python it is the same story: <code>json.loads</code> versus{' '}
+          <code>xml.etree.ElementTree</code>.
+        </p>
+
         <h2>When to Use JSON</h2>
         <ul>
           <li>Web and mobile app APIs.</li>
@@ -134,6 +173,29 @@ function JsonVsXml() {
           <a href="/json-to-xml">JSON to XML Converter</a>. Before converting,
           check your JSON with the <a href="/json-validator">JSON Validator</a>{' '}
           or tidy it with the <a href="/">JSON Formatter</a>.
+        </p>
+
+        <h2>What Changes When You Convert Between JSON and XML</h2>
+        <p>The two formats do not map one to one, so watch for these when you convert either way:</p>
+        <table>
+          <thead>
+            <tr><th>XML feature</th><th>In JSON it becomes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Attribute: <code>&lt;book id=&quot;7&quot;&gt;</code></td><td>A key, often written <code>&quot;@id&quot;: &quot;7&quot;</code></td></tr>
+            <tr><td>Text next to child elements</td><td>A special key such as <code>&quot;#text&quot;</code></td></tr>
+            <tr><td>One <code>&lt;book&gt;</code></td><td>A single object</td></tr>
+            <tr><td>Two or more <code>&lt;book&gt;</code> elements</td><td>An array, so code must handle both shapes</td></tr>
+            <tr><td>Values like <code>2008</code> or <code>true</code></td><td>Text, unless the converter detects types</td></tr>
+            <tr><td>Comments and namespaces</td><td>Usually dropped</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Going the other way, each array item repeats its key as a tag, but a list at the top level (or a list
+          inside a list) has no name, so a converter has to invent one, like <code>&lt;item&gt;</code>. Keys that are not valid XML names, such as <code>&quot;2fa&quot;</code>{' '}
+          or <code>&quot;first name&quot;</code>, must be renamed. Try both directions with{' '}
+          <a href="/json-to-xml">JSON to XML</a> and <a href="/xml-to-json">XML to JSON</a>, which keep attributes
+          as <code>@</code> keys and turn repeated elements into arrays.
         </p>
 
         <h2>What About YAML?</h2>

@@ -55,6 +55,27 @@ export const QUICK_ANSWERS = {
     "JSON values are objects { }, arrays [ ], strings in double quotes, numbers, true, false and null; no comments or trailing commas. Parse with JSON.parse (JavaScript), json.loads (Python) or json_decode (PHP), and write with JSON.stringify(data, null, 2) or json.dumps(data, indent=2).",
   'how-to-create-json-file':
     "Write valid JSON in a plain text editor and save it with a .json extension and UTF-8 encoding. In Notepad choose Save as type: All files and name it data.json; in code use json.dump (Python) or fs.writeFileSync with JSON.stringify (Node.js). Avoid smart quotes and a UTF-8 BOM.",
+  // Tool pages (shown as "In short")
+  'json-to-java':
+    "Paste a JSON example and get Java classes with getters and setters, or Java records (Java 16+), with nested classes, List fields and optional Jackson @JsonProperty annotations. To read JSON in Java, use Jackson's ObjectMapper.readValue(text, User.class), or readTree(text) when you have no class. Runs in your browser.",
+  'json-to-python':
+    "Paste a JSON example and get Python dataclasses, Pydantic v2 models or TypedDicts, with nested classes, list types and Optional fields for values that can be missing or null. Load the JSON with json.loads and pass it to the generated class. Runs in your browser.",
+  'json-to-zod':
+    "Paste a JSON example and get a Zod schema (Zod 4 or Zod 3) with one schema per object, z.infer TypeScript types, and optional and nullable fields marked for you. Validate API data at runtime with schema.parse(data). Runs in your browser.",
+  'json-to-rust':
+    "Paste a JSON example and get Rust structs with serde Serialize and Deserialize derives, Vec<T> for arrays, Option<T> for values that can be missing, and #[serde(rename)] where a key is not a valid Rust name. Parse with serde_json::from_str. Runs in your browser.",
+  'json-flatten':
+    "Flatten turns nested JSON into one level of keys such as user.address.city, with arrays as roles.0 or roles[0]; Unflatten builds the nested JSON back. You can pick the separator (dot, underscore, slash and more). Useful for CSV exports, config files and search indexes. Runs in your browser.",
+  'json-to-dart':
+    "Paste a JSON example and get Dart model classes for Flutter with fromJson and toJson methods, nested classes, List types and nullable fields for values that can be missing. Decode with jsonDecode, then call Model.fromJson. Runs in your browser.",
+  'json-repair':
+    "Paste broken JSON and it is fixed automatically: trailing commas, missing commas, single quotes, comments, unquoted keys, Python True, False and None, and missing closing brackets. Every fix is listed, and large numbers keep all their digits. Runs in your browser.",
+  'json-to-php':
+    "Convert JSON into a PHP array, with short [ ] or long array( ) syntax, or into PHP 8 classes with typed properties. In PHP code itself, json_decode($text, true) gives an associative array. Runs in your browser.",
+  'json-to-excel':
+    "Paste a JSON array and download a real Excel .xlsx file: one row per object, one column per key, nested objects as columns like contact.email, a bold frozen header, and real numbers you can sum. IDs longer than 15 digits are kept as text so Excel does not round them. Runs in your browser.",
+  'json-editor':
+    "Edit JSON as a tree instead of raw text: change values and keys, add, move, duplicate and delete items, and change types, with undo and redo. The JSON text updates as you edit and always stays valid. Runs in your browser.",
   'convert-json-to-excel':
     'The fastest way is an online converter that downloads a real .xlsx file. In Excel itself, use Data → Get Data → From File → From JSON (Power Query). For many files, use Python with pandas: pd.json_normalize(data).to_excel("data.xlsx").',
 }

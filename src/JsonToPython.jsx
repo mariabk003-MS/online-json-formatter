@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { inferModel, splitNullable, toSnakeCase } from './typeModel.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 function pyType(type) {
   switch (type.kind) {
@@ -140,6 +141,7 @@ function JsonToPython() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-python" label="In short" />
         <h2>What Is a JSON to Python Converter?</h2>
         <p>
           A JSON to Python converter reads example JSON and writes Python

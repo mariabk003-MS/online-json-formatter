@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { jsonToPhpArray, jsonToPhpClasses } from './phpGen.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   { order_id: 'A-2045', total: 89.97, paid: true, note: null, customer: { name: "James O'Brien", email: 'james@example.com' }, items: [{ sku: 'KB-01', qty: 1, price: 59.99 }, { sku: 'MS-02', qty: 2, price: 14.99, gift: true }] },
@@ -74,6 +75,7 @@ function JsonToPhp() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-php" label="In short" />
         <h2>What Does This Converter Do?</h2>
         <p>
           PHP works with JSON as arrays: <code>json_decode($json, true)</code> turns it into nested

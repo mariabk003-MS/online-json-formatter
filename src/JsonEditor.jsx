@@ -8,6 +8,7 @@ import { ToolPanel, Tool, StatusBadge, EmptyBox, Messages, FaqSection, RelatedTo
 import { FAQS } from './pageFaqs.js'
 import { useLiveJsonCheck, describeText, downloadText, readTextFile, parseJsonLenient, useJsonHandoff } from './toolUtils.js'
 import { typeOf, setIn, deleteIn, renameKey, addChild, duplicate, moveItem, convertType, pathToString, countNodes } from './jsonEdit.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = {
   id: 1024,
@@ -521,6 +522,7 @@ function JsonEditor() {
       <Messages error={error} success={success} />
 
       <section className="seo-content">
+        <QuickAnswer slug="json-editor" label="In short" />
         <h2>What Is a JSON Editor?</h2>
         <p>
           A JSON editor lets you change JSON without hunting for commas and brackets in a wall of

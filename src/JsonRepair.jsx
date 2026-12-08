@@ -4,6 +4,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenientExact, describeFixes } from './toolUtils.js'
 import { restoreBigNumbers } from './exactNumbers.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const bigNote = (n) => (n ? ` ${n === 1 ? '1 large number' : `${n} large numbers`} kept exactly as written.` : '')
 
@@ -46,6 +47,7 @@ function JsonRepair() {
       ]}
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-repair" label="In short" />
         <h2>What Is a JSON Repair Tool?</h2>
         <p>
           A JSON repair tool takes JSON that will not parse and fixes the

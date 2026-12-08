@@ -6,6 +6,7 @@ import { Code } from './ArticlePage.jsx'
 import { parseJsonLenientExact } from './toolUtils.js'
 import { markerText, restoreBigNumbers } from './exactNumbers.js'
 import { makeXlsx } from './xlsx.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 // Excel keeps only 15 significant digits, so a longer integer (an ID like 1849302746519283746)
 // is written as text: every digit stays, instead of becoming 1.8493E+18 with zeros at the end.
@@ -107,6 +108,7 @@ function JsonToExcel() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-excel" label="In short" />
         <h2>What Is a JSON to Excel Converter?</h2>
         <p>
           A JSON to Excel converter turns JSON data, like an API response or an

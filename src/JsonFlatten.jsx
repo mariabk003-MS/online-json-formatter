@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { flattenJson, unflattenJson } from './flatten.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   {
@@ -86,6 +87,7 @@ function JsonFlatten() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-flatten" label="In short" />
         <h2>What Does Flattening JSON Mean?</h2>
         <p>
           Flattening turns nested JSON into a single level: every value gets one key that spells out its path, such
