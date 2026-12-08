@@ -24,6 +24,7 @@ import {
   printText,
   useJsonHandoff,
 } from './toolUtils.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 // Links longer than this may not work in every browser or chat app.
 const MAX_SHARE_LINK = 30000
@@ -528,6 +529,7 @@ function App() {
       )}
 
       <section className="seo-content">
+        <QuickAnswer slug="json-formatter" label="In short" />
         <h2>What Is a JSON Formatter?</h2>
         <p>
           A JSON formatter is a free online tool that makes JSON data easier

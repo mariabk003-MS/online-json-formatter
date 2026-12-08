@@ -76,6 +76,26 @@ export const QUICK_ANSWERS = {
     "Paste a JSON array and download a real Excel .xlsx file: one row per object, one column per key, nested objects as columns like contact.email, a bold frozen header, and real numbers you can sum. IDs longer than 15 digits are kept as text so Excel does not round them. Runs in your browser.",
   'json-editor':
     "Edit JSON as a tree instead of raw text: change values and keys, add, move, duplicate and delete items, and change types, with undo and redo. The JSON text updates as you edit and always stays valid. Runs in your browser.",
+  'json-formatter':
+    "Paste JSON and click Fix & Format: it is indented with 2, 3 or 4 spaces or a tab, checked, and common mistakes such as trailing commas, single quotes and comments are fixed and listed. See the result as code, a tree or a graph, minify it or sort the keys; large numbers stay exact. Runs in your browser.",
+  'json-viewer':
+    "Paste JSON or open a .json file to explore it as a collapsible tree or as a graph, so large and deeply nested data is easy to read. Runs in your browser, so nothing is uploaded.",
+  'json-validator':
+    "Paste JSON to check it against the JSON standard. An error shows the exact line and column, with the line marked red; valid JSON gets a report with its type, size and depth, plus a formatted copy and a tree view. Runs in your browser.",
+  'json-to-csv':
+    "Turn a JSON array into CSV: one row per object, one column per key, and nested objects as columns like address.city. Choose a comma, semicolon or tab, check the table preview, and download the .csv file. Runs in your browser.",
+  'json-to-typescript':
+    "Paste a JSON example and get TypeScript interfaces with nested types, arrays and optional fields. Types are not checked at runtime, so validate data you do not control as well, for example with a Zod schema. Runs in your browser.",
+  'json-compare':
+    "Put two JSON documents side by side to see exactly what was added, removed or changed. Each side can be pasted, uploaded or loaded from a URL. Runs in your browser.",
+  'json-to-yaml':
+    "Convert JSON into clean YAML with 2 or 4 spaces, for Docker Compose, Kubernetes, GitHub Actions and other config files. YAML holds the same data as JSON and also allows comments. Runs in your browser.",
+  'json-to-go':
+    "Paste JSON and get Go structs with json tags, nested types, slices and Go-style names such as UserID, with optional omitempty on fields that can be missing. Decode it with json.Unmarshal. Runs in your browser.",
+  'json-to-csharp':
+    "Paste JSON and get C# classes or records (C# 9+) with JsonPropertyName attributes for System.Text.Json, JsonProperty for Newtonsoft.Json, or none, plus nested classes and List<T> properties. Runs in your browser.",
+  'json-schema-generator':
+    "Paste example JSON and get a JSON Schema (draft 2020-12) with types, required fields and nested objects, ready to validate data in code or in the JSON Schema Validator. Runs in your browser.",
   'convert-json-to-excel':
     'The fastest way is an online converter that downloads a real .xlsx file. In Excel itself, use Data → Get Data → From File → From JSON (Power Query). For many files, use Python with pandas: pd.json_normalize(data).to_excel("data.xlsx").',
 }

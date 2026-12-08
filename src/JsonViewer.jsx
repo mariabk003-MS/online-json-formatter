@@ -8,6 +8,7 @@ import { JsonGraph } from './JsonGraph.jsx'
 import { ToolPanel, Tool, StatusBadge, Tabs, EmptyBox, Messages, OpenInMenu, UrlBox } from './ToolLayout.jsx'
 import { getErrorLocation, useLiveJsonCheck, describeText, readTextFile, describeFixes, useJsonHandoff, useUrlParam } from './toolUtils.js'
 import { safeFix } from './safeFix.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = {
   store: 'City Electronics',
@@ -212,6 +213,7 @@ function JsonViewer() {
       <Messages error={error} success={success} location={errorLocation} />
 
       <section className="seo-content">
+        <QuickAnswer slug="json-viewer" label="In short" />
         <h2>What Is a JSON Viewer?</h2>
         <p>
           A JSON viewer shows JSON data as a tree instead of plain text. Each

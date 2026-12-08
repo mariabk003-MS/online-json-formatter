@@ -16,6 +16,7 @@ import {
   useUrlParam,
 } from './toolUtils.js'
 import { parseExact, restoreBigNumbers } from './exactNumbers.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 // Gives a simple tip for the most common JSON mistakes.
 function getHint(text, message) {
@@ -293,6 +294,7 @@ function JsonValidator() {
       </div>
 
       <section className="seo-content">
+        <QuickAnswer slug="json-validator" label="In short" />
         <h2>What Is a JSON Validator?</h2>
         <p>
           A JSON validator checks whether your data follows the rules of the

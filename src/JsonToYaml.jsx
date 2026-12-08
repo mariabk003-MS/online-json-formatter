@@ -5,6 +5,7 @@ import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient, describeFixes } from './toolUtils.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   {
@@ -59,6 +60,7 @@ function JsonToYaml() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-yaml" label="In short" />
         <h2>What Is a JSON to YAML Converter?</h2>
         <p>
           A JSON to YAML converter rewrites JSON data in YAML format. YAML holds

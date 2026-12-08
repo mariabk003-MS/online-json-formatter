@@ -6,6 +6,7 @@ import CodeEditor from './CodeEditor.jsx'
 import { safeFix } from './safeFix.js'
 import { ToolPanel, Tool, StatusBadge, EmptyBox, Messages, UrlBox } from './ToolLayout.jsx'
 import { getErrorLocation, useLiveJsonCheck, describeText, readTextFile, fetchText, useJsonHandoff } from './toolUtils.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 // Parses JSON, and quietly repairs small mistakes (like trailing commas) if needed.
 function parseWithFix(text) {
@@ -391,6 +392,7 @@ function JsonCompare() {
       </ToolPanel>
 
       <section className="seo-content">
+        <QuickAnswer slug="json-compare" label="In short" />
         <h2>What Is a JSON Compare Tool?</h2>
         <p>
           A JSON compare tool (also called a JSON diff tool) checks two JSON

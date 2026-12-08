@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://onlinejsonhub.com/</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-viewer</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-validator</loc>
-<lastmod>2026-12-03</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-compare</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-xml</loc>
@@ -22,7 +22,7 @@
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-csv</loc>
-<lastmod>2026-12-03</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/csv-to-json</loc>
@@ -62,7 +62,7 @@
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-yaml</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/yaml-to-json</loc>
@@ -90,7 +90,7 @@
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-typescript</loc>
-<lastmod>2026-12-03</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/xml-formatter</loc>
@@ -126,7 +126,7 @@
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-schema-generator</loc>
-<lastmod>2026-12-03</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-sql</loc>
@@ -226,11 +226,11 @@
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-go</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-csharp</loc>
-<lastmod>2026-12-02</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://onlinejsonhub.com/json-to-kotlin</loc>

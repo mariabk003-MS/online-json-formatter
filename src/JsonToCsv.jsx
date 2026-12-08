@@ -7,6 +7,7 @@ import { ToolPanel, Tool, StatusBadge, Tabs, EmptyBox, PlainOutput, DataTable, M
 import { useLiveJsonCheck, describeText, formatSize, downloadText, readTextFile, useJsonHandoff, useUrlParam } from './toolUtils.js'
 import { safeFix } from './safeFix.js'
 import { Code } from './ArticlePage.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 
 // Turns nested objects into flat keys, e.g. { user: { name: 'Ali' } } -> { 'user.name': 'Ali' }
 function flattenObject(obj, prefix = '', output = {}) {
@@ -291,6 +292,7 @@ function JsonToCsv() {
       <Messages error={error} success={success} />
 
       <section className="seo-content">
+        <QuickAnswer slug="json-to-csv" label="In short" />
         <h2>What Is a JSON to CSV Converter?</h2>
         <p>
           A JSON to CSV converter changes JSON data into CSV (comma-separated

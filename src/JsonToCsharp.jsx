@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { jsonToCSharp } from './goCsharpGen.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   {"order_id":"A-2045","created_at":"2026-11-15T09:30:00Z","is_paid":true,"total":89.97,"discount":null,"customer":{"name":"James Smith","email":"james@example.com"},"items":[{"sku":"KB-01","quantity":1,"price":59.99},{"sku":"MS-02","quantity":2,"price":14.99,"gift_wrap":true}]},
@@ -63,6 +64,7 @@ function JsonToCsharp() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-csharp" label="In short" />
         <h2>What Is a JSON to C# Converter?</h2>
         <p>
           A JSON to C# converter reads example JSON, like an API response, and

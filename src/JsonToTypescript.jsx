@@ -4,6 +4,7 @@ import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 
@@ -144,6 +145,7 @@ function JsonToTypescript() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-typescript" label="In short" />
         <h2>What Is a JSON to TypeScript Converter?</h2>
         <p>
           A JSON to TypeScript converter reads example JSON, like an API

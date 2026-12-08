@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { jsonToGo } from './goCsharpGen.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   {
@@ -63,6 +64,7 @@ function JsonToGo() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-go" label="In short" />
         <h2>What Is a JSON to Go Converter?</h2>
         <p>
           A JSON to Go converter reads example JSON, like an API response or a

@@ -5,6 +5,7 @@ import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenient } from './toolUtils.js'
 import { inferModel, modelToJsonSchema } from './typeModel.js'
+import QuickAnswer from './QuickAnswer.jsx'
 
 const SAMPLE = JSON.stringify(
   {
@@ -59,6 +60,7 @@ function JsonSchemaGenerator() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-schema-generator" label="In short" />
         <h2>What Is a JSON Schema Generator?</h2>
         <p>
           A JSON Schema describes what valid JSON looks like: which fields
