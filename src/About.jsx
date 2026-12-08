@@ -1,5 +1,11 @@
 import './App.css'
 import NavBar from './NavBar.jsx'
+import { TOOL_GROUPS, GUIDES, DATASETS } from './toolsList.js'
+
+// Counted from the same lists the menu uses, so the numbers stay right when tools are added.
+const TOOL_COUNT = TOOL_GROUPS.reduce((sum, group) => sum + group.tools.length, 0)
+const GUIDE_COUNT = GUIDES.length
+const DATASET_COUNT = DATASETS.filter((item) => item.href !== '/datasets').length
 
 function About() {
   return (
@@ -9,109 +15,63 @@ function About() {
       <p>Free, fast, and private tools for working with JSON data.</p>
 
       <section className="seo-content">
-        <h2>What Is Online JSON Formatter?</h2>
-        <p>
-          Online JSON Formatter is a free set of browser-based tools for
-          formatting, viewing, validating, minifying, and converting JSON data.
-          No sign-up is needed, and your data is never uploaded to a server.
-        </p>
+        <aside className="quick-answer" aria-label="In short">
+          <strong>In short</strong>
+          <p>
+            Online JSON Formatter (onlinejsonhub.com) is a free collection of {TOOL_COUNT} JSON tools,{' '}
+            {GUIDE_COUNT} guides and {DATASET_COUNT} datasets, made by Maria. Everything runs in your browser: no
+            sign-up, no ads, and your data is never uploaded.
+          </p>
+        </aside>
 
         <h2>Who Built This Site</h2>
         <p>
-          Hi, I'm Maria. I created Online JSON Formatter after seeing how many
-          JSON tools were slow, cluttered with ads, or hard to use. I build and
-          improve each tool on this site myself, so you can format, validate,
-          and convert JSON in seconds.
+          Hi, I&apos;m Maria, the maker of Online JSON Formatter. I work with JSON every day, and I kept running into
+          JSON websites that were slow, full of ads, or quietly sent my data to a server. So I started building my
+          own tools, one at a time. The first version had a handful of tools; today there are more than 50, and in
+          December 2026 the site moved to its own domain, onlinejsonhub.com.
         </p>
-
-        <h2>How the Site Keeps Improving</h2>
         <p>
-          Every feature here was added step by step: formatting, validation,
-          minifying, file upload, a tree viewer, and converters between JSON
-          and CSV. I keep adding new tools and improving existing ones based
-          on what users need.
+          I write about what I learn while building it. My articles are on{' '}
+          <a href="https://dev.to/mariabk003ms" rel="noopener" target="_blank">DEV Community</a> and on{' '}
+          <a href="https://jsontools.hashnode.dev/" rel="noopener" target="_blank">Hashnode</a>, for example about
+          how many LLM tokens TOON really saves, and why <code>JSON.parse</code> silently changes 19-digit IDs.
         </p>
 
-        <h2>Tools Available</h2>
+        <h2>How Your Data Stays Private</h2>
         <ul>
-          <li>
-            <a href="/">JSON Formatter &amp; Validator</a>: format, validate,
-            and minify JSON. It automatically fixes common mistakes like
-            missing commas, single quotes, comments and missing brackets.
-          </li>
-          <li>
-            <a href="/json-viewer">JSON Viewer</a>: explore JSON as a
-            collapsible tree with colored values and item counts.
-          </li>
-          <li>
-            <a href="/json-validator">JSON Validator</a>: find the exact line
-            and column of any JSON error, with tips to fix it.
-          </li>
-          <li>
-            <a href="/json-compare">JSON Compare</a>: compare two JSON files and
-            see what was added, removed or changed.
-          </li>
-          <li><a href="/json-to-xml">JSON to XML Converter</a>: convert JSON data into clean, well-formed XML.</li>
-          <li>
-            <a href="/json-to-csv">JSON to CSV Converter</a>: turn JSON data
-            into a CSV file for Excel or Google Sheets.
-          </li>
-          <li>
-            <a href="/csv-to-json">CSV to JSON Converter</a>: turn spreadsheet
-            data into clean JSON, with nested objects and real data types.
-          </li>
-          <li><a href="/xml-to-json">XML to JSON Converter</a>: convert XML documents into JSON.</li>
-          <li>
-            <a href="/json-to-yaml">JSON to YAML</a> and{' '}
-            <a href="/yaml-to-json">YAML to JSON</a>: convert between JSON and YAML config files.
-          </li>
-          <li><a href="/json-minifier">JSON Minifier</a>: make JSON smaller and see how many bytes you saved.</li>
-          <li><a href="/json-repair">JSON Repair</a>: fix broken JSON automatically.</li>
-          <li><a href="/json-escape">JSON Escape / Unescape</a>: turn JSON into a safe string, or back.</li>
-          <li><a href="/json-sorter">JSON Sorter</a>: sort JSON keys from A to Z.</li>
-          <li><a href="/json-to-typescript">JSON to TypeScript</a>: generate TypeScript interfaces from JSON.</li>
-          <li>
-            <a href="/xml-formatter">XML Formatter</a> and{' '}
-            <a href="/yaml-formatter">YAML Formatter</a>: validate and beautify XML and YAML.
-          </li>
-          <li>
-            <a href="/base64-encode-decode">Base64</a> and{' '}
-            <a href="/url-encode-decode">URL</a> Encode / Decode: encode text for APIs and links.
-          </li>
-          <li><a href="/text-compare">Text Compare</a>: compare any two texts line by line.</li>
-          <li>
-            <a href="/json-schema-validator">JSON Schema Validator</a> and{' '}
-            <a href="/json-schema-generator">JSON Schema Generator</a>: check JSON against a schema, or create one.
-          </li>
-          <li>
-            <a href="/json-to-excel">JSON to Excel</a>,{' '}
-            <a href="/json-to-sql">JSON to SQL</a> and <a href="/sql-to-json">SQL to JSON</a>: move data
-            between JSON, spreadsheets and databases.
-          </li>
-          <li>
-            <a href="/json-to-python">JSON to Python</a> and <a href="/json-to-java">JSON to Java</a>:
-            generate typed classes from JSON.
-          </li>
-          <li>
-            <a href="/json-path">JSONPath Tester</a>, <a href="/json-size-calculator">JSON Size Calculator</a>{' '}
-            and <a href="/jwt-decoder">JWT Decoder</a>.
-          </li>
-          <li>
-            Free <a href="/tools">guides and datasets</a>, such as{' '}
-            <a href="/json-in-python">JSON in Python</a> and{' '}
-            <a href="/http-status-codes-json">HTTP status codes in JSON</a>.
-          </li>
-          <li><a href="/tools">All Tools</a>: every tool on one page.</li>
-          <li>
-            <a href="/common-json-errors">Common JSON Errors Guide</a>: wrong
-            and correct examples of the mistakes that break JSON.
-          </li>
+          <li><strong>Everything runs in your browser.</strong> We checked this with the browser&apos;s network log: formatting JSON and creating a share link send zero requests.</li>
+          <li><strong>Share links keep the data in the link itself</strong>, after the <code>#</code>, a part of the address that browsers never send to a server.</li>
+          <li><strong>No ads, no sign-up, and no analytics or third-party scripts</strong> on onlinejsonhub.com.</li>
+          <li>The site is a set of static pages hosted on Hostinger. Read the <a href="/privacy-policy">Privacy Policy</a> for details.</li>
         </ul>
 
-        <h2>Your Privacy</h2>
+        <h2>How Every Tool and Guide Is Checked</h2>
+        <p>Nothing goes live without being tested, and the guides only show results we actually got:</p>
+        <ul>
+          <li><strong>Code examples are run before they are published</strong>, in Node.js, Python, PowerShell and, for the Ruby generator, real Ruby 3.4.</li>
+          <li><strong>Converters are round-trip tested:</strong> data is converted and converted back to make sure nothing is lost.</li>
+          <li><strong>Numbers on the pages are measured</strong>, for example token counts with a real tokenizer, file sizes, and minify and gzip savings.</li>
+          <li><strong>Every page is checked in a browser</strong> on a phone-sized screen, for accessibility, and for broken links before each update.</li>
+          <li><strong>Edge cases are handled on purpose</strong>, such as 19-digit IDs, which the formatter and several other tools keep exact instead of rounding like <code>JSON.parse</code> does.</li>
+        </ul>
+
+        <h2>What You Will Find Here</h2>
+        <ul>
+          <li><strong>Format and check:</strong> the <a href="/">JSON Formatter</a> with auto-repair, <a href="/json-viewer">JSON Viewer</a>, <a href="/json-editor">JSON Editor</a>, <a href="/json-validator">JSON Validator</a> and <a href="/json-parser">JSON Parser</a>.</li>
+          <li><strong>Convert:</strong> CSV, Excel, TSV, XML, YAML, TOML, SQL, Markdown and HTML tables, and <a href="/json-to-toon">JSON to TOON</a> for smaller LLM prompts.</li>
+          <li><strong>Generate code:</strong> types and models for <a href="/json-to-typescript">TypeScript</a>, <a href="/json-to-zod">Zod</a>, <a href="/json-to-python">Python</a>, <a href="/json-to-java">Java</a>, <a href="/json-to-go">Go</a>, C#, Kotlin, Dart, Swift, Rust, PHP and <a href="/json-to-ruby">Ruby</a>, plus JSON Schema.</li>
+          <li><strong>Test data:</strong> the <a href="/json-generator">JSON Generator</a> for realistic fake records, and free <a href="/datasets">JSON datasets</a>.</li>
+          <li><strong>Guides:</strong> from <a href="/what-is-json">What Is JSON?</a> and the <a href="/json-cheat-sheet">JSON Cheat Sheet</a> to fixes for real error messages like <a href="/unexpected-token-in-json">Unexpected token</a>.</li>
+        </ul>
+        <p>See everything on one page in <a href="/tools">All Tools</a>.</p>
+
+        <h2>Feedback</h2>
         <p>
-          All JSON processing happens in your browser. Read our{' '}
-          <a href="/privacy-policy">Privacy Policy</a> to learn more.
+          Found a bug, or missing a tool? Leave a comment on one of my articles on{' '}
+          <a href="https://dev.to/mariabk003ms" rel="noopener" target="_blank">DEV</a> or{' '}
+          <a href="https://jsontools.hashnode.dev/" rel="noopener" target="_blank">Hashnode</a>. I read every
+          comment, and new tools are added based on what developers need.
         </p>
       </section>
 
