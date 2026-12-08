@@ -70,7 +70,8 @@ function About() {
         <p>
           Found a bug, or missing a tool? Leave a comment on one of my articles on{' '}
           <a href="https://dev.to/mariabk003ms" rel="noopener" target="_blank">DEV</a> or{' '}
-          <a href="https://jsontools.hashnode.dev/" rel="noopener" target="_blank">Hashnode</a>. I read every
+          <a href="https://jsontools.hashnode.dev/" rel="noopener" target="_blank">Hashnode</a>, or on the site's{' '}
+          <a href="https://www.producthunt.com/products/online-json-formatter" rel="noopener" target="_blank">Product Hunt page</a>. I read every
           comment, and new tools are added based on what developers need.
         </p>
       </section>
