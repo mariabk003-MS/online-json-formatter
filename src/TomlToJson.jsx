@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -60,6 +61,7 @@ function TomlToJson() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="toml-to-json" label="In short" />
         <h2>What Is TOML?</h2>
         <p>
           TOML (Tom&apos;s Obvious, Minimal Language) is a config file format built to be easy for people

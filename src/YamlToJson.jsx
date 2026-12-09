@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import yaml from 'js-yaml'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
@@ -88,6 +89,7 @@ function YamlToJson() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="yaml-to-json" label="In short" />
         <h2>What Is a YAML to JSON Converter?</h2>
         <p>
           A YAML to JSON converter reads YAML, the format used by most config

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -83,6 +84,7 @@ function JsonPathPage() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-path" label="In short" />
         <h2>What Is JSONPath?</h2>
         <p>
           JSONPath is a small query language for JSON, like XPath is for XML. It

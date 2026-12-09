@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -60,6 +61,7 @@ function JsonToToml() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-toml" label="In short" />
         <h2>What Does This Converter Do?</h2>
         <p>
           It writes the same data as TOML (Tom&apos;s Obvious, Minimal Language), the config format used

@@ -118,4 +118,24 @@ export const QUICK_ANSWERS = {
     "Paste JSON and get Kotlin data classes for kotlinx.serialization, Gson or Moshi: a class for every nested object, List for arrays, nullable types for missing values and camelCase names that keep the original key. Runs in your browser.",
   'xml-to-json':
     "Turn XML into JSON: elements become keys, attributes become @keys, repeated elements become arrays and numbers and true/false become real JSON types (you can turn this off). Copy or download the result. Runs in your browser.",
+  'json-path':
+    "Test JSONPath expressions on your JSON and see every match, with an optional path for each one. Supports $, .name, [*], ..name (search at every level), ranges and filters like [?(@.price < 10)], with a built-in cheat sheet and examples. Runs in your browser.",
+  'json-schema-validator':
+    "Check JSON data against a JSON Schema (draft-07, 2019-09 or 2020-12) and see every problem at once, in plain English, with its location like /tags/1. Checks formats such as email, date and uuid. Powered by Ajv and runs in your browser.",
+  'json-to-toml':
+    "Turn JSON into TOML 1.0, the config format of Cargo, pyproject.toml and Hugo: simple values first, nested objects as [sections]. Common JSON mistakes are fixed first. Copy or download the .toml file. Runs in your browser.",
+  'toml-to-json':
+    "Turn a TOML file such as Cargo.toml or pyproject.toml into JSON. Pick the indentation or minified output, see clear error messages for broken TOML, and copy or download the result. Comments are dropped because JSON has none. Runs in your browser.",
+  'yaml-to-json':
+    "Turn YAML config into JSON: nested maps, lists, multi-line text and anchors are supported, and several --- documents become a JSON array. Errors are marked with the line and column. Choose 2 spaces, 4 spaces or minified. Runs in your browser.",
+  'json-to-ruby':
+    "Paste JSON and get Ruby classes: one class per object, snake_case attributes, a from_hash method that builds nested classes, and to_h / to_json to turn them back into JSON. Choose a class or Data.define style. Tested in Ruby 3.4. Runs in your browser.",
+  'json-to-tsv':
+    "Turn a JSON array into TSV (tab-separated values): one row per object, nested keys joined with a dot, and commas that need no quotes. Copy it straight into Excel or Google Sheets, or download a .tsv file. Runs in your browser.",
+  'json-escape':
+    "Escape JSON into one safe string (quotes become \\\", line breaks \\n) to put it inside another JSON value, code or an environment variable, or unescape a string back into formatted JSON. Runs in your browser.",
+  'jwt-decoder':
+    "Paste a JWT and read its header and payload as JSON, with expiry and issue times shown as plain dates. Decoding does not verify the signature, so never trust a token just because it decodes. The token never leaves your browser.",
+  'json-to-html-table':
+    "Turn JSON into HTML <table> code: a header row from the keys and one row per item, with a live preview. Choose how nested objects appear and whether to add CSS. Every value is HTML-escaped, so it is safe to paste. Runs in your browser.",
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -65,6 +66,7 @@ function JsonToRuby() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-ruby" label="In short" />
         <h2>What Does This Generator Do?</h2>
         <p>
           Ruby&apos;s <code>JSON.parse</code> gives you plain hashes, so a typo like <code>post[&quot;tittle&quot;]</code>{' '}

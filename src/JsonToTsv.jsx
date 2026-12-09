@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -70,6 +71,7 @@ function JsonToTsv() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-tsv" label="In short" />
         <h2>What Is TSV?</h2>
         <p>
           TSV (tab-separated values) is a plain text table: one row per line, with a tab character between

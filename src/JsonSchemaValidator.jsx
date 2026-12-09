@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import './ToolPage.css'
 import NavBar from './NavBar.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import CodeEditor from './CodeEditor.jsx'
 import { ToolPanel, Tool, StatusBadge, EmptyBox, Messages, FaqSection, RelatedTools } from './ToolLayout.jsx'
@@ -224,6 +225,7 @@ function JsonSchemaValidator() {
       </ToolPanel>
 
       <section className="seo-content">
+        <QuickAnswer slug="json-schema-validator" label="In short" />
         <h2>What Is a JSON Schema Validator?</h2>
         <p>
           A JSON Schema is a JSON document that describes what valid data must

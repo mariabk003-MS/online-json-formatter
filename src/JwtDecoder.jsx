@@ -1,4 +1,5 @@
 import ConverterPage from './ConverterPage.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
@@ -79,6 +80,7 @@ function JwtDecoder() {
       actions={[{ label: 'Decode JWT', run: decodeJwt }]}
     >
       <section className="seo-content">
+        <QuickAnswer slug="jwt-decoder" label="In short" />
         <h2>What Is a JWT?</h2>
         <p>
           A JWT (JSON Web Token) is a short, signed piece of text used for

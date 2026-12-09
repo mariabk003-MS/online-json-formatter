@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -58,6 +59,7 @@ function JsonToHtmlTable() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-html-table" label="In short" />
         <h2>What Does This Converter Do?</h2>
         <p>
           It takes JSON, such as an API response or an export, and writes the HTML
