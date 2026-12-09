@@ -13,7 +13,7 @@ function WhatIsJson() {
       </p>
 
       <section className="seo-content">
-        <p>Last updated: November 12, 2026</p>
+        <p>Last updated: December 9, 2026</p>
         <QuickAnswer slug="what-is-json" />
 
         <h2>What Is JSON?</h2>
@@ -71,6 +71,17 @@ function WhatIsJson() {
           <li><strong>Array:</strong> an ordered list of values inside [ ].</li>
         </ul>
 
+        <h2>Who Created JSON?</h2>
+        <p>
+          JSON was described by Douglas Crockford in the early 2000s, as a
+          simpler way for web pages and servers to exchange data than XML. It
+          is now an official standard twice over: <strong>ECMA-404</strong> and{' '}
+          <strong>RFC 8259</strong>. RFC 8259 also says that JSON sent between
+          systems should use UTF-8 text. The official media type is{' '}
+          <code>application/json</code>, and files use the <code>.json</code>{' '}
+          extension (see <a href="/file-extensions-json">JSON file extensions and MIME type</a>).
+        </p>
+
         <h2>Objects and Arrays Together (Nested JSON)</h2>
         <p>
           Real JSON data often puts objects inside arrays, and arrays inside
@@ -112,6 +123,87 @@ function WhatIsJson() {
           <li>
             <strong>Sharing data between systems:</strong> programs written in
             different languages can exchange data easily.
+          </li>
+        </ul>
+
+        <h2>Reading and Writing JSON in Code</h2>
+        <p>
+          Every popular language has a built-in way to turn JSON text into data
+          and back. In JavaScript you use <code>JSON.parse</code> and{' '}
+          <code>JSON.stringify</code>:
+        </p>
+        <pre className="result-output">{`const text = '{"name": "Ayesha", "age": 25, "skills": ["HTML", "CSS"]}'
+
+const person = JSON.parse(text)       // text -> object
+console.log(person.name)              // Ayesha
+console.log(person.skills.length)     // 2
+
+console.log(JSON.stringify(person))   // object -> text
+// {"name":"Ayesha","age":25,"skills":["HTML","CSS"]}`}</pre>
+        <p>In Python the same job is done by the built-in <code>json</code> module:</p>
+        <pre className="result-output">{`import json
+
+person = json.loads('{"name": "Ayesha", "age": 25, "skills": ["HTML", "CSS"]}')
+print(person["name"])        # Ayesha
+print(json.dumps(person))    # {"name": "Ayesha", "age": 25, "skills": ["HTML", "CSS"]}`}</pre>
+        <p>
+          We ran both examples and the comments show the real output. More
+          detail: <a href="/javascript-json-parse">JSON.parse in JavaScript</a> and{' '}
+          <a href="/json-in-python">JSON in Python</a>.
+        </p>
+
+        <h2>JSON vs a JavaScript Object</h2>
+        <p>
+          JSON looks like a JavaScript object, but it is stricter. Code that
+          works in JavaScript can be invalid JSON:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>JavaScript object</th><th>JSON</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Keys</td><td>Quotes optional: <code>{'{ name: "Ali" }'}</code></td><td>Double quotes required: <code>{'{ "name": "Ali" }'}</code></td></tr>
+            <tr><td>Strings</td><td>Single or double quotes</td><td>Double quotes only</td></tr>
+            <tr><td>Comma after last item</td><td>Allowed</td><td>Not allowed</td></tr>
+            <tr><td>Comments</td><td>Allowed</td><td>Not allowed</td></tr>
+            <tr><td>Functions, <code>undefined</code></td><td>Allowed</td><td>Not possible. <code>JSON.stringify</code> leaves them out</td></tr>
+            <tr><td><code>NaN</code>, <code>Infinity</code></td><td>Allowed</td><td>Not possible. <code>JSON.stringify</code> writes <code>null</code></td></tr>
+          </tbody>
+        </table>
+        <p>You can see the last two rows in action:</p>
+        <pre className="result-output">{`JSON.stringify({ name: "Ali", greet() {}, nickname: undefined, score: NaN })
+// {"name":"Ali","score":null}`}</pre>
+        <p>
+          Single quotes, a trailing comma or a comment each make{' '}
+          <code>JSON.parse</code> throw a <code>SyntaxError</code>. Our{' '}
+          <a href="/json-repair">JSON Repair</a> tool fixes these automatically.
+        </p>
+
+        <h2>What JSON Cannot Do</h2>
+        <ul>
+          <li>
+            <strong>No date type.</strong> A date becomes a string. After{' '}
+            <code>JSON.stringify</code> and <code>JSON.parse</code>, a JavaScript{' '}
+            <code>Date</code> comes back as the text{' '}
+            <code>"2026-12-09T10:30:00.000Z"</code>, not as a date. You have to
+            convert it yourself.
+          </li>
+          <li>
+            <strong>Very large numbers can change.</strong> JSON itself has no
+            size limit, but JavaScript stores numbers as 64-bit floats. In our
+            test, <code>JSON.parse('{'{"id": 9007199254740993}'}')</code>{' '}
+            returned <code>9007199254740992</code> in JavaScript, while Python
+            kept <code>9007199254740993</code> exactly. Send long IDs as strings.
+            Our tools keep big numbers exact.
+          </li>
+          <li>
+            <strong>No comments.</strong> If you need notes in a config file,
+            see <a href="/json-comments">JSON comments</a> for the options.
+          </li>
+          <li>
+            <strong>No binary data.</strong> Images and files must be stored as
+            a link or as Base64 text (try the{' '}
+            <a href="/base64-encode-decode">Base64 encoder</a>).
           </li>
         </ul>
 
