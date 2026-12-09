@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -108,6 +109,7 @@ function JsonParser() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-parser" label="In short" />
         <h2>What Does a JSON Parser Do?</h2>
         <p>
           Parsing turns JSON text into data a program can use: objects, arrays, strings, numbers, booleans

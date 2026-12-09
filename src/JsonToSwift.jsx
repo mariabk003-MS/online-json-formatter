@@ -54,6 +54,7 @@ function JsonToSwift() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-swift" label="In short" />
         <h2>What Is a JSON to Swift Converter?</h2>
         <p>
           iOS and macOS apps read JSON with Swift&apos;s <code>Codable</code> protocol: you describe
@@ -208,3 +209,4 @@ func fetchWeather() async throws -> Weather {
 }
 
 export default JsonToSwift
+import QuickAnswer from './QuickAnswer.jsx'

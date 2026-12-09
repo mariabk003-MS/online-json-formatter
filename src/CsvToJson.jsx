@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import './App.css'
 import './ToolPage.css'
 import NavBar from './NavBar.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 import CodeEditor from './CodeEditor.jsx'
 import JsonHighlight from './JsonHighlight.jsx'
 import { Code } from './ArticlePage.jsx'
@@ -380,6 +381,7 @@ function CsvToJson() {
       )}
 
       <section className="seo-content">
+        <QuickAnswer slug="csv-to-json" label="In short" />
         <h2>What Is a CSV to JSON Converter?</h2>
         <p>
           A CSV to JSON converter turns rows from a CSV file into a list of

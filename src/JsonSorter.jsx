@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -67,6 +68,7 @@ function JsonSorter() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-sorter" label="In short" />
         <h2>What Is a JSON Sorter?</h2>
         <p>
           A JSON sorter puts the keys of every object in alphabetical order.

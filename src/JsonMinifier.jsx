@@ -66,6 +66,7 @@ function JsonMinifier() {
       ]}
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-minifier" label="In short" />
         <h2>What Is a JSON Minifier?</h2>
         <p>
           A JSON minifier removes every space, tab and line break that JSON does
@@ -142,3 +143,4 @@ minified = json.dumps(data, separators=(",", ":"))`}</Code>
 }
 
 export default JsonMinifier
+import QuickAnswer from './QuickAnswer.jsx'

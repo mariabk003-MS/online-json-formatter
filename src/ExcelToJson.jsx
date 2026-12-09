@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import './App.css'
 import './ToolPage.css'
 import NavBar from './NavBar.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import JsonHighlight from './JsonHighlight.jsx'
 import { ToolPanel, Tool, EmptyBox, Messages, FaqSection, RelatedTools, OpenInMenu } from './ToolLayout.jsx'
@@ -245,6 +246,7 @@ function ExcelToJson() {
       <Messages error={error} success={success} />
 
       <section className="seo-content">
+        <QuickAnswer slug="excel-to-json" label="In short" />
         <h2>How to Convert Excel to JSON</h2>
         <ol>
           <li>Drop your .xlsx file on the box, or click Upload.</li>

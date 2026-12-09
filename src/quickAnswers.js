@@ -98,4 +98,24 @@ export const QUICK_ANSWERS = {
     "Paste example JSON and get a JSON Schema (draft 2020-12) with types, required fields and nested objects, ready to validate data in code or in the JSON Schema Validator. Runs in your browser.",
   'convert-json-to-excel':
     'The fastest way is an online converter that downloads a real .xlsx file. In Excel itself, use Data → Get Data → From File → From JSON (Power Query). For many files, use Python with pandas: pd.json_normalize(data).to_excel("data.xlsx").',
+  'json-to-swift':
+    "Paste JSON and get Swift Codable structs: the right types, optionals for values that can be missing and CodingKeys where a JSON key is not a valid Swift name. Choose let or var properties and decode it with JSONDecoder. Runs in your browser.",
+  'json-to-xml':
+    "Turn JSON into well-formatted XML: keys become tags, array items repeat the tag, special characters are escaped and invalid key names are fixed. Change the root tag and indentation, then copy or download the XML. Runs in your browser.",
+  'csv-to-json':
+    "Turn CSV rows into a JSON array: the first row becomes the keys, the separator is detected for you, quoted values with commas are handled and numbers and true/false become real JSON types. Check the table, then copy or download. Runs in your browser.",
+  'excel-to-json':
+    "Drop an .xlsx file and get JSON with one object per row. Pick a sheet or all sheets. Numbers stay numbers, TRUE/FALSE become booleans, Excel dates become YYYY-MM-DD and formulas give their result. The file never leaves your browser.",
+  'json-minifier':
+    "Remove every space and line break JSON does not need and get one compact line with the same data. See the size before and after, fix trailing commas and single quotes automatically, and click Beautify to make it readable again. Runs in your browser.",
+  'json-parser':
+    "Parse JSON and see exactly what your code will receive: a report with the path, type and value of every item, plus warnings JSON.parse never gives, such as duplicate keys and large numbers that get rounded. Also unwraps stringified and escaped JSON.",
+  'json-sorter':
+    "Put the keys of every object in A to Z or Z to A order, at every level and inside arrays. Natural order puts item2 before item10, array order is kept, and small JSON mistakes are fixed first. Great before a Git diff. Runs in your browser.",
+  'json-to-sql':
+    "Turn a JSON array into a CREATE TABLE statement and INSERT rows for MySQL, PostgreSQL, SQLite or SQL Server. Column types come from your data, quotes are escaped and missing values become NULL. Copy or download the .sql file. Runs in your browser.",
+  'json-to-kotlin':
+    "Paste JSON and get Kotlin data classes for kotlinx.serialization, Gson or Moshi: a class for every nested object, List for arrays, nullable types for missing values and camelCase names that keep the original key. Runs in your browser.",
+  'xml-to-json':
+    "Turn XML into JSON: elements become keys, attributes become @keys, repeated elements become arrays and numbers and true/false become real JSON types (you can turn this off). Copy or download the result. Runs in your browser.",
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -56,6 +57,7 @@ function JsonToKotlin() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-kotlin" label="In short" />
         <h2>What Is a JSON to Kotlin Converter?</h2>
         <p>
           A JSON to Kotlin converter reads example JSON, like a response from

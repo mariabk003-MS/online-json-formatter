@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import './App.css'
 import './ToolPage.css'
 import NavBar from './NavBar.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 import CodeEditor from './CodeEditor.jsx'
 import { ToolPanel, Tool, StatusBadge, EmptyBox, XmlOutput, Messages } from './ToolLayout.jsx'
 import { useLiveJsonCheck, describeText, formatSize, downloadText, readTextFile } from './toolUtils.js'
@@ -280,6 +281,7 @@ function JsonToXml() {
       <Messages error={error} success={success} />
 
       <section className="seo-content">
+        <QuickAnswer slug="json-to-xml" label="In short" />
         <h2>What Is a JSON to XML Converter?</h2>
         <p>
           A JSON to XML converter changes JSON data into XML (Extensible Markup

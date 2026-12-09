@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -117,6 +118,7 @@ function XmlToJson() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="xml-to-json" label="In short" />
         <h2>What Is an XML to JSON Converter?</h2>
         <p>
           An XML to JSON converter reads an XML document and writes the same
