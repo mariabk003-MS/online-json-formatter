@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import './ToolPage.css'
 import NavBar from './NavBar.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import CodeEditor from './CodeEditor.jsx'
 import { ToolPanel, Tool, EmptyBox, Messages, FaqSection, RelatedTools } from './ToolLayout.jsx'
@@ -258,6 +259,7 @@ function TextCompare() {
       </ToolPanel>
 
       <section className="seo-content">
+        <QuickAnswer slug="text-compare" label="In short" />
         <h2>What Is a Text Compare Tool?</h2>
         <p>
           A text compare tool (also called a diff checker) shows the

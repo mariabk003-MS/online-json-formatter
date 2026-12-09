@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -73,6 +74,7 @@ function MarkdownTableToJson() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="markdown-table-to-json" label="In short" />
         <h2>What Does This Converter Do?</h2>
         <p>
           It reads tables written in GitHub Flavored Markdown (GFM), the format used in README files,

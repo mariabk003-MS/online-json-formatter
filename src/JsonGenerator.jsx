@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -93,6 +94,7 @@ function JsonGenerator() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-generator" label="In short" />
         <h2>What Is a JSON Generator?</h2>
         <p>
           A JSON generator creates sample data so you do not have to type it by hand. Developers use it to

@@ -138,4 +138,30 @@ export const QUICK_ANSWERS = {
     "Paste a JWT and read its header and payload as JSON, with expiry and issue times shown as plain dates. Decoding does not verify the signature, so never trust a token just because it decodes. The token never leaves your browser.",
   'json-to-html-table':
     "Turn JSON into HTML <table> code: a header row from the keys and one row per item, with a live preview. Choose how nested objects appear and whether to add CSS. Every value is HTML-escaped, so it is safe to paste. Runs in your browser.",
+  'base64-encode-decode':
+    "Encode text or JSON to Base64, or decode Base64 back to text, with full UTF-8 support (emoji and all languages), a URL-safe option and JSON results formatted for you. Remember: Base64 is not encryption, anyone can decode it. Runs in your browser.",
+  'json5-formatter':
+    "Format JSONC and JSON5 files, such as VS Code settings or tsconfig.json, without losing your comments. Errors show the exact line and column. Keep JSON5 syntax, write standard JSONC, or remove the comments for plain JSON. Runs in your browser.",
+  'json-generator':
+    "Write the shape of one record as a JSON template, put placeholders where random values should go, and generate up to 10,000 records of fake data for mock APIs, tests and demos. Nested objects and lists work. Runs in your browser.",
+  'json-size-calculator':
+    "See how many bytes your JSON takes: original, minified and gzipped size, plus the fields that make it big. Includes the size limits of popular services such as AWS Lambda, DynamoDB and MongoDB. Runs in your browser.",
+  'json-to-markdown-table':
+    "Turn JSON into a GitHub Flavored Markdown table for a README, pull request, wiki or AI prompt: a header row from the keys and one row per item. Choose the alignment, line up the columns and preview the result. Runs in your browser.",
+  'json-to-toon':
+    "Turn JSON into TOON, a compact format for LLM prompts that writes the keys of a list only once, like a table header. Lists of similar records get much smaller, the tool shows how much, and the data stays exactly the same. Runs in your browser.",
+  'markdown-table-to-json':
+    "Turn Markdown tables from README files, wikis or ChatGPT and Claude answers into JSON: the header row gives the keys and each row becomes an object. Paste a whole document and every table is found. Runs in your browser.",
+  'sql-to-json':
+    "Turn SQL INSERT statements, for example from a mysqldump or pg_dump file, into JSON: one object per row, with NULL, TRUE/FALSE and numbers as real JSON values. It reads INSERTs only and never runs SQL. Runs in your browser.",
+  'text-compare':
+    "Paste two versions of a text and see what changed: added lines in green, removed lines in red, with old and new line numbers. Ignore case or extra spaces, or show only the changes. Works for code, logs and config files. Runs in your browser.",
+  'toon-to-json':
+    "Turn TOON, the compact format used in LLM prompts, back into normal JSON your code can read. Comma, tab and pipe TOON all work without a setting, and errors such as a wrong row count are explained. Runs in your browser.",
+  'url-encode-decode':
+    "Percent-encode text for a URL (a space becomes %20) or decode it back. Encode one value, or a full URL while keeping its : / ? & = intact. Each line is handled on its own, so you can do a list at once. Runs in your browser.",
+  'xml-formatter':
+    "Format XML with 2 spaces, 4 spaces or tabs so every element sits on its own line, or minify it to one line. It checks that the XML is well-formed and keeps attributes, comments and CDATA. Runs in your browser.",
+  'yaml-formatter':
+    "Check YAML for mistakes and see the exact line and column of an error, then rewrite it with clean 2 or 4 space indentation. Validate keeps your file and comments unchanged; Format removes comments. Runs in your browser.",
 }

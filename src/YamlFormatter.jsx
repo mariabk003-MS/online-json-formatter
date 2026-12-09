@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import yaml from 'js-yaml'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
@@ -78,6 +79,7 @@ function YamlFormatter() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="yaml-formatter" label="In short" />
         <h2>What Is a YAML Formatter?</h2>
         <p>
           A YAML formatter checks YAML for mistakes and rewrites it with

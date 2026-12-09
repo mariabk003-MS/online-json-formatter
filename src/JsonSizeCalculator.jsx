@@ -1,4 +1,5 @@
 import ConverterPage from './ConverterPage.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
@@ -107,6 +108,7 @@ function JsonSizeCalculator() {
       actions={[{ label: 'Calculate Size', run: measure }]}
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-size-calculator" label="In short" />
         <h2>What Is a JSON Size Calculator?</h2>
         <p>
           A JSON size calculator measures how many bytes your JSON takes. This

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -100,6 +101,7 @@ function XmlFormatter() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="xml-formatter" label="In short" />
         <h2>What Is an XML Formatter?</h2>
         <p>
           An XML formatter (or XML beautifier) adds line breaks and indentation

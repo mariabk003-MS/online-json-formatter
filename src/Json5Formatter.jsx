@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -92,6 +93,7 @@ function Json5Formatter() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json5-formatter" label="In short" />
         <h2>Why a Separate Formatter for JSON with Comments?</h2>
         <p>
           Standard JSON has no comments, so most JSON formatters, including our main

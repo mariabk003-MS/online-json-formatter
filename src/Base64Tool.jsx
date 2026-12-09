@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -98,6 +99,7 @@ function Base64Tool() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="base64-encode-decode" label="In short" />
         <h2>What Is Base64 Encoding?</h2>
         <p>
           Base64 turns any data into plain text made of letters, numbers, + and

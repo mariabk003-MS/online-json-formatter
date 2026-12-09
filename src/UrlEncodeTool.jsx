@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -68,6 +69,7 @@ function UrlEncodeTool() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="url-encode-decode" label="In short" />
         <h2>What Is URL Encoding?</h2>
         <p>
           URL encoding, also called percent-encoding, replaces characters that

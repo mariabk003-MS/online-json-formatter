@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -56,6 +57,7 @@ function ToonToJson() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="toon-to-json" label="In short" />
         <h2>What Does This Converter Do?</h2>
         <p>
           It reads TOON, the compact Token-Oriented Object Notation used to send data to large language

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -69,6 +70,7 @@ function JsonToMarkdownTable() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-markdown-table" label="In short" />
         <h2>What Does This Converter Do?</h2>
         <p>
           It writes a Markdown table from JSON: a header row from the keys, the delimiter row

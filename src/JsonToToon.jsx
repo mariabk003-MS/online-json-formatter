@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import QuickAnswer from './QuickAnswer.jsx'
 import ConverterPage from './ConverterPage.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
@@ -59,6 +60,7 @@ function JsonToToon() {
       }
     >
       <section className="seo-content">
+        <QuickAnswer slug="json-to-toon" label="In short" />
         <h2>What Is TOON?</h2>
         <p>
           TOON (Token-Oriented Object Notation) is an open, human-readable format for the same data that

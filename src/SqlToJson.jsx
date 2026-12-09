@@ -1,4 +1,5 @@
 import ConverterPage from './ConverterPage.jsx'
+import QuickAnswer from './QuickAnswer.jsx'
 import { FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
@@ -136,6 +137,7 @@ function SqlToJson() {
       ]}
     >
       <section className="seo-content">
+        <QuickAnswer slug="sql-to-json" label="In short" />
         <h2>What Is a SQL to JSON Converter?</h2>
         <p>
           A SQL to JSON converter reads INSERT statements, like the ones in a
