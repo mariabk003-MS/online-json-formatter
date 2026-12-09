@@ -125,6 +125,13 @@ function DatasetsLibrary() {
           codes and IATA airport codes. The mock API data is made up, so it is
           safe to use in demos and screenshots.
         </p>
+        <p>
+          All {DATASET_CATALOG.length} datasets are also on GitHub:{' '}
+          <a href="https://github.com/mariabk003-MS/free-json-datasets" target="_blank" rel="noopener noreferrer">free-json-datasets</a>.
+          Clone the repo or fetch any file by its raw link. They are licensed under{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>,
+          so you can use them in any project as long as you credit Online JSON Hub with a link.
+        </p>
 
         <h2>How to Use These Datasets</h2>
         <ol>
