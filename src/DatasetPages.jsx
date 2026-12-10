@@ -136,6 +136,22 @@ export function FileExtensionsPage() {
         the <a href="/json-cheat-sheet">JSON Cheat Sheet</a> and <a href="/json-lines">JSON Lines</a>.
       </p>
 
+      <h2>How to Set the JSON Content-Type in Code</h2>
+      <p>Sending JSON from the browser with <code>fetch</code>:</p>
+      <pre className="result-output">{`fetch('/api/users', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: 'Ali' }),
+})`}</pre>
+      <p>Answering with JSON from a Node.js server:</p>
+      <pre className="result-output">{`res.setHeader('Content-Type', 'application/json')
+res.end(JSON.stringify({ ok: true }))`}</pre>
+      <p>
+        In Python, <code>requests.post(url, json=data)</code> turns the data into JSON and sets
+        <code>Content-Type: application/json</code> for you. If an API answers with
+        <code>415 Unsupported Media Type</code>, check that this header is set.
+      </p>
+
       <h2>How to Use This List</h2>
       <p>
         Servers send a MIME type in the <code>Content-Type</code> header so the
