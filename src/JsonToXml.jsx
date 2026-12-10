@@ -342,6 +342,144 @@ function JsonToXml() {
           Schema (XSD).
         </p>
 
+        <h2>Tricky Cases and What This Converter Does</h2>
+        <h3>Keys that are not valid XML names</h3>
+        <p>
+          XML tag names cannot contain spaces or symbols, cannot start with a
+          number and cannot start with the letters <code>xml</code>. The converter
+          fixes such keys instead of producing broken XML:
+        </p>
+        <Code label="JSON">{`{ "first name": "Emily", "2024": "yes", "xmlData": 1, "price($)": 5 }`}</Code>
+        <Code label="XML">{`<root>
+  <_2024>yes</_2024>
+  <first_name>Emily</first_name>
+  <_xmlData>1</_xmlData>
+  <price___>5</price___>
+</root>`}</Code>
+        <p>
+          Notice that <code>2024</code> moved to the top. JavaScript always lists
+          number-like keys first in an object, so they come first in the XML too.
+        </p>
+
+        <h3>Arrays inside arrays</h3>
+        <p>
+          A nested array has no key name for its items, so each inner item
+          becomes an <code>&lt;item&gt;</code> element:
+        </p>
+        <Code label="JSON">{`{ "matrix": [[1, 2], [3]] }`}</Code>
+        <Code label="XML">{`<root>
+  <matrix>
+    <item>1</item>
+    <item>2</item>
+  </matrix>
+  <matrix>
+    <item>3</item>
+  </matrix>
+</root>`}</Code>
+
+        <h3>JSON that starts with an array</h3>
+        <p>
+          XML must have exactly one root element, so a top-level array such as{' '}
+          <code>{'[{"id": 1}, {"id": 2}]'}</code> is wrapped in{' '}
+          <code>&lt;root&gt;</code> and every item becomes an{' '}
+          <code>&lt;item&gt;</code> element.
+        </p>
+
+        <h3>Empty values</h3>
+        <p>
+          An empty array <code>[]</code>, an empty object <code>{'{}'}</code> and{' '}
+          <code>null</code> all become a self-closing tag like{' '}
+          <code>&lt;tags/&gt;</code>. An empty string becomes{' '}
+          <code>&lt;note&gt;&lt;/note&gt;</code>, and <code>false</code> becomes{' '}
+          <code>&lt;ok&gt;false&lt;/ok&gt;</code>.
+        </p>
+
+        <h2>Converting Back: What a Round Trip Changes</h2>
+        <p>
+          XML has less information than JSON, so JSON → XML → JSON does not
+          always give you the same JSON back. Here is a real round trip with
+          this tool and our <a href="/xml-to-json">XML to JSON</a> converter:
+        </p>
+        <Code label="Original JSON">{`{ "id": 7, "active": true, "tags": ["admin"], "manager": null, "empty": [] }`}</Code>
+        <Code label="Back from XML">{`{ "user": { "id": 7, "active": true, "tags": "admin", "manager": "", "empty": "" } }`}</Code>
+        <ul>
+          <li><strong>One-item arrays become plain values.</strong> <code>["admin"]</code> turns into <code>"admin"</code>, because a single <code>&lt;tags&gt;</code> element looks the same as a normal field.</li>
+          <li><strong>null and empty arrays become empty strings.</strong> Both were written as an empty tag.</li>
+          <li><strong>Types depend on the reader.</strong> With the "Convert numbers and true/false" option turned off, you get <code>"7"</code> and <code>"true"</code> as text.</li>
+          <li>The root tag name (here <code>user</code>) becomes an extra outer key.</li>
+        </ul>
+        <p>
+          If the other system must read the data back as JSON, agree on an XML
+          Schema or keep JSON for that part.
+        </p>
+
+        <h2>Convert JSON to XML in JavaScript</h2>
+        <p>
+          JavaScript has no built-in JSON to XML function. This small recursive
+          function covers objects, arrays, null and escaping:
+        </p>
+        <Code label="JavaScript">{`function toXml(value, tag) {
+  if (value === null) return \`<\${tag}/>\`
+  if (Array.isArray(value)) return value.map((item) => toXml(item, tag)).join('')
+  if (typeof value === 'object') {
+    const inner = Object.entries(value).map(([key, child]) => toXml(child, key)).join('')
+    return \`<\${tag}>\${inner}</\${tag}>\`
+  }
+  const text = String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return \`<\${tag}>\${text}</\${tag}>\`
+}
+
+const data = JSON.parse('{"name": "Emily & Co", "tags": ["a", "b"], "active": true}')
+console.log(toXml(data, 'root'))
+// <root><name>Emily &amp; Co</name><tags>a</tags><tags>b</tags><active>true</active></root>`}</Code>
+        <p>
+          It does not fix invalid key names, so keys with spaces will still
+          produce broken XML. The converter on this page handles that for you.
+        </p>
+
+        <h2>Convert JSON to XML in Python</h2>
+        <p>
+          Python's standard library can build XML with{' '}
+          <code>xml.etree.ElementTree</code>, which also escapes special
+          characters:
+        </p>
+        <Code label="Python">{`import json
+import xml.etree.ElementTree as ET
+
+def build(parent, tag, value):
+    if isinstance(value, list):
+        for item in value:
+            build(parent, tag, item)
+        return
+    el = ET.SubElement(parent, tag)
+    if isinstance(value, dict):
+        for key, child in value.items():
+            build(el, key, child)
+    elif isinstance(value, bool):
+        el.text = "true" if value else "false"
+    elif value is not None:
+        el.text = str(value)
+
+data = json.loads('{"name": "Emily & Co", "tags": ["a", "b"], "active": true}')
+root = ET.Element("root")
+for key, value in data.items():
+    build(root, key, value)
+ET.indent(root)
+print(ET.tostring(root, encoding="unicode"))`}</Code>
+        <p>
+          The <code>bool</code> check matters: <code>str(True)</code> in Python
+          gives <code>True</code> with a capital T, while JSON and most XML
+          readers expect <code>true</code>.
+        </p>
+
+        <h2>Common Mistakes</h2>
+        <ul>
+          <li><strong>Forgetting the root element.</strong> A JSON object with two top-level keys would give two top-level XML elements, which is not valid XML. Always wrap the data in one root tag.</li>
+          <li><strong>Building XML by gluing strings without escaping.</strong> A value like <code>Tom &amp; Jerry</code> or <code>&lt;b&gt;</code> breaks the whole document unless <code>&amp;</code>, <code>&lt;</code> and <code>&gt;</code> are escaped.</li>
+          <li><strong>Expecting the same JSON back.</strong> As the round trip above shows, one-item arrays, nulls and types can change.</li>
+          <li><strong>Python's True/False.</strong> Using <code>str()</code> on booleans writes <code>True</code> and <code>False</code>.</li>
+        </ul>
+
         <h2>When You Still Need XML</h2>
         <p>
           Many older and enterprise systems only accept XML: SOAP web services,
@@ -372,6 +510,25 @@ function JsonToXml() {
           XML tag names cannot contain spaces or start with a number. Such
           characters are replaced with an underscore, and an underscore is added
           at the start when needed, so the XML stays valid.
+        </p>
+
+        <h3>Does the converter create XML attributes?</h3>
+        <p>
+          No. Every JSON value becomes its own element, which is the most
+          common and predictable mapping. If your target format needs
+          attributes, edit those few fields after converting.
+        </p>
+
+        <h3>Will I get the same JSON back if I convert the XML to JSON?</h3>
+        <p>
+          Not always. One-item arrays become single values, and null and empty
+          arrays become empty strings. See the round-trip example above.
+        </p>
+
+        <h3>Is my JSON uploaded anywhere?</h3>
+        <p>
+          No. The conversion runs in your browser with JavaScript, so your data
+          stays on your computer.
         </p>
 
         <h3>Is this JSON to XML converter free?</h3>
