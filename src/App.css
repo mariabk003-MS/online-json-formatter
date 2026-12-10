@@ -382,3 +382,15 @@ body.dark .quick-answer strong {
 body.dark .seo-content .quick-answer p {
   color: #dbe4f3;
 }
+
+/* Fazier launch badge in the homepage footer */
+.footer-badge {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.footer-badge img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
