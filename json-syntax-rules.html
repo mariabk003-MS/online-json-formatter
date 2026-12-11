@@ -37,7 +37,7 @@
       "description": "The complete JSON syntax on one page: the six data types, rules for keys, strings and numbers, and the mistakes that make JSON invalid.",
       "url": "https://onlinejsonhub.com/json-syntax-rules",
       "datePublished": "2026-11-08",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-11",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -83,6 +83,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Numbers like 007 are invalid. NaN, Infinity and hex numbers like 0x1F are not allowed either."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are duplicate keys allowed in JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They do not cause a parse error, but avoid them. JavaScript's JSON.parse and Python's json.loads both keep the last value, and other tools may behave differently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can JSON have comments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Standard JSON has no comments. Config formats like JSONC and JSON5 allow them, but a normal JSON parser rejects them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a plain string or number valid JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A single value such as \"hello\", 42 or null is a complete, valid JSON document."
           }
         }
       ]

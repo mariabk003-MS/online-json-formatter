@@ -421,6 +421,9 @@ export const FAQS = {
     ["Do JSON keys need double quotes?", "Yes. Every key must be a string in double quotes, for example \"name\". Single quotes and unquoted keys are not allowed."],
     ["Is a trailing comma allowed in JSON?", "No. A comma after the last item in an object or array makes the JSON invalid."],
     ["Can JSON numbers have leading zeros?", "No. Numbers like 007 are invalid. NaN, Infinity and hex numbers like 0x1F are not allowed either."],
+    ["Are duplicate keys allowed in JSON?", "They do not cause a parse error, but avoid them. JavaScript's JSON.parse and Python's json.loads both keep the last value, and other tools may behave differently."],
+    ["Can JSON have comments?", "No. Standard JSON has no comments. Config formats like JSONC and JSON5 allow them, but a normal JSON parser rejects them."],
+    ["Is a plain string or number valid JSON?", "Yes. A single value such as \"hello\", 42 or null is a complete, valid JSON document."],
   ],
   'http-status-codes-json': [
     ["What are HTTP status codes?", "Three-digit numbers a server sends with every response to say how the request went: 2xx success, 3xx redirect, 4xx client error and 5xx server error."],
