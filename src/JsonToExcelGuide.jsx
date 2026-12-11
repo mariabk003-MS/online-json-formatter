@@ -13,7 +13,7 @@ function JsonToExcelGuide() {
       </p>
 
       <section className="seo-content">
-        <p>Last updated: November 12, 2026</p>
+        <p>Last updated: December 11, 2026</p>
         <QuickAnswer slug="convert-json-to-excel" />
 
         <h2>Quick Answer</h2>
@@ -21,7 +21,9 @@ function JsonToExcelGuide() {
           The easiest way is to convert your JSON to a CSV file with our free{' '}
           <a href="/json-to-csv">JSON to CSV Converter</a>, then open the CSV
           in Excel. If you use a newer version of Excel, you can also import
-          JSON directly with Power Query.
+          JSON directly with Power Query. To skip the CSV step, our{' '}
+          <a href="/json-to-excel">JSON to Excel Converter</a> downloads a real
+          .xlsx file in one click.
         </p>
 
         <h2>Why I Built This Tool</h2>
@@ -55,6 +57,23 @@ Sara     Islamabad  2`}</pre>
           If your JSON looks messy, tidy it first with our{' '}
           <a href="/">JSON Formatter</a>, or explore its structure in the{' '}
           <a href="/json-viewer">JSON Viewer</a>.
+        </p>
+
+        <h2>Fastest: Download a Real .xlsx File</h2>
+        <p>
+          Our <a href="/json-to-excel">JSON to Excel Converter</a> builds the
+          Excel file for you, so there is no CSV import step:
+        </p>
+        <ol>
+          <li>Open the <a href="/json-to-excel">JSON to Excel Converter</a>.</li>
+          <li>Paste your JSON or drop a .json file.</li>
+          <li>Click Convert and download the .xlsx file.</li>
+        </ol>
+        <p>
+          Nested objects become columns like <code>contact.email</code>, numbers
+          stay real numbers so formulas work, and very long IDs are kept as text
+          so no digits are lost (see below). The file is made in your browser,
+          and nothing is uploaded.
         </p>
 
         <h2>Method 1: Convert JSON to CSV, Then Open in Excel (Easiest)</h2>
@@ -170,6 +189,72 @@ df.to_excel("data.xlsx", index=False)`}</pre>
           see <a href="/json-to-csv-python">How to Convert JSON to CSV in Python</a>.
         </p>
 
+        <h2>Nested JSON with Lists: One Row per Item</h2>
+        <p>
+          Real exports often have a list inside each record, such as the items
+          of an order:
+        </p>
+        <pre className="result-output">{`[
+  { "id": 1, "customer": { "name": "Emily", "city": "London" },
+    "items": [ { "sku": "A1", "qty": 2 }, { "sku": "B7", "qty": 1 } ] },
+  { "id": 2, "customer": { "name": "James", "city": "Leeds" },
+    "items": [ { "sku": "A1", "qty": 5 } ] }
+]`}</pre>
+        <p>
+          A plain <code>json_normalize(data)</code> flattens the{' '}
+          <code>customer</code> object, but the whole <code>items</code> list
+          ends up as text in a single cell:
+        </p>
+        <pre className="result-output">{`id  items                                               customer.name  customer.city
+1   [{'sku': 'A1', 'qty': 2}, {'sku': 'B7', 'qty': 1}]  Emily          London
+2   [{'sku': 'A1', 'qty': 5}]                           James          Leeds`}</pre>
+        <p>
+          To get one row per item, tell pandas where the list is with{' '}
+          <code>record_path</code>, and which parent fields to copy onto each
+          row with <code>meta</code>:
+        </p>
+        <pre className="result-output">{`items = pd.json_normalize(data, record_path="items", meta=["id", ["customer", "name"]])
+items.to_excel("items.xlsx", index=False)`}</pre>
+        <pre className="result-output">{`sku  qty  id  customer.name
+A1   2    1   Emily
+B7   1    1   Emily
+A1   5    2   James`}</pre>
+        <p>
+          You can also put orders and items on separate sheets of one file:
+        </p>
+        <pre className="result-output">{`with pd.ExcelWriter("orders.xlsx") as writer:
+    pd.json_normalize(data).drop(columns="items").to_excel(writer, sheet_name="orders", index=False)
+    items.to_excel(writer, sheet_name="items", index=False)`}</pre>
+
+        <h2>Long IDs Lose Their Last Digits</h2>
+        <p>
+          Excel stores numbers with about 15 significant digits. An ID like{' '}
+          <code>1849302746519283746</code> saved as a number comes back as{' '}
+          <code>1.849302746519284e+18</code>, and the last digits are gone.
+          When I wrote that ID to .xlsx with pandas, the file stored exactly
+          that rounded value.
+        </p>
+        <p>
+          The fix is to store such IDs as text. In pandas, convert the column
+          before saving:
+        </p>
+        <pre className="result-output">{`df["id"] = df["id"].astype(str)`}</pre>
+        <p>
+          Our <a href="/json-to-excel">JSON to Excel Converter</a> does this
+          automatically for whole numbers with 16 or more digits.
+        </p>
+
+        <h2>Excel Size Limits</h2>
+        <ul>
+          <li>1,048,576 rows per sheet</li>
+          <li>16,384 columns per sheet</li>
+          <li>32,767 characters per cell</li>
+        </ul>
+        <p>
+          If your JSON has more rows than that, split it into several files or
+          sheets, or load it into a database instead.
+        </p>
+
         <h2>Frequently Asked Questions</h2>
 
         <h3>Can Excel open a JSON file directly?</h3>
@@ -177,6 +262,21 @@ df.to_excel("data.xlsx", index=False)`}</pre>
           Newer versions of Excel can, using Data, then Get Data, then From
           JSON. Older versions cannot, so converting to CSV first is the
           simplest choice.
+        </p>
+
+        <h3>How do I convert nested JSON to Excel?</h3>
+        <p>
+          Nested objects can be flattened into columns like{' '}
+          <code>customer.name</code>, which our converter and pandas{' '}
+          <code>json_normalize</code> both do. For lists inside records, use{' '}
+          <code>record_path</code> in pandas to get one row per list item, or
+          expand the list column in Power Query.
+        </p>
+
+        <h3>Why did my long numbers change in Excel?</h3>
+        <p>
+          Excel keeps only about 15 significant digits, so longer numbers such
+          as IDs are rounded. Store them as text to keep every digit.
         </p>
 
         <h3>Is it free to convert JSON to Excel?</h3>
