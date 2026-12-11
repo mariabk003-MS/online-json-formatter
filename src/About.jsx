@@ -74,6 +74,11 @@ function About() {
           <a href="https://www.producthunt.com/products/online-json-formatter" rel="noopener" target="_blank">Product Hunt page</a>. I read every
           comment, and new tools are added based on what developers need.
         </p>
+        <p>
+          You can also{' '}
+          <a href="https://github.com/mariabk003-MS/online-json-formatter/issues" rel="noopener" target="_blank">report a problem on GitHub</a>.
+          The site&apos;s code is public there, so anyone can see how the tools work.
+        </p>
       </section>
 
       <footer className="site-footer">
