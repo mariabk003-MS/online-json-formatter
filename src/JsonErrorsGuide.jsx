@@ -272,6 +272,52 @@ function JsonErrorsGuide() {
           <a href="/json-repair"> JSON Repair</a>.
         </p>
 
+        <h2 id="cannot-coerce">Supabase: Cannot coerce the result to a single JSON object</h2>
+        <p>
+          This one is not a syntax error in your JSON. It comes from Supabase (and
+          PostgREST, the API layer under it) when you ask for exactly one row
+          with <code>.single()</code> but the query finds zero rows or more than
+          one. The response has HTTP status 406 and looks like this:
+        </p>
+        <pre className="result-output">{`{
+  "code": "PGRST116",
+  "message": "Cannot coerce the result to a single JSON object",
+  "details": "The result contains 0 rows",
+  "hint": null
+}`}</pre>
+        <p>
+          The <code>details</code> line tells you which case you hit: 0 rows
+          means nothing matched your filter, and a bigger number means several
+          rows matched. Here is what each method returns, tested with
+          supabase-js (postgrest-js 2.120):
+        </p>
+        <table>
+          <thead>
+            <tr><th>Rows found</th><th><code>.single()</code></th><th><code>.maybeSingle()</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>the row as an object</td><td>the row as an object</td></tr>
+            <tr><td>0</td><td>error PGRST116, status 406</td><td><code>data</code> is <code>null</code>, no error</td></tr>
+            <tr><td>2 or more</td><td>error PGRST116, status 406</td><td>error PGRST116: &quot;JSON object requested, multiple (or no) rows returned&quot;</td></tr>
+          </tbody>
+        </table>
+        <p><strong>How to fix it:</strong></p>
+        <ul>
+          <li><strong>The row may not exist</strong> (a profile that is not created yet, a wrong ID): use <code>.maybeSingle()</code> and check for <code>null</code>.</li>
+          <li><strong>Several rows match</strong>: make the filter unique, for example by the primary key, or add <code>.limit(1)</code> before <code>.single()</code> if any one of them is fine.</li>
+          <li><strong>You expected a row but got 0</strong>: check the filter value, and check your Row Level Security policies, because rows you are not allowed to see are not returned.</li>
+        </ul>
+        <pre className="result-output">{`const { data, error } = await supabase
+  .from('profiles')
+  .select()
+  .eq('id', userId)
+  .maybeSingle()
+
+if (error) throw error
+if (data === null) {
+  // no profile yet: show a "create profile" screen
+}`}</pre>
+
         <h2>Frequently Asked Questions</h2>
 
         <h3>Why does the error point to the wrong line?</h3>
@@ -292,6 +338,13 @@ function JsonErrorsGuide() {
           Yes. Once your JSON is valid, use the{' '}
           <a href="/json-to-csv">JSON to CSV Converter</a> to open it in Excel
           or Google Sheets.
+        </p>
+
+        <h3>What does PGRST116 mean in Supabase?</h3>
+        <p>
+          You used <code>.single()</code>, but the query found zero rows or more
+          than one. Use <code>.maybeSingle()</code> when the row may not exist, or
+          make the filter match exactly one row.
         </p>
       </section>
 
