@@ -88,8 +88,8 @@ with open("questions.jsonl", encoding="utf-8") as f:
         If the third line of the file is <code>{'{"question": broken}'}</code> (the
         text is missing its quotes), this prints the good records and
         <code> Line 3 is not valid JSON: Expecting value: line 1 column 14 (char 13)</code>.
-        Paste the bad line into the <a href="/json-validator">JSON Validator</a> to see
-        exactly what is wrong with it.
+        To check a whole file at once, paste it into the <a href="/jsonl-validator">JSONL Validator</a>:
+        it lists every broken line with its real line number and the reason.
       </p>
 
       <h2>Read JSONL in JavaScript</h2>

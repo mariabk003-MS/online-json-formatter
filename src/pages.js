@@ -78,6 +78,7 @@ export const PAGES = {
   '/json-editor': () => import('./JsonEditor.jsx'),
   '/json-to-php': () => import('./JsonToPhp.jsx'),
   '/json-to-ruby': () => import('./JsonToRuby.jsx'),
+  '/jsonl-validator': () => import('./JsonlValidator.jsx'),
   '/converting-circular-structure-to-json': () => import('./GuideCircularJson.jsx'),
   '/bad-escaped-character-in-json': () => import('./GuideBadEscape.jsx'),
   '/pretty-print-json': () => import('./GuidePrettyPrint.jsx'),

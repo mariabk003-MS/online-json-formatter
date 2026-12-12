@@ -86,6 +86,13 @@ export const FAQS = {
     ["Why does JSON.parse change my large numbers?", "JavaScript numbers are exact only up to 9,007,199,254,740,991. Larger integers, such as 19-digit ids, are rounded. The parser warns about each one so you can send them as strings instead."],
     ["Is my JSON uploaded?", "No. Parsing happens in your browser and your data never leaves your device."],
   ],
+  'jsonl-validator': [
+    ['How do I validate a JSONL file?', 'Paste the JSON Lines or drop the .jsonl file and click Validate JSONL. Every line is parsed on its own, and each broken line is listed with its line number, column and the reason.'],
+    ['Why does a normal JSON validator say my JSONL file is invalid?', 'A JSON validator reads the whole file as one document, and a JSONL file has one document per line, so it fails at the second line. A JSONL validator checks each line separately.'],
+    ['Are JSONL and NDJSON the same?', 'Yes. Both mean one JSON value per line, separated by line breaks. The usual extensions are .jsonl and .ndjson.'],
+    ['Can I convert JSONL to a JSON array?', 'Yes. Click JSONL to JSON Array to wrap all records in one array, or JSON Array to JSONL to write each item of an array on its own line.'],
+    ['Is my file uploaded?', 'No. Everything runs in your browser and your data never leaves your device.'],
+  ],
   'json-to-tsv': [
     ["How do I convert JSON to TSV?", "Paste a JSON array of objects and click Convert to TSV. Each object becomes a row and each key a column, with a tab between values. Copy the result or download a .tsv file."],
     ["How do I paste JSON data into Excel or Google Sheets?", "Convert it to TSV here, click Copy, then click a cell in your sheet and press Ctrl + V. Spreadsheets split pasted text on tabs, so every value lands in its own cell."],

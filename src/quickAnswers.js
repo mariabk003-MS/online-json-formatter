@@ -130,6 +130,8 @@ export const QUICK_ANSWERS = {
     "Turn YAML config into JSON: nested maps, lists, multi-line text and anchors are supported, and several --- documents become a JSON array. Errors are marked with the line and column. Choose 2 spaces, 4 spaces or minified. Runs in your browser.",
   'json-to-ruby':
     "Paste JSON and get Ruby classes: one class per object, snake_case attributes, a from_hash method that builds nested classes, and to_h / to_json to turn them back into JSON. Choose a class or Data.define style. Tested in Ruby 3.4. Runs in your browser.",
+  'jsonl-validator':
+    'Paste JSON Lines (JSONL or NDJSON) and every line is checked on its own: each broken line is listed with its line number, column and reason, and the summary shows which fields are in every record. Convert JSONL to a JSON array and back. Runs in your browser.',
   'json-to-tsv':
     "Turn a JSON array into TSV (tab-separated values): one row per object, nested keys joined with a dot, and commas that need no quotes. Copy it straight into Excel or Google Sheets, or download a .tsv file. Runs in your browser.",
   'json-escape':

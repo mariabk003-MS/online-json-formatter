@@ -307,6 +307,10 @@
       "destination": "/json-to-ruby.html"
     },
     {
+      "source": "/jsonl-validator",
+      "destination": "/jsonl-validator.html"
+    },
+    {
       "source": "/json-path",
       "destination": "/json-path.html"
     },
