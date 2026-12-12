@@ -157,7 +157,7 @@ export const QUICK_ANSWERS = {
   'sql-to-json':
     "Turn SQL INSERT statements, for example from a mysqldump or pg_dump file, into JSON: one object per row, with NULL, TRUE/FALSE and numbers as real JSON values. It reads INSERTs only and never runs SQL. Runs in your browser.",
   'text-compare':
-    "Paste two versions of a text and see what changed: added lines in green, removed lines in red, with old and new line numbers. Ignore case or extra spaces, or show only the changes. Works for code, logs and config files. Runs in your browser.",
+    "Paste two versions of a text and see what changed: added lines in green, removed lines in red, the changed words highlighted inside each line, and old and new line numbers. Ignore case or extra spaces, or show only the changes. Works for code, logs and config files. Runs in your browser.",
   'toon-to-json':
     "Turn TOON, the compact format used in LLM prompts, back into normal JSON your code can read. Comma, tab and pipe TOON all work without a setting, and errors such as a wrong row count are explained. Runs in your browser.",
   'url-encode-decode':

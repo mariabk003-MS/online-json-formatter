@@ -162,6 +162,7 @@ export const FAQS = {
   ],
   'text-compare': [
     ["What does the text compare tool do?", "It compares two texts line by line and shows which lines were added, removed or stayed the same, with line numbers."],
+    ["Does it highlight the changed words?", "Yes. When a line was edited, the old and new versions are shown as a pair and the exact words that changed are highlighted inside them. Words that stayed the same keep the normal color."],
     ["Can I ignore spaces or upper and lower case?", "Yes. Turn on Ignore spaces or Ignore case to skip differences you do not care about."],
     ["Is there a size limit?", "It works best with texts up to a few thousand lines each. Very large texts may take a moment to compare."],
     ["Is my text uploaded?", "No. The comparison runs in your browser and your text never leaves your device."],

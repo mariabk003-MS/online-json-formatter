@@ -8,73 +8,7 @@ import CodeEditor from './CodeEditor.jsx'
 import { ToolPanel, Tool, EmptyBox, Messages, FaqSection, RelatedTools } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { describeText } from './toolUtils.js'
-
-// Comparing is slow for huge texts, so the changed middle part is limited.
-const MAX_CELLS = 9_000_000
-
-// Line-by-line difference (longest common subsequence).
-// Returns rows like { type: 'same' | 'added' | 'removed', text, oldLine, newLine }.
-function diffLines(oldText, newText, ignoreCase, ignoreSpaces) {
-  const a = oldText.split('\n')
-  const b = newText.split('\n')
-  const key = (line) => {
-    let k = ignoreSpaces ? line.replace(/\s+/g, ' ').trim() : line
-    if (ignoreCase) k = k.toLowerCase()
-    return k
-  }
-  const ka = a.map(key)
-  const kb = b.map(key)
-
-  // Skip the lines that are the same at the start and the end.
-  let start = 0
-  while (start < a.length && start < b.length && ka[start] === kb[start]) start++
-  let endA = a.length
-  let endB = b.length
-  while (endA > start && endB > start && ka[endA - 1] === kb[endB - 1]) {
-    endA--
-    endB--
-  }
-
-  const n = endA - start
-  const m = endB - start
-  if (n * m > MAX_CELLS) {
-    throw new Error('These texts are too different and too long to compare here. Try smaller parts.')
-  }
-
-  // table[i][j] = length of the common part of a[start+i..] and b[start+j..]
-  const width = m + 1
-  const table = new Uint32Array((n + 1) * width)
-  for (let i = n - 1; i >= 0; i--) {
-    for (let j = m - 1; j >= 0; j--) {
-      table[i * width + j] =
-        ka[start + i] === kb[start + j]
-          ? table[(i + 1) * width + j + 1] + 1
-          : Math.max(table[(i + 1) * width + j], table[i * width + j + 1])
-    }
-  }
-
-  const rows = []
-  for (let i = 0; i < start; i++) rows.push({ type: 'same', text: b[i], oldLine: i + 1, newLine: i + 1 })
-  let i = 0
-  let j = 0
-  while (i < n || j < m) {
-    if (i < n && j < m && ka[start + i] === kb[start + j]) {
-      rows.push({ type: 'same', text: b[start + j], oldLine: start + i + 1, newLine: start + j + 1 })
-      i++
-      j++
-    } else if (j < m && (i >= n || table[i * width + j + 1] >= table[(i + 1) * width + j])) {
-      rows.push({ type: 'added', text: b[start + j], newLine: start + j + 1 })
-      j++
-    } else {
-      rows.push({ type: 'removed', text: a[start + i], oldLine: start + i + 1 })
-      i++
-    }
-  }
-  for (let k = 0; endA + k < a.length; k++) {
-    rows.push({ type: 'same', text: b[endB + k], oldLine: endA + k + 1, newLine: endB + k + 1 })
-  }
-  return rows
-}
+import { diffLines } from './textDiff.js'
 
 const SAMPLE_OLD = `Dear Emily,
 
@@ -140,7 +74,8 @@ function TextCompare() {
       <h1>Text Compare – Find the Difference Between Two Texts</h1>
       <p>
         Compare two texts line by line and see exactly what was added or
-        removed. Works for code, config files, letters and lists.
+        removed, with the changed words highlighted inside each line. Works for
+        code, config files, letters and lists.
       </p>
 
       <div className="editor-layout">
@@ -250,7 +185,11 @@ function TextCompare() {
                 <span className="text-diff-num">{row.oldLine || ''}</span>
                 <span className="text-diff-num">{row.newLine || ''}</span>
                 <span className="text-diff-mark">{row.type === 'added' ? '+' : row.type === 'removed' ? '−' : ''}</span>
-                <span className="text-diff-text">{row.text || ' '}</span>
+                <span className="text-diff-text">
+                  {row.parts
+                    ? row.parts.map((part, k) => (part.changed ? <mark key={k}>{part.text}</mark> : part.text))
+                    : row.text || ' '}
+                </span>
               </div>
             ))}
             {shown.length === 0 && <EmptyBox>No differences found.</EmptyBox>}
@@ -265,7 +204,9 @@ function TextCompare() {
           A text compare tool (also called a diff checker) shows the
           differences between two versions of a text. Lines that were added are
           green, lines that were removed are red, and unchanged lines stay
-          plain, each with its old and new line number.
+          plain, each with its old and new line number. When only part of a
+          line changed, the exact words are highlighted, so you do not have to
+          read both lines letter by letter.
         </p>
 
         <h2>How to Compare Two Texts</h2>
@@ -280,6 +221,7 @@ function TextCompare() {
         <ul>
           <li>Line-by-line comparison with old and new line numbers.</li>
           <li>Added and removed lines in clear colors.</li>
+          <li>Changed words highlighted inside each line, so a new date or price stands out.</li>
           <li>Options to ignore case and extra spaces.</li>
           <li>Works with code, CSV, logs, config files and normal text.</li>
           <li>Runs in your browser. Your text is never uploaded.</li>
@@ -290,8 +232,18 @@ function TextCompare() {
           Lines that exist only in the original text are marked as removed,
           lines that exist only in the changed text are marked as added, and
           lines that are the same in both stay plain. A changed line shows up as
-          a pair: the new version marked as added and the old version marked as
-          removed, right next to each other, so the difference is easy to spot.
+          a pair: the old version marked as removed and the new version marked as
+          added, right below it. Inside the pair, the words that changed get a
+          stronger color (crossed out in the old line), and the words that stayed
+          the same keep the normal color.
+        </p>
+        <p>
+          For example, if <code>Shipped on Monday</code> became{' '}
+          <code>Shipped on Tuesday</code>, only <code>Monday</code> and{' '}
+          <code>Tuesday</code> are highlighted. Numbers stay whole, so a price
+          change from 49.99 to 69.49 is shown as one change, not as a few
+          changed digits. When two lines have no word in common, the whole line
+          is simply marked as removed or added.
         </p>
 
         <h2>When to Ignore Case or Spaces</h2>

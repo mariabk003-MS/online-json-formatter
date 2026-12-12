@@ -1375,6 +1375,22 @@ body.dark .tool-page .more-menu-list button:hover {
   color: #f87171;
 }
 
+/* The exact words that changed inside a changed line */
+.text-diff-text mark {
+  border-radius: 3px;
+  color: #fff;
+}
+
+.text-diff-added .text-diff-text mark {
+  background: rgba(34, 197, 94, 0.45);
+}
+
+.text-diff-removed .text-diff-text mark {
+  background: rgba(239, 68, 68, 0.45);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+
 /* ---------- Graph view (JsonGraph.jsx) ---------- */
 .graph-wrap {
   display: flex;
