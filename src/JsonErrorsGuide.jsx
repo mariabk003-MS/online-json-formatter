@@ -303,7 +303,7 @@ function JsonErrorsGuide() {
         </table>
         <p><strong>How to fix it:</strong></p>
         <ul>
-          <li><strong>The row may not exist</strong> (a profile that is not created yet, a wrong ID): use <code>.maybeSingle()</code> and check for <code>null</code>.</li>
+          <li><strong>The row may not exist</strong> (a profile that is not created yet, a wrong ID): use <code>.maybeSingle()</code> and check for <code>null</code>. Do this for reads only. On <code>update()</code> or <code>delete()</code>, <code>.maybeSingle()</code> counts the rows in your app after the database has already made the change, so it cannot stop a write that hit too many rows. Filter by the primary key instead.</li>
           <li><strong>Several rows match</strong>: make the filter unique, for example by the primary key, or add <code>.limit(1)</code> before <code>.single()</code> if any one of them is fine.</li>
           <li><strong>You expected a row but got 0</strong>: check the filter value, and check your Row Level Security policies, because rows you are not allowed to see are not returned.</li>
         </ul>
