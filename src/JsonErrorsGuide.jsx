@@ -259,7 +259,7 @@ function JsonErrorsGuide() {
           <li><strong>Illegal trailing comma before end of object</strong>: a comma after the last item (Python 3.13 and newer).</li>
           <li><strong>Expecting &apos;,&apos; delimiter</strong>: a comma is missing between two items.</li>
           <li><strong>Expecting value: line 1 column 1 (char 0)</strong>: the text is empty, or it is not JSON at all, for example an HTML error page.</li>
-          <li><strong>Extra data</strong>: there is more than one JSON value, often a <a href="/json-lines">JSON Lines</a> file. Read it line by line instead.</li>
+          <li><strong>Extra data</strong>: there is more than one JSON value, often a <a href="/json-lines">JSON Lines</a> file. Read it line by line instead, and check it with the <a href="/jsonl-validator">JSONL Validator</a>.</li>
         </ul>
         <p>
           For JavaScript messages like &quot;Unexpected token &lt; in JSON at position 0&quot;,

@@ -85,7 +85,8 @@ curl --json @user.json https://api.example.com/users`}</Code>
   https://api.example.com/users`}</Code>
       <p>
         Use <code>-X PATCH</code> the same way for partial updates. Add as many <code>-H</code> lines as
-        the API needs.
+        the API needs. To see what is inside a JWT bearer token, paste it into the{' '}
+        <a href="/jwt-decoder">JWT Decoder</a>.
       </p>
 
       <h2>Sending JSON with curl on Windows</h2>

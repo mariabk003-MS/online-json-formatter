@@ -96,7 +96,9 @@ function JsonRepair() {
           The tool reports exactly what it changed: <em>Fixed 6 problems: quotes
           added around a key, single quote changed to double quote,
           True/False/None changed to true/false/null, missing comma added,
-          trailing comma removed (×2).</em>
+          trailing comma removed (×2).</em> To see the before and after side by
+          side, paste both versions into <a href="/text-compare">Text Compare</a>,
+          which highlights the exact words that changed.
         </p>
 
         <h2>Where Broken JSON Comes From</h2>

@@ -101,7 +101,7 @@ df.to_csv("users.csv", index=False)`}</Code>
 
       <h2>Common Errors</h2>
       <ul>
-        <li><strong>ValueError: Trailing data</strong> (pandas): the file is JSON Lines, one object per line. Use <code>pd.read_json(&quot;file.json&quot;, lines=True)</code>.</li>
+        <li><strong>ValueError: Trailing data</strong> (pandas): the file is JSON Lines, one object per line. Use <code>pd.read_json(&quot;file.json&quot;, lines=True)</code>. The <a href="/jsonl-validator">JSONL Validator</a> shows if every line is valid.</li>
         <li><strong>json.decoder.JSONDecodeError</strong>: the JSON itself is invalid. Check it with the <a href="/json-validator">JSON Validator</a>.</li>
         <li><strong>dict contains fields not in fieldnames</strong>: some rows have extra keys. Collect all keys first, as shown above.</li>
       </ul>

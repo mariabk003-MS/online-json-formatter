@@ -119,7 +119,8 @@ with open("questions.jsonl", "r", encoding="utf-8") as f:
 Is JSON a language?`}</Code>
       <p>
         This reads one line at a time, so it works for files far bigger than your memory.
-        More about the format in <a href="/json-lines">JSON Lines (JSONL)</a>.
+        More about the format in <a href="/json-lines">JSON Lines (JSONL)</a>. To find a
+        broken line in such a file, use the <a href="/jsonl-validator">JSONL Validator</a>.
       </p>
 
       <h2>Get JSON from an API</h2>

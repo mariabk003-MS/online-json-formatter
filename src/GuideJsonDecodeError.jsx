@@ -116,7 +116,7 @@ print(json.dumps(data))
           <tr><td><code>Expecting property name enclosed in double quotes</code></td><td><code>{'{'}&apos;name&apos;: &apos;Emily&apos;{'}'}</code></td><td>Single quotes or a key without quotes. Use double quotes.</td></tr>
           <tr><td><code>Illegal trailing comma before end of object</code></td><td><code>{'{'}&quot;name&quot;: &quot;Emily&quot;,{'}'}</code></td><td>A comma after the last item. Remove it. Older Python versions report this as <code>Expecting property name enclosed in double quotes</code>.</td></tr>
           <tr><td><code>Expecting &apos;,&apos; delimiter</code></td><td><code>{'{'}&quot;a&quot;: 1 &quot;b&quot;: 2{'}'}</code></td><td>A missing comma between items.</td></tr>
-          <tr><td><code>Extra data</code></td><td>two objects on two lines</td><td>More than one JSON value, often a <a href="/json-lines">JSON Lines</a> file. Parse each line with <code>json.loads</code>.</td></tr>
+          <tr><td><code>Extra data</code></td><td>two objects on two lines</td><td>More than one JSON value, often a <a href="/json-lines">JSON Lines</a> file. Parse each line with <code>json.loads</code>, or check the file with the <a href="/jsonl-validator">JSONL Validator</a>.</td></tr>
           <tr><td><code>Unterminated string starting at</code></td><td><code>{'{'}&quot;name&quot;: &quot;Emily{'}'}</code></td><td>A missing closing quote.</td></tr>
           <tr><td><code>Invalid control character at</code></td><td>a real line break inside a string</td><td>Write it as <code>\n</code>, or pass <code>strict=False</code> to accept it.</td></tr>
         </tbody>

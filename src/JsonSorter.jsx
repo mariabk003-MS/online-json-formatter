@@ -112,7 +112,7 @@ function JsonSorter() {
         <h2>Why Sort JSON Keys?</h2>
         <ul>
           <li><strong>Cleaner Git diffs:</strong> when every file uses the same key order, a diff only shows real changes, not keys that moved around.</li>
-          <li><strong>Easier comparing:</strong> sort two files before comparing them by eye. (The <a href="/json-compare">JSON Compare</a> tool already ignores key order.)</li>
+          <li><strong>Easier comparing:</strong> sort two files before comparing them by eye. (The <a href="/json-compare">JSON Compare</a> tool already ignores key order. For files that are not JSON, use <a href="/text-compare">Text Compare</a>.)</li>
           <li><strong>Finding keys fast:</strong> in a config with dozens of settings, alphabetical order makes each one easy to find.</li>
           <li><strong>Translation files:</strong> keeping language files like en.json and de.json in the same order makes missing keys obvious.</li>
         </ul>
