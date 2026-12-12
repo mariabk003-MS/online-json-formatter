@@ -78,6 +78,7 @@ export const FAQS = {
     ["How do I generate random JSON data?", "Write a JSON template with placeholders such as {{fullName}}, {{email}} or {{int(1, 100)}}, enter how many records you need and click Generate JSON. Each click gives new random values."],
     ["Can I generate nested objects and arrays?", "Yes. Nested objects are filled too, and an array that starts with {{repeat(n)}} or {{repeat(min, max)}} repeats the item after it, so you can create lists of any length."],
     ["Is the generated data real?", "No. Names, emails, phone numbers and companies are made up. Emails use example domains and phone numbers use the fictional 555 range, so the data is safe to use in tests."],
+    ["Is this an online JSON maker?", "Yes. It makes JSON from a template filled with random values, up to 10,000 records at a time. To write your own JSON by hand, use the JSON Editor."],
     ["Is my template uploaded?", "No. The data is generated in your browser and nothing leaves your device."],
   ],
   'json-parser': [

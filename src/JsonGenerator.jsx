@@ -101,7 +101,12 @@ function JsonGenerator() {
           fill a mock API, test a table or chart with many rows, seed a database, write unit tests, or show a
           design with realistic content. This one works from a template: you write the shape of one record in
           normal JSON, put placeholders where random values should go, and the tool creates as many records
-          as you need.
+          as you need. Some people call this a JSON maker or a mock data generator.
+        </p>
+        <p>
+          Want to make a JSON file by hand instead of random data? Build it in the{' '}
+          <a href="/json-editor">JSON Editor</a>, which keeps it valid as you type, or follow{' '}
+          <a href="/how-to-create-json-file">How to Create a JSON File</a>.
         </p>
 
         <h2>How to Generate JSON Data</h2>
