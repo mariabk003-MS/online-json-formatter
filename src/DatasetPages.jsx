@@ -1,5 +1,5 @@
-// The five Datasets pages. Each shows free JSON data with Copy / Download.
-import { DatasetPage } from './ArticlePage.jsx'
+// The six Datasets pages. Each shows free JSON data with Copy / Download.
+import { DatasetPage, Code } from './ArticlePage.jsx'
 import {
   HTTP_STATUS_CODES,
   PROGRAMMING_LANGUAGES,
@@ -7,6 +7,93 @@ import {
   PACKAGE_JSON_TEMPLATE,
   TSCONFIG_TEMPLATE,
 } from './datasets.js'
+import { LANGUAGES } from './datasets2.js'
+
+export function LanguageCodesPage() {
+  const differentB = { sq: 'alb', hy: 'arm', eu: 'baq', my: 'bur', zh: 'chi', cs: 'cze', nl: 'dut', fr: 'fre', ka: 'geo', de: 'ger', el: 'gre', is: 'ice', mk: 'mac', mi: 'mao', ms: 'may', fa: 'per', ro: 'rum', sk: 'slo', bo: 'tib', cy: 'wel' }
+  return (
+    <DatasetPage
+      h1="ISO 639-1 Language Codes List in JSON"
+      intro={`All ${LANGUAGES.length} two-letter ISO 639-1 language codes with their three-letter ISO 639-2 codes, English names and native names, as free JSON to copy or download.`}
+      data={LANGUAGES}
+      fileName="language-codes.json"
+      license
+      faqKey="language-codes-json"
+      related={[
+        ['/datasets', 'Countries, currencies and more datasets'],
+        ['/json-to-csv', 'Turn this list into CSV'],
+        ['/json-to-typescript', 'Generate TypeScript types'],
+        ['/programming-languages-json', 'Programming languages JSON'],
+      ]}
+    >
+      <h2>About This Dataset</h2>
+      <p>
+        Each item has four fields: <code>code</code> (ISO 639-1, two letters),{' '}
+        <code>iso639_2</code> (ISO 639-2/T, three letters), <code>name</code> (the
+        English name) and <code>nativeName</code> (the name in the language
+        itself).
+      </p>
+      <ul>
+        <li>The list of codes comes from the ISO 639-2 registration authority at the Library of Congress, which lists all {LANGUAGES.length} two-letter codes.</li>
+        <li>English and native names come from Unicode CLDR, the same data browsers use. Where CLDR has no native name, <code>nativeName</code> is <code>null</code> instead of a guess.</li>
+        <li>For three codes the official name is kept because CLDR uses a different one: <code>tl</code> is Tagalog (CLDR says Filipino), <code>tw</code> is Twi (CLDR says Akan) and <code>bn</code> is Bengali (CLDR says Bangla).</li>
+      </ul>
+
+      <h2>How to Use It</h2>
+      <p>Look up a language by its code in JavaScript:</p>
+      <Code label="JavaScript (Node.js or a bundler)">{`import languages from './language-codes.json' with { type: 'json' }
+
+const byCode = Object.fromEntries(languages.map((l) => [l.code, l]))
+byCode.ur.name        // "Urdu"
+byCode.ur.nativeName  // "اردو"
+byCode.de.iso639_2    // "deu"`}</Code>
+      <p>And in Python:</p>
+      <Code label="Python">{`import json
+
+with open("language-codes.json", encoding="utf-8") as f:
+    languages = json.load(f)
+
+by_code = {l["code"]: l for l in languages}
+print(by_code["fr"]["nativeName"])  # français`}</Code>
+      <p>
+        If you only need the English name of one code in a browser, you do not
+        need a file at all. <code>Intl.DisplayNames</code> is built in:
+      </p>
+      <Code label="JavaScript">{`new Intl.DisplayNames(['en'], { type: 'language' }).of('ur')       // "Urdu"
+new Intl.DisplayNames(['en'], { type: 'language' }).of('en-US')    // "American English"
+new Intl.DisplayNames(['en'], { type: 'language' }).of('zh-Hant')  // "Traditional Chinese"`}</Code>
+      <p>
+        A JSON file is still handy when you need the full list, for example to
+        fill a language dropdown, or the same names on the server and in every
+        browser.
+      </p>
+
+      <h2>ISO 639-1, ISO 639-2 and Tags Like en-US</h2>
+      <ul>
+        <li><strong>ISO 639-1</strong> codes have two letters (<code>en</code>, <code>ur</code>). There are {LANGUAGES.length} of them, for widely used languages.</li>
+        <li><strong>ISO 639-2</strong> codes have three letters and cover many more languages. For {Object.keys(differentB).length} languages there are two versions: a terminology code (T) and an older bibliographic code (B), for example German <code>deu</code> (T) and <code>ger</code> (B). This list uses the T code.</li>
+        <li><strong>Language tags</strong> such as <code>en-US</code> or <code>zh-Hant</code> are used in the HTML <code>lang</code> attribute and the <code>Accept-Language</code> header. They start with a code from this list and add a region or script.</li>
+      </ul>
+
+      <h2>All Language Codes</h2>
+      <table>
+        <thead>
+          <tr><th>Code</th><th>ISO 639-2</th><th>Language</th><th>Native name</th></tr>
+        </thead>
+        <tbody>
+          {LANGUAGES.map((l) => (
+            <tr key={l.code}>
+              <td><code>{l.code}</code></td>
+              <td>{l.iso639_2}{differentB[l.code] ? ` / ${differentB[l.code]}` : ''}</td>
+              <td>{l.name}</td>
+              <td>{l.nativeName || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </DatasetPage>
+  )
+}
 
 export function HttpStatusCodesPage() {
   const groups = ['Informational', 'Success', 'Redirection', 'Client Error', 'Server Error']

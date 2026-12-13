@@ -375,6 +375,10 @@
       "destination": "/programming-languages-json.html"
     },
     {
+      "source": "/language-codes-json",
+      "destination": "/language-codes-json.html"
+    },
+    {
       "source": "/file-extensions-json",
       "destination": "/file-extensions-json.html"
     },

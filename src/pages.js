@@ -92,6 +92,7 @@ export const PAGES = {
   '/http-status-codes-json': () => import('./DatasetPages.jsx').then((m) => ({ default: m.HttpStatusCodesPage })),
   '/programming-languages-json': () => import('./DatasetPages.jsx').then((m) => ({ default: m.ProgrammingLanguagesPage })),
   '/file-extensions-json': () => import('./DatasetPages.jsx').then((m) => ({ default: m.FileExtensionsPage })),
+  '/language-codes-json': () => import('./DatasetPages.jsx').then((m) => ({ default: m.LanguageCodesPage })),
   '/package-json-template': () => import('./DatasetPages.jsx').then((m) => ({ default: m.PackageJsonPage })),
   '/tsconfig-json-template': () => import('./DatasetPages.jsx').then((m) => ({ default: m.TsconfigPage })),
   '/datasets': () => import('./DatasetsLibrary.jsx'),

@@ -445,6 +445,12 @@ export const FAQS = {
     ["Can I use this data for free?", "Yes. Copy or download the JSON and use it in apps, tests, demos or dropdown lists."],
     ["Why is a language's year different elsewhere?", "Sources sometimes use the first public release, the first stable version or the announcement date. This list uses the year each language first appeared publicly."],
   ],
+  'language-codes-json': [
+    ["What is an ISO 639-1 language code?", "A two-letter code for a language, such as en for English or ur for Urdu. There are 183 of them, and they are the start of language tags like en-US used in HTML and HTTP."],
+    ["What is the difference between ISO 639-1 and ISO 639-2?", "ISO 639-1 codes have two letters and cover widely used languages. ISO 639-2 codes have three letters and cover many more. This list gives both for every two-letter code."],
+    ["Why is nativeName null for some languages?", "The native names come from Unicode CLDR. When CLDR has no native name for a language, the field is null instead of a guess."],
+    ["Can I use this data for free?", "Yes. Copy or download the JSON and use it in apps, language pickers, tests and demos."],
+  ],
   'file-extensions-json': [
     ["What is a MIME type?", "A MIME type (media type) tells browsers and servers what kind of file they are handling, for example application/json for JSON or image/png for PNG images."],
     ["What MIME type should I use for JSON?", "Use application/json. For JSON Lines, application/x-ndjson is common, and for JSON-LD use application/ld+json."],

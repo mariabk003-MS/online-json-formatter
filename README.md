@@ -145,6 +145,7 @@
 - [All datasets](https://onlinejsonhub.com/datasets): Browse every free JSON dataset.
 - [HTTP Status Codes](https://onlinejsonhub.com/http-status-codes-json): All HTTP status codes with meanings.
 - [Programming Languages](https://onlinejsonhub.com/programming-languages-json): Popular languages with years and creators.
+- [Language Codes (ISO 639-1)](https://onlinejsonhub.com/language-codes-json): All 183 language codes with native names.
 - [File Extensions & MIME Types](https://onlinejsonhub.com/file-extensions-json): Content types for common files.
 - [package.json Template](https://onlinejsonhub.com/package-json-template): A modern package.json, explained.
 - [tsconfig.json Template](https://onlinejsonhub.com/tsconfig-json-template): Recommended TypeScript settings.

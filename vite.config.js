@@ -96,6 +96,7 @@ export default defineConfig({
         jsonSyntaxRules: fileURLToPath(new URL('./json-syntax-rules.html', import.meta.url)),
         httpStatusCodesJson: fileURLToPath(new URL('./http-status-codes-json.html', import.meta.url)),
         programmingLanguagesJson: fileURLToPath(new URL('./programming-languages-json.html', import.meta.url)),
+        languageCodesJson: fileURLToPath(new URL('./language-codes-json.html', import.meta.url)),
         fileExtensionsJson: fileURLToPath(new URL('./file-extensions-json.html', import.meta.url)),
         packageJsonTemplate: fileURLToPath(new URL('./package-json-template.html', import.meta.url)),
         tsconfigJsonTemplate: fileURLToPath(new URL('./tsconfig-json-template.html', import.meta.url)),
