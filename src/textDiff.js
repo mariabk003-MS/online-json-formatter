@@ -100,7 +100,8 @@ export function wordDiff(oldLine, newLine, ignoreCase = false, ignoreSpaces = fa
 // Returns rows like { type: 'same' | 'added' | 'removed', text, oldLine, newLine, parts? }.
 // In each changed block the removed lines come first, then the added lines,
 // and a removed line and the added line in the same place get word-level parts.
-export function diffLines(oldText, newText, ignoreCase = false, ignoreSpaces = false) {
+// With interleave, each removed line is followed right away by the added line it pairs with.
+export function diffLines(oldText, newText, ignoreCase = false, ignoreSpaces = false, { interleave = false } = {}) {
   const a = oldText.split('\n')
   const b = newText.split('\n')
   const ka = a.map((line) => lineKey(line, ignoreCase, ignoreSpaces))
@@ -138,7 +139,14 @@ export function diffLines(oldText, newText, ignoreCase = false, ignoreSpaces = f
         added[k].parts = words.newParts
       }
     }
-    rows.push(...removed, ...added)
+    if (interleave) {
+      for (let k = 0; k < Math.max(removed.length, added.length); k++) {
+        if (k < removed.length) rows.push(removed[k])
+        if (k < added.length) rows.push(added[k])
+      }
+    } else {
+      rows.push(...removed, ...added)
+    }
     if (pi < endA) {
       rows.push({ type: 'same', text: b[pj], oldLine: pi + 1, newLine: pj + 1 })
       i++

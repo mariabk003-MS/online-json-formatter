@@ -1821,3 +1821,14 @@ body.dark .dataset-actions {
     flex: 1 1 auto;
   }
 }
+
+/* JSON Repair "What changed": only the input line number */
+.text-diff-row.text-diff-one-num {
+  grid-template-columns: 44px 22px 1fr;
+}
+
+.text-diff-more {
+  padding: 8px 16px;
+  color: #a8a29a;
+  font-size: 0.9em;
+}

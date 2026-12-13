@@ -9,6 +9,7 @@ import { ToolPanel, Tool, EmptyBox, Messages, FaqSection, RelatedTools } from '.
 import { FAQS } from './pageFaqs.js'
 import { describeText } from './toolUtils.js'
 import { diffLines } from './textDiff.js'
+import DiffRows from './DiffRows.jsx'
 
 const SAMPLE_OLD = `Dear Emily,
 
@@ -180,18 +181,7 @@ function TextCompare() {
         {!rows && <EmptyBox>The differences will appear here.</EmptyBox>}
         {rows && (
           <div className="text-diff">
-            {shown.map((row, index) => (
-              <div key={index} className={`text-diff-row text-diff-${row.type}`}>
-                <span className="text-diff-num">{row.oldLine || ''}</span>
-                <span className="text-diff-num">{row.newLine || ''}</span>
-                <span className="text-diff-mark">{row.type === 'added' ? '+' : row.type === 'removed' ? '−' : ''}</span>
-                <span className="text-diff-text">
-                  {row.parts
-                    ? row.parts.map((part, k) => (part.changed ? <mark key={k}>{part.text}</mark> : part.text))
-                    : row.text || ' '}
-                </span>
-              </div>
-            ))}
+            <DiffRows rows={shown} />
             {shown.length === 0 && <EmptyBox>No differences found.</EmptyBox>}
           </div>
         )}

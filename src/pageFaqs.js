@@ -47,6 +47,7 @@ export const FAQS = {
   'json-repair': [
     ['What can the JSON repair tool fix?', 'It fixes missing or extra commas, missing colons, single or curly quotes, keys without quotes, // and /* */ comments, line breaks inside strings, Python True/False/None, missing quotes and missing closing brackets.'],
     ['Will it change my data?', 'No. Text inside your strings is never changed, except that real line breaks and tabs are turned into \\n and \\t, which JSON requires.'],
+    ['Can I see exactly what was changed?', 'Yes. Under the result, the What changed box shows each fixed line: your original line in red and the fixed line in green below it, with the added or removed characters highlighted.'],
     ['What if the JSON cannot be repaired?', 'The tool shows the line and column where the problem is and highlights it, so you can fix the rest by hand.'],
     ['Is my JSON sent to a server?', 'No. The repair runs in your browser. Your JSON stays on your device.'],
   ],

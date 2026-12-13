@@ -1,10 +1,13 @@
 import ConverterPage from './ConverterPage.jsx'
-import { FaqSection, RelatedTools } from './ToolLayout.jsx'
+import { FaqSection, RelatedTools, ToolPanel } from './ToolLayout.jsx'
 import { FAQS } from './pageFaqs.js'
 import { Code } from './ArticlePage.jsx'
 import { parseJsonLenientExact, describeFixes } from './toolUtils.js'
 import { restoreBigNumbers } from './exactNumbers.js'
 import QuickAnswer from './QuickAnswer.jsx'
+import { safeFix } from './safeFix.js'
+import { diffLines } from './textDiff.js'
+import DiffRows from './DiffRows.jsx'
 
 const bigNote = (n) => (n ? ` ${n === 1 ? '1 large number' : `${n} large numbers`} kept exactly as written.` : '')
 
@@ -21,6 +24,41 @@ const SAMPLE = [
   '  "address": {"city": "London", "country": "United Kingdom",},',
   '}',
 ].join('\n')
+
+// At most this many changed lines are listed under the result.
+const MAX_CHANGE_ROWS = 400
+
+// The fixes made, line by line: each original line (red) right above its fixed
+// version (green), with the exact characters that changed highlighted.
+// safeFix keeps the line layout, so line numbers match the input box.
+function RepairChanges({ text }) {
+  const trimmed = text.trim()
+  const firstLine = text.slice(0, text.indexOf(trimmed)).split('\n').length - 1
+  let rows
+  try {
+    rows = diffLines(trimmed, safeFix(trimmed, {}), false, false, { interleave: true })
+  } catch {
+    return null
+  }
+  const changed = rows
+    .filter((row) => row.type !== 'same')
+    .map((row) => (row.oldLine ? { ...row, oldLine: row.oldLine + firstLine } : row))
+  if (changed.length === 0) return null
+  const lineCount = new Set(changed.map((row) => row.oldLine).filter(Boolean)).size
+  return (
+    <ToolPanel
+      title="What changed"
+      statusLeft={`${lineCount} ${lineCount === 1 ? 'line' : 'lines'} changed · red: your text, green: fixed · numbers are lines in your input`}
+    >
+      <div className="text-diff">
+        <DiffRows rows={changed.slice(0, MAX_CHANGE_ROWS)} showNewLine={false} />
+        {changed.length > MAX_CHANGE_ROWS && (
+          <div className="text-diff-more">…and {changed.length - MAX_CHANGE_ROWS} more changed lines.</div>
+        )}
+      </div>
+    </ToolPanel>
+  )
+}
 
 function JsonRepair() {
   return (
@@ -41,6 +79,7 @@ function JsonRepair() {
             return {
               output: restoreBigNumbers(JSON.stringify(data, null, 2)),
               message: (report ? describeFixes(report) : 'Your JSON was already valid. It has been formatted.') + bigNote(bigNumbers),
+              extra: report ? <RepairChanges text={text} /> : null,
             }
           },
         },
@@ -60,7 +99,8 @@ function JsonRepair() {
         <ol>
           <li>Paste your broken JSON into the box, or click Sample to see an example.</li>
           <li>Click Repair JSON, or press Ctrl + Enter.</li>
-          <li>Read the list of fixes that were made, then click Copy or Download.</li>
+          <li>Read the list of fixes, and check the What changed box under the result to see each fixed line.</li>
+          <li>Click Copy or Download.</li>
         </ol>
 
         <h2>What It Fixes</h2>
@@ -96,9 +136,15 @@ function JsonRepair() {
           The tool reports exactly what it changed: <em>Fixed 6 problems: quotes
           added around a key, single quote changed to double quote,
           True/False/None changed to true/false/null, missing comma added,
-          trailing comma removed (×2).</em> To see the before and after side by
-          side, paste both versions into <a href="/text-compare">Text Compare</a>,
-          which highlights the exact words that changed.
+          trailing comma removed (×2).</em>
+        </p>
+        <p>
+          Under the result, the <strong>What changed</strong> box lists every line
+          that was fixed: your original line in red with its line number, and the
+          fixed line in green right below it. The characters that were added or
+          removed are highlighted, so a single added comma or quote is easy to
+          see. Lines that needed no fix are not shown. To compare any two texts
+          yourself, use <a href="/text-compare">Text Compare</a>.
         </p>
 
         <h2>Where Broken JSON Comes From</h2>

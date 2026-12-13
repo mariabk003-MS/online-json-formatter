@@ -73,7 +73,8 @@ const OUTPUTS = {
 //   sample                    text loaded by the Sample button
 //   actions                   [{ label, run(text) → { output, message } }]
 //                             the first one is the big blue button; run() may throw an Error;
-//                             it may also return type: 'json' | 'plain' ... to pick the result view
+//                             it may also return type: 'json' | 'plain' ... to pick the result view,
+//                             and extra: a React element shown under the messages (JSON Repair's changes)
 //   outputType                'json' | 'yaml' | 'xml' | 'plain'
 //   download                  { fileName, mimeType }
 //   options                   optional extra controls shown under the action buttons
@@ -116,6 +117,7 @@ function ConverterPage({
   const [error, setError] = useState('')
   const [errorLocation, setErrorLocation] = useState(null)
   const [success, setSuccess] = useState('')
+  const [extra, setExtra] = useState(null)
   const [cursor, setCursor] = useState({ line: 1, column: 1 })
   const fileInputRef = useRef(null)
   const [urlOpen, setUrlOpen] = useState(false)
@@ -130,12 +132,14 @@ function ConverterPage({
     setError('')
     setErrorLocation(null)
     setSuccess('')
+    setExtra(null)
   }
 
   // run() may also return a Promise (e.g. when a library is loaded only when needed).
   async function run(action, text = input) {
     if (!text.trim()) {
       setOutput('')
+      setExtra(null)
       setSuccess('')
       setError(`Please paste your ${inputTitle.replace(/ input$/i, '')} first.`)
       return
@@ -147,12 +151,14 @@ function ConverterPage({
         downloadBlob(result.download.blob, result.download.fileName)
       }
       setOutput(result.output)
+      setExtra(result.extra || null)
       setResultType(result.type || outputType)
       setError('')
       setErrorLocation(null)
       setSuccess(result.message || 'Done!')
     } catch (err) {
       setOutput('')
+      setExtra(null)
       setSuccess('')
       setError(err.message)
       setErrorLocation(err.location || null)
@@ -310,6 +316,8 @@ function ConverterPage({
       </div>
 
       <Messages error={error} success={success} location={errorLocation} />
+
+      {extra}
 
       {preview && output && (
         <section className="html-preview" aria-label={previewTitle}>
