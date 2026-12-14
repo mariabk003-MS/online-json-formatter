@@ -528,7 +528,9 @@ function JsonEditor() {
           A JSON editor lets you change JSON without hunting for commas and brackets in a wall of
           text. Each value appears in a tree where you can click and type. The editor keeps the
           structure valid for you, so the result is always correct JSON. Edit config files, fix an
-          API response before sending it back, or build test data by hand.
+          API response before sending it back, or build test data by hand. Starting from an empty file?{' '}
+          <a href="/how-to-create-json-file">How to Create a JSON File</a> shows how to save one in Notepad,
+          on a Mac, in VS Code or with Python.
         </p>
 
         <h2>How to Edit JSON Online</h2>

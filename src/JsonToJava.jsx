@@ -256,7 +256,8 @@ int age = obj.getInt("age");`}</Code>
         </ul>
         <p>
           Building an Android or Flutter app? <a href="/json-to-kotlin">JSON to Kotlin</a> writes Kotlin
-          data classes, and <a href="/json-to-dart">JSON to Dart</a> writes Flutter models.
+          data classes, <a href="/json-to-dart">JSON to Dart</a> writes Flutter models, and{' '}
+          <a href="/json-to-swift">JSON to Swift</a> writes Codable structs for an iOS app.
         </p>
 
         <FaqSection faqs={FAQS['json-to-java']} />

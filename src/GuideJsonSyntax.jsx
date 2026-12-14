@@ -195,7 +195,9 @@ json.dumps({"a": float("nan")}, allow_nan=False)  # ValueError`}</Code>
       <p>
         Spaces, tabs and line breaks between values are ignored, so the same JSON
         can be minified or pretty printed. JSON text should be encoded as UTF-8,
-        and the official media type is <code>application/json</code>.
+        and the official media type is <code>application/json</code>. Some editors save files as
+        UTF-16 or add a BOM by default, which breaks many parsers. The guide to{' '}
+        <a href="/how-to-create-json-file">creating a JSON file</a> shows which save settings work.
       </p>
 
       <h2>Check Your JSON Against These Rules</h2>

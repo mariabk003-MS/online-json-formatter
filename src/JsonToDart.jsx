@@ -63,6 +63,8 @@ function JsonToDart() {
           writes those model classes for you: one class per object, the right
           types, null safety for values that can be missing, and the
           <code> fromJson</code> and <code>toJson</code> methods that turn JSON into objects and back.
+          If the same API also feeds a native iOS app, <a href="/json-to-swift">JSON to Swift</a> writes
+          the matching Codable structs.
         </p>
 
         <h2>How to Convert JSON to Dart Classes</h2>
