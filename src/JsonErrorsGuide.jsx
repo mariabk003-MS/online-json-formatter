@@ -2,11 +2,19 @@ import './App.css'
 import NavBar from './NavBar.jsx'
 import QuickAnswer from './QuickAnswer.jsx'
 
-function ErrorExample({ wrong, right }) {
+// node and python: the exact messages that Node.js 24 (the same V8 engine as
+// Chrome) and Python 3.14 give for the wrong example, tested.
+function ErrorExample({ wrong, right, node, python }) {
   return (
     <>
       <p><strong>Wrong:</strong></p>
       <pre className="result-output">{wrong}</pre>
+      {node && (
+        <ul>
+          <li>Chrome / Node.js: <code>{node}</code></li>
+          {python && <li>Python: <code>{python}</code></li>}
+        </ul>
+      )}
       <p><strong>Correct:</strong></p>
       <pre className="result-output">{right}</pre>
     </>
@@ -45,6 +53,8 @@ function JsonErrorsGuide() {
   "name": "Ayesha",
   "city": "Lahore"
 }`}
+          node="Expected ',' or '}' after property value in JSON at position 23 (line 3 column 3)"
+          python="Expecting ',' delimiter: line 3 column 3 (char 23)"
         />
 
         <h2>2. Trailing Comma</h2>
@@ -59,6 +69,9 @@ function JsonErrorsGuide() {
           right={`{
   "skills": ["JSON", "CSV"]
 }`}
+          node={`Unexpected token ']', ..."N", "CSV",],
+}" is not valid JSON`}
+          python="Illegal trailing comma before end of array: line 2 column 27 (char 28)"
         />
         <p>
           Tip: our <a href="/">JSON Formatter</a> removes trailing commas
@@ -77,6 +90,8 @@ function JsonErrorsGuide() {
           right={`{
   "name": "Ayesha"
 }`}
+          node="Expected property name or '}' in JSON at position 4 (line 2 column 3)"
+          python="Expecting property name enclosed in double quotes: line 2 column 3 (char 4)"
         />
 
         <h2>4. Keys Without Quotes</h2>
@@ -93,6 +108,8 @@ function JsonErrorsGuide() {
   "name": "Ayesha",
   "age": 25
 }`}
+          node="Expected property name or '}' in JSON at position 4 (line 2 column 3)"
+          python="Expecting property name enclosed in double quotes: line 2 column 3 (char 4)"
         />
         <h2>5. Comments in JSON</h2>
         <p>
@@ -108,7 +125,14 @@ function JsonErrorsGuide() {
   "note": "user details",
   "name": "Ayesha"
 }`}
+          node="Expected property name or '}' in JSON at position 4 (line 2 column 3)"
+          python="Expecting property name enclosed in double quotes: line 2 column 3 (char 4)"
         />
+        <p>
+          Mistakes 3, 4 and 5 all give the same message, because in each case the
+          parser expected a double quote at the start of a key. Look at the first
+          character of the line it points to.
+        </p>
 
         <h2 id="missing-brackets">6. Missing or Mismatched Brackets</h2>
         <p>
@@ -123,7 +147,16 @@ function JsonErrorsGuide() {
           right={`{
   "skills": ["JSON", "CSV"]
 }`}
+          node="Expected ',' or ']' after array element in JSON at position 29 (line 3 column 1)"
+          python="Expecting ',' delimiter: line 3 column 1 (char 29)"
         />
+        <p>
+          A bracket missing at the very end gives the same kind of message,
+          pointing at the last character. <code>Unexpected end of JSON input</code>{' '}
+          only appears when the text is empty or stops right where a value
+          should start, for example after a colon or an opening{' '}
+          <code>[</code>.
+        </p>
 
         <h2>7. Invalid Values</h2>
         <p>
@@ -142,7 +175,16 @@ function JsonErrorsGuide() {
   "score": null,
   "phone": null
 }`}
+          node={`Unexpected token 'T', ...""active": True,
+  "s"... is not valid JSON`}
+          python="Expecting value: line 2 column 13 (char 14)"
         />
+        <p>
+          One surprise: Python&apos;s <code>json.loads</code> accepts <code>NaN</code> and
+          returns <code>nan</code>, while Chrome and Node.js reject it with{' '}
+          <code>{`Unexpected token 'N'`}</code>. So a file can load in Python and still
+          fail in JavaScript. Use <code>null</code> for a missing number.
+        </p>
 
         <h2>8. Unescaped Quotes and Backslashes</h2>
         <p>
@@ -159,7 +201,16 @@ function JsonErrorsGuide() {
   "quote": "She said \\"hello\\"",
   "path": "C:\\\\new\\\\data.json"
 }`}
+          node="Expected ',' or '}' after property value in JSON at position 24 (line 2 column 23)"
+          python="Expecting ',' delimiter: line 2 column 23 (char 24)"
         />
+        <p>
+          The inner quote ends the string early, so the parser complains about a
+          missing comma. A lone backslash gives its own message instead: a path
+          like <code>{'"C:\\data\\new.json"'}</code> fails with{' '}
+          <code>Bad escaped character in JSON</code> in Chrome and Node.js, and{' '}
+          <code>Invalid \escape</code> in Python.
+        </p>
 
         <h2>9. Numbers With Leading Zeros</h2>
         <p>
@@ -174,6 +225,8 @@ function JsonErrorsGuide() {
           right={`{
   "code": "007"
 }`}
+          node="Unexpected number in JSON at position 13 (line 2 column 12)"
+          python="Expecting ',' delimiter: line 2 column 12 (char 13)"
         />
         <h2>Common JSON Error Messages and What They Mean</h2>
         <p>
@@ -182,8 +235,10 @@ function JsonErrorsGuide() {
           to fix them.
         </p>
 
-        <h3>{'Unexpected token < in JSON at position 0'}</h3>
+        <h3>{`Unexpected token '<', "<!DOCTYPE "... is not valid JSON`}</h3>
         <p>
+          Older browsers wrote this as{' '}
+          <code>{'Unexpected token < in JSON at position 0'}</code>.
           Your code expected JSON but received an HTML page instead. The{' '}
           <code>{'<'}</code> is the start of a tag like{' '}
           <code>{'<!DOCTYPE html>'}</code>. This usually means the API URL is
@@ -193,9 +248,12 @@ function JsonErrorsGuide() {
 
         <h3>Unexpected end of JSON input</h3>
         <p>
-          The JSON stopped before it was complete, or it was completely
-          empty. Check for a missing closing brace or bracket, and make sure
-          the response is not an empty string. See{' '}
+          The text is empty, or it stops where a value should start, for
+          example <code>{'{"a":'}</code> or <code>[</code>. The most common cause is an
+          empty API response, such as a 204 or an error with no body, so
+          check that the response is not an empty string first. Text that was
+          cut off in other places gives messages like{' '}
+          <code>{`Expected ',' or ']' after array element`}</code> instead. See{' '}
           <a href="#missing-brackets">missing or mismatched brackets</a> above.
         </p>
 
