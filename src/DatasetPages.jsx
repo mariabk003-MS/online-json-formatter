@@ -285,6 +285,7 @@ export function PackageJsonPage() {
       intro="A clean, modern package.json template for Node.js and JavaScript projects, with every field explained in plain English. Copy it or download it."
       data={PACKAGE_JSON_TEMPLATE}
       fileName="package.json"
+      updated="November 8, 2026"
       faqKey="package-json-template"
       related={[
         ['/tsconfig-json-template', 'tsconfig.json template'],
@@ -336,6 +337,7 @@ export function TsconfigPage() {
       intro="A recommended tsconfig.json for modern TypeScript projects on Node.js, with every option explained. Copy it or download it."
       data={TSCONFIG_TEMPLATE}
       fileName="tsconfig.json"
+      updated="November 8, 2026"
       faqKey="tsconfig-json-template"
       related={[
         ['/package-json-template', 'package.json template'],

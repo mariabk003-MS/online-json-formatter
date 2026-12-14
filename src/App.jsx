@@ -547,6 +547,28 @@ function App() {
           <li>Click Copy, or open the ⋯ menu next to Open in and choose Download .json to save your output.</li>
         </ol>
 
+        <h2>Formatter, Validator, Repair or Viewer: Which One Do You Need?</h2>
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>Use it when you want to…</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>JSON Formatter (this page)</td><td>make JSON readable with indentation, fix small mistakes, or minify it to one line</td></tr>
+            <tr><td><a href="/json-validator">JSON Validator</a></td><td>only check if JSON is valid and see the exact line and column of each error</td></tr>
+            <tr><td><a href="/json-repair">JSON Repair</a></td><td>fix badly broken JSON from JavaScript, Python or AI output, and see every changed line</td></tr>
+            <tr><td><a href="/json-viewer">JSON Viewer</a></td><td>explore a large file as a collapsible tree and search inside it</td></tr>
+            <tr><td><a href="/json-editor">JSON Editor</a></td><td>change values in a tree without breaking commas and brackets</td></tr>
+            <tr><td><a href="/json-compare">JSON Compare</a></td><td>find what changed between two JSON files, ignoring key order</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Formatting valid JSON does not change your data: keys, values and
+          their order stay the same, and only spaces and line breaks change.
+          The result is different only when you turn on Sort keys or Remove
+          nulls, or when broken JSON had to be fixed first, and the message
+          under the tool tells you what was fixed.
+        </p>
+
         <h2>Benefits of Our Online JSON Formatter</h2>
         <ul>
           <li>Format JSON into a readable structure.</li>

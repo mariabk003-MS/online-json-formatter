@@ -41,7 +41,7 @@ export function ArticlePage({ h1, intro, updated, faqKey, related, children }) {
 }
 
 // A dataset page: the JSON in a viewer with Copy / Download, then the explanation.
-export function DatasetPage({ h1, intro, data, fileName, faqKey, related, license = false, children }) {
+export function DatasetPage({ h1, intro, updated, data, fileName, faqKey, related, license = false, children }) {
   const text = JSON.stringify(data, null, 2)
   const [view, setView] = useState('code')
   const [copied, setCopied] = useState(false)
@@ -61,6 +61,7 @@ export function DatasetPage({ h1, intro, data, fileName, faqKey, related, licens
       <NavBar />
       <h1>{h1}</h1>
       <p>{intro}</p>
+      {updated && <p className="article-meta">Last updated: {updated}</p>}
       <ToolPanel
         title={fileName}
         tabs={

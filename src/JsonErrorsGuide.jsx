@@ -29,6 +29,7 @@ function JsonErrorsGuide() {
       <p>Clear examples of the mistakes that break JSON, and the quick fix for each one.</p>
 
       <section className="seo-content">
+        <p className="article-meta">Last updated: December 14, 2026</p>
         <QuickAnswer slug="common-json-errors" />
         <p>
           JSON looks simple, but one small mistake makes the whole file

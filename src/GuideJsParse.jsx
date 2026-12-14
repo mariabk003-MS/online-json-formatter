@@ -5,7 +5,7 @@ function GuideJsParse() {
     <ArticlePage
       h1="JSON.parse() and JSON.stringify() in JavaScript"
       intro="Everything you need to read and write JSON in JavaScript: parsing safely, pretty printing, dates, revivers and the most common errors."
-      updated="November 12, 2026"
+      updated="December 3, 2026"
       faqKey="javascript-json-parse"
       related={[
         ['/', 'JSON Formatter'],
