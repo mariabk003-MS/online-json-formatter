@@ -201,11 +201,12 @@ record Address(
 User user = mapper.readValue(jsonText, User.class);
 System.out.println(user.firstName());`}</Code>
         <p>
-          Jackson supports records from version 2.12. If your JSON may contain
-          fields that are not in the class, add
+          Jackson supports records from version 2.12. In Jackson 2, a JSON field that is not in the class
+          throws an error by default. If your JSON may contain extra fields, add
           <code> @JsonIgnoreProperties(ignoreUnknown = true)</code> to the class, or
           configure the mapper with
-          <code> FAIL_ON_UNKNOWN_PROPERTIES</code> turned off.
+          <code> FAIL_ON_UNKNOWN_PROPERTIES</code> turned off. Jackson 3 ignores extra fields by default.
+          The generated code works with both: we tested the example above with Jackson 2.23 and Jackson 3.3.
         </p>
 
         <h2>How to Convert a String to JSON in Java</h2>
@@ -241,12 +242,51 @@ int age = obj.getInt("age");`}</Code>
           </tbody>
         </table>
         <p>
-          Jackson&apos;s <code>readTree</code> and <code>readValue</code> throw a checked{' '}
+          In Jackson 2, <code>readTree</code> and <code>readValue</code> throw a checked{' '}
           <code>JsonProcessingException</code> when the text is not valid JSON, so wrap them in{' '}
           <code>try...catch</code> or declare it. If the string comes from a log or a database and fails to parse,
           check it first in the <a href="/json-validator">JSON Validator</a> or fix it with{' '}
           <a href="/json-repair">JSON Repair</a>. For mapping into classes, generate them above instead of writing
           them by hand.
+        </p>
+
+        <h3>Jackson 3: What Changed</h3>
+        <p>
+          Jackson 3 uses new package names, so it is not a drop-in upgrade. The same string conversion looks like this:
+        </p>
+        <Code label="Jackson 3 (tools.jackson.core:jackson-databind)">{`import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
+JsonNode node = new ObjectMapper().readTree(text);  // no try...catch needed
+String name = node.get("name").asString();          // "Emily"`}</Code>
+        <ul>
+          <li>Maven group <code>tools.jackson.core</code> and packages <code>tools.jackson.*</code> instead of <code>com.fasterxml.jackson.*</code>.</li>
+          <li>Errors are unchecked: invalid JSON throws <code>StreamReadException</code>, a <code>RuntimeException</code>.</li>
+          <li><code>asText()</code> is deprecated. Use <code>asString()</code>.</li>
+          <li>Extra JSON fields are ignored when mapping into a class (Jackson 2 throws <code>UnrecognizedPropertyException</code>).</li>
+          <li>It needs Java 17 or newer. Jackson 2 still runs on Java 8.</li>
+          <li>Annotations such as <code>@JsonProperty</code> still come from <code>com.fasterxml.jackson.annotation</code>.</li>
+        </ul>
+
+        <h3>Differences to Watch For</h3>
+        <p>We ran the same inputs through Jackson 2.23, Jackson 3.3, Gson 2.15 and org.json 20261213:</p>
+        <table>
+          <thead>
+            <tr><th>Input</th><th>Jackson</th><th>Gson</th><th>org.json</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>{'{'}&apos;name&apos;: &apos;Emily&apos;{'}'}</code> (single quotes)</td><td>error</td><td>accepted</td><td>accepted</td></tr>
+            <tr><td><code>{'{'}&quot;name&quot;: &quot;Emily&quot;,{'}'}</code> (trailing comma)</td><td>error</td><td>error</td><td>accepted</td></tr>
+            <tr><td>Empty string</td><td><code>MissingNode</code>, no error</td><td><code>null</code>, no error</td><td><code>JSONException</code></td></tr>
+            <tr><td><code>9007199254740993</code> parsed into a <code>Map</code></td><td><code>9007199254740993</code> (Long)</td><td><code>9.007199254740992E15</code> (Double, wrong last digit)</td><td><code>9007199254740993</code> (Long)</td></tr>
+            <tr><td>Missing field</td><td><code>get()</code> returns null, <code>path()</code> returns a missing node</td><td><code>get()</code> returns null</td><td><code>getString()</code> throws, <code>optString()</code> returns &quot;&quot;</td></tr>
+          </tbody>
+        </table>
+        <p>
+          To make Gson keep whole numbers as <code>Long</code>, build it with{' '}
+          <code>new GsonBuilder().setObjectToNumberStrategy(ToNumberPolicy.LONG_OR_DOUBLE).create()</code>. To make it
+          reject invalid JSON, add <code>.setStrictness(Strictness.STRICT)</code>. Because an empty string does not
+          throw in Jackson or Gson, check <code>text.isBlank()</code> before parsing a response body.
         </p>
 
         <h2>Records or Classes?</h2>

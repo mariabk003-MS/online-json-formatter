@@ -32,7 +32,7 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-15",
       "name": "JSON to Java Generator",
       "url": "https://onlinejsonhub.com/json-to-java",
       "description": "Generate Java classes or records from JSON with Jackson annotations, and convert a JSON string in Java with Jackson, Gson or org.json. Free, private.",
@@ -85,6 +85,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Use a library. With Jackson, new ObjectMapper().readTree(text) gives a JsonNode you can read with get(\"name\").asText(). With Gson, JsonParser.parseString(text).getAsJsonObject(). With org.json, new JSONObject(text). To map into a class, use mapper.readValue(text, User.class) or new Gson().fromJson(text, User.class)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What changed in Jackson 3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jackson 3 uses the package tools.jackson instead of com.fasterxml.jackson, needs Java 17 or newer, throws unchecked exceptions, ignores extra JSON fields by default and replaces asText() with asString(). Annotations like @JsonProperty stay in com.fasterxml.jackson.annotation, so the generated code works with Jackson 2 and 3."
           }
         }
       ]

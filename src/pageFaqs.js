@@ -259,6 +259,7 @@ export const FAQS = {
     ["Why are some types Long or Boolean instead of long or boolean?", "Boxed types are used when a value can be missing or null, because primitive types like long cannot hold null."],
     ["Is my JSON uploaded?", "No. The code is generated in your browser."],
     ["How do I convert a String to JSON in Java?", "Use a library. With Jackson, new ObjectMapper().readTree(text) gives a JsonNode you can read with get(\"name\").asText(). With Gson, JsonParser.parseString(text).getAsJsonObject(). With org.json, new JSONObject(text). To map into a class, use mapper.readValue(text, User.class) or new Gson().fromJson(text, User.class)."],
+    ["What changed in Jackson 3?", "Jackson 3 uses the package tools.jackson instead of com.fasterxml.jackson, needs Java 17 or newer, throws unchecked exceptions, ignores extra JSON fields by default and replaces asText() with asString(). Annotations like @JsonProperty stay in com.fasterxml.jackson.annotation, so the generated code works with Jackson 2 and 3."],
   ],
   'json-path': [
     ["What is JSONPath used for?", "JSONPath picks values out of JSON, like XPath does for XML. It is used in Postman tests, kubectl, AWS Step Functions and many libraries."],
