@@ -695,6 +695,12 @@ function App() {
         <a href="/json-to-xml">JSON to XML Converter</a>
         {' | '}
         <a href="/privacy-policy">Privacy Policy</a>
+        {' | '}
+        <a href="/terms">Terms</a>
+        {' | '}
+        <a href="/disclaimer">Disclaimer</a>
+        {' | '}
+        <a href="/contact">Contact</a>
         <div className="footer-badge">
           <a href="https://fazier.com/launches/onlinejsonhub.com" target="_blank" rel="noopener">
             <img src="/fazier-badge.svg" width="120" height="51" alt="Launched on Fazier" loading="lazy" />

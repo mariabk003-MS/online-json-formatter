@@ -5,6 +5,9 @@
 export const PAGES = {
   '/': () => import('./App.jsx'),
   '/privacy-policy': () => import('./PrivacyPolicy.jsx'),
+  '/terms': () => import('./TermsPage.jsx'),
+  '/disclaimer': () => import('./DisclaimerPage.jsx'),
+  '/contact': () => import('./ContactPage.jsx'),
   '/json-to-csv': () => import('./JsonToCsv.jsx'),
   '/about': () => import('./About.jsx'),
   '/404': () => import('./NotFound.jsx'),

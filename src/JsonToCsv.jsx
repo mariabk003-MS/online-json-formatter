@@ -405,6 +405,12 @@ function JsonToCsv() {
         <a href="/json-to-csv-python">JSON to CSV in Python</a>
         {' | '}
         <a href="/privacy-policy">Privacy Policy</a>
+        {' | '}
+        <a href="/terms">Terms</a>
+        {' | '}
+        <a href="/disclaimer">Disclaimer</a>
+        {' | '}
+        <a href="/contact">Contact</a>
       </footer>
     </div>
   )

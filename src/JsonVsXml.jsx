@@ -330,6 +330,12 @@ Number(book.querySelector('year').textContent) + 1  // 2009  (every XML value is
         <a href="/about">About</a>
         {' | '}
         <a href="/privacy-policy">Privacy Policy</a>
+        {' | '}
+        <a href="/terms">Terms</a>
+        {' | '}
+        <a href="/disclaimer">Disclaimer</a>
+        {' | '}
+        <a href="/contact">Contact</a>
       </footer>
     </div>
   )

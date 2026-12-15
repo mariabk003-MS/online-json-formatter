@@ -10,6 +10,9 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         privacy: fileURLToPath(new URL('./privacy-policy.html', import.meta.url)),
+        terms: fileURLToPath(new URL('./terms.html', import.meta.url)),
+        disclaimer: fileURLToPath(new URL('./disclaimer.html', import.meta.url)),
+        contactPage: fileURLToPath(new URL('./contact.html', import.meta.url)),
         jsonToCsv: fileURLToPath(new URL('./json-to-csv.html', import.meta.url)),
         about: fileURLToPath(new URL('./about.html', import.meta.url)),
         notFound: fileURLToPath(new URL('./404.html', import.meta.url)),

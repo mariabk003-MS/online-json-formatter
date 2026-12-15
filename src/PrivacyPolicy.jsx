@@ -37,7 +37,7 @@ function PrivacyPolicy() {
       <NavBar />
       <main className="privacy-policy">
         <h1>Privacy Policy</h1>
-        <p>Last updated: December 2, 2026</p>
+        <p>Last updated: December 15, 2026</p>
 
         <h2>Your Privacy Matters</h2>
         <p>
@@ -112,8 +112,10 @@ function PrivacyPolicy() {
 
         <h2>Contact</h2>
         <p>
-          If you have questions about this Privacy Policy, please use the
-          contact information provided on our website, if available.
+          If you have questions about this Privacy Policy, see
+          the <a href="/contact">Contact</a> page. Our{' '}
+          <a href="/terms">Terms of Service</a> and{' '}
+          <a href="/disclaimer">Disclaimer</a> explain how the tools may be used.
         </p>
 
         <p>

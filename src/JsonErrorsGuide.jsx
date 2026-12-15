@@ -426,6 +426,12 @@ if (data === null) {
         <a href="/about">About</a>
         {' | '}
         <a href="/privacy-policy">Privacy Policy</a>
+        {' | '}
+        <a href="/terms">Terms</a>
+        {' | '}
+        <a href="/disclaimer">Disclaimer</a>
+        {' | '}
+        <a href="/contact">Contact</a>
       </footer>
     </div>
   )

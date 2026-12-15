@@ -35,6 +35,18 @@
       "destination": "/privacy-policy.html"
     },
     {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/disclaimer.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
       "source": "/json-to-csv",
       "destination": "/json-to-csv.html"
     },
