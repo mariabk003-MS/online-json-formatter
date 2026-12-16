@@ -1,6 +1,8 @@
 // A short, direct answer shown at the top of each guide. Search engines and AI
 // assistants often quote exactly this kind of summary (answer engine optimization).
 export const QUICK_ANSWERS = {
+  'file-extensions-json':
+    'The MIME type for JSON is application/json (defined in RFC 8259). Send it in the header Content-Type: application/json when a server returns JSON or a client posts it. JSON files use the .json extension. text/json is not a registered type, and no charset parameter is needed because JSON on the web is UTF-8.',
   'what-is-json':
     'JSON (JavaScript Object Notation) is a lightweight text format for storing and sending data as key-value pairs and lists. It is easy for people to read and for programs to parse, and it is the standard format for web APIs.',
   'json-syntax-rules':

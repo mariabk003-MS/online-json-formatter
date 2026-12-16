@@ -62,6 +62,7 @@ export function DatasetPage({ h1, intro, updated, data, fileName, faqKey, relate
       <h1>{h1}</h1>
       <p>{intro}</p>
       {updated && <p className="article-meta">Last updated: {updated}</p>}
+      {faqKey && <QuickAnswer slug={faqKey} />}
       <ToolPanel
         title={fileName}
         tabs={
