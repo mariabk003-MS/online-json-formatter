@@ -47,6 +47,11 @@ function reportHtml(r) {
       `<code>${escapeHtml(b.path)}</code> is ${escapeHtml(b.raw)}, which is too large for a JavaScript number and becomes ${escapeHtml(b.parsed)}. Store large ids as strings.`
     )
   }
+  for (const b of r.infinite) {
+    warnings.push(
+      `<code>${escapeHtml(b.path)}</code> is ${escapeHtml(b.raw.length > 40 ? `${b.raw.slice(0, 37)}...` : b.raw)}, which is too large for a JavaScript number: JSON.parse turns it into ${escapeHtml(b.parsed)}, and JSON.stringify writes it back as null. Store it as a string.`
+    )
+  }
   if (warnings.length) parts.push(`<p><strong>Warnings</strong></p><ul>${warnings.map((w) => `<li>${w}</li>`).join('')}</ul>`)
   const rows = r.rows
     .map((row) => {
@@ -85,7 +90,7 @@ function JsonParser() {
             const notes = [`Parsed successfully: ${plural(r.totalValues, 'value')}, ${plural(r.stats.depth, 'level')} deep.`]
             if (r.unwrapped) notes.push(`Unwrapped ${plural(r.unwrapped, 'layer')} of escaped / stringified JSON.`)
             if (r.nested) notes.push(`Parsed JSON inside ${plural(r.nested, 'string value')}.`)
-            const warnings = r.duplicates.length + r.bigNumbers.length
+            const warnings = r.duplicates.length + r.bigNumbers.length + r.infinite.length
             if (warnings) notes.push(`${plural(warnings, 'warning')}, see the Parse Report below.`)
             return { output: JSON.stringify(r.data, null, indent === 'min' ? 0 : Number(indent)), message: notes.join(' ') }
           },
@@ -134,6 +139,7 @@ function JsonParser() {
           <tbody>
             <tr><td>Duplicate keys, e.g. <code>&quot;status&quot;</code> twice</td><td>Keeps the last value, no error</td><td>A warning with the key and where it is</td></tr>
             <tr><td>Large integers like <code>1849302746519283746</code></td><td>Rounds them to <code>1849302746519283700</code></td><td>A warning with the original and the rounded number</td></tr>
+            <tr><td>Numbers too big for a double, like <code>1e400</code></td><td>Turns them into <code>Infinity</code>, which <code>JSON.stringify</code> saves as <code>null</code></td><td>A warning with the path and the original number</td></tr>
             <tr><td>Stringified JSON: <code>&quot;{'{\\"a\\":1}'}&quot;</code></td><td>Returns a string, not an object</td><td>Unwraps it, even when it was stringified several times</td></tr>
             <tr><td>Escaped JSON from a log: <code>{'{\\"a\\":1}'}</code></td><td>Syntax error</td><td>Removes the escaping and parses it</td></tr>
             <tr><td>JSON stored in a string value</td><td>Leaves it as text</td><td>Parses it into real objects (option)</td></tr>

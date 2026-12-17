@@ -1,7 +1,8 @@
 // JSON Parser: parses JSON like JSON.parse and reports what a plain parse
 // hides: escaped / stringified JSON (unwrapped), JSON inside string values,
-// duplicate keys (JSON.parse silently keeps the last one), and integers too
-// large for a JavaScript number (they lose digits). Also lists every value
+// duplicate keys (JSON.parse silently keeps the last one), integers too
+// large for a JavaScript number (they lose digits), and numbers too large for
+// a double (1e400 becomes Infinity, which JSON.stringify writes as null). Also lists every value
 // with its path and type.
 import { parseJsonOrThrow } from './toolUtils.js'
 
@@ -20,10 +21,13 @@ export function pathKey(parent, key) {
   return /^[A-Za-z_$][\w$]*$/.test(key) ? `${parent}.${key}` : `${parent}[${JSON.stringify(key)}]`
 }
 
-// Walks valid JSON text once to find duplicate keys and unsafe integers, with paths.
+// Walks valid JSON text once to find duplicate keys, unsafe integers and
+// numbers that overflow to Infinity, with paths.
 function scan(text) {
   const duplicates = []
   const bigNumbers = []
+  const infinite = []
+  const literal = /-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null/y
   let i = 0
   const ws = () => {
     while (i < text.length && ' \t\n\r'.includes(text[i])) i++
@@ -66,15 +70,17 @@ function scan(text) {
       }
     }
     if (c === '"') return readString()
-    const match = /^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|^true|^false|^null/.exec(text.slice(i, i + 400))
-    const raw = match[0]
+    literal.lastIndex = i
+    const raw = literal.exec(text)[0]
     i += raw.length
-    if (/^-?\d+$/.test(raw) && !Number.isSafeInteger(Number(raw))) {
+    if (/^[-\d]/.test(raw) && !Number.isFinite(Number(raw))) {
+      infinite.push({ path, raw, parsed: String(Number(raw)) })
+    } else if (/^-?\d+$/.test(raw) && !Number.isSafeInteger(Number(raw))) {
       bigNumbers.push({ path, raw, parsed: String(Number(raw)) })
     }
   }
   value('$')
-  return { duplicates, bigNumbers }
+  return { duplicates, bigNumbers, infinite }
 }
 
 const typeOf = (v) => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v)
@@ -116,14 +122,14 @@ function collect(value, maxRows) {
       if (rows.length < maxRows) rows.push({ path, type, value: `[ ${v.length} item${v.length === 1 ? '' : 's'} ]` })
       v.forEach((child, n) => walk(child, `${path}[${n}]`, depth + 1))
     } else if (rows.length < maxRows) {
-      rows.push({ path, type, value: JSON.stringify(v) })
+      rows.push({ path, type, value: type === 'number' && !Number.isFinite(v) ? String(v) : JSON.stringify(v) })
     }
   }
   walk(value, '$', 0)
   return { stats, rows }
 }
 
-// text → { data, unwrapped, nested, duplicates, bigNumbers, stats, rows, totalValues }
+// text → { data, unwrapped, nested, duplicates, bigNumbers, infinite, stats, rows, totalValues }
 export function parseJsonDetailed(text, { nested = false, maxRows = 500 } = {}) {
   let source = text.trim()
   let unwrapped = 0
@@ -149,10 +155,10 @@ export function parseJsonDetailed(text, { nested = false, maxRows = 500 } = {}) 
     unwrapped++
   }
 
-  const { duplicates, bigNumbers } = scan(source)
+  const { duplicates, bigNumbers, infinite } = scan(source)
   const counter = { n: 0 }
   const data = nested ? parseNested(first.value, counter) : first.value
   const { stats, rows } = collect(data, maxRows)
   const totalValues = stats.object + stats.array + stats.string + stats.number + stats.boolean + stats.null
-  return { data, unwrapped, nested: counter.n, duplicates, bigNumbers, stats, rows, totalValues }
+  return { data, unwrapped, nested: counter.n, duplicates, bigNumbers, infinite, stats, rows, totalValues }
 }
