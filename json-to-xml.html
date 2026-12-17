@@ -47,6 +47,91 @@
       }
     }
     </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are JSON arrays converted to XML?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each item in an array becomes a separate tag with the same name. For example, {\"books\": [{\"title\": \"A\"}, {\"title\": \"B\"}]} creates two <books> elements, one for each book."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the root tag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every XML document needs one main tag that wraps all other tags. If your JSON starts with an array, the items are placed inside this root tag. You can change its name in the Root tag box."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to invalid key names?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "XML tag names cannot contain spaces or start with a number. Such characters are replaced with an underscore, and an underscore is added at the start when needed, so the XML stays valid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the converter create XML attributes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every JSON value becomes its own element, which is the most common and predictable mapping. If your target format needs attributes, edit those few fields after converting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I get the same JSON back if I convert the XML to JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. One-item arrays become single values, and null and empty arrays become empty strings. See the round-trip example above."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my JSON uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The conversion runs in your browser with JavaScript, so your data stays on your computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this JSON to XML converter free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is free to use and does not require sign-up."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://onlinejsonhub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "JSON to XML Converter",
+          "item": "https://onlinejsonhub.com/json-to-xml"
+        }
+      ]
+    }
+  ]
+}
+    </script>
   </head>
 
   <body>
