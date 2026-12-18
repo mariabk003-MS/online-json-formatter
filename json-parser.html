@@ -32,7 +32,7 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
       "name": "JSON Parser",
       "url": "https://onlinejsonhub.com/json-parser",
       "description": "Parse JSON online and see every path, type and value. Unwraps escaped or stringified JSON and warns about duplicate keys and large numbers. Free.",
@@ -61,6 +61,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Paste it as it is, for example {\\\"a\\\":1} from a log or \"{\\\"a\\\":1}\" from code. The parser removes the escaping, even several layers, and shows the real JSON."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert a string to JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If your JSON is stored inside a string, such as \"{\\\"a\\\":1}\" from code or a log, paste it here and click Parse JSON. The parser removes the outer quotes and the escaping and shows the real JSON object. In code, the same step is JSON.parse(text) in JavaScript or json.loads(text) in Python."
           }
         },
         {

@@ -35,12 +35,14 @@ export const FAQS = {
   'json-escape': [
     ['What does it mean to escape JSON?', 'Escaping turns JSON into a single text string: quotes become \\", line breaks become \\n and backslashes are doubled. You need this when you put JSON inside another JSON value, a code string or an environment variable.'],
     ['How do I unescape a JSON string?', 'Paste the escaped text (with or without the outer quotes) and click Unescape. If the result is JSON, it is formatted for you.'],
+    ['Is this the same as JSON.stringify online?', 'Yes. Escape with "Add outer quotes when escaping" turned on gives exactly what JSON.stringify(text) returns in JavaScript: the whole input becomes one JSON string. Unescape does the opposite, sometimes called unstringify: it reads that string back like JSON.parse and returns the original text.'],
     ['Is this tool free?', 'Yes. It is free to use and needs no sign-up.'],
     ['Is my data private?', 'Yes. The escaping and unescaping happen in your browser. Nothing is uploaded.'],
   ],
   'json-minifier': [
     ['What does a JSON minifier do?', 'It removes all spaces, tabs and line breaks that are not needed, so the JSON becomes one compact line. The data stays exactly the same.'],
     ['Why should I minify JSON?', 'Smaller JSON loads faster, uses less bandwidth in APIs and takes less space in storage and config files.'],
+    ['How do I convert JSON to one line?', 'Paste the JSON and click Minify JSON. The result is the same data on a single line with no extra spaces. Line breaks inside string values stay as \\n, so they never split the line.'],
     ['Can it minify JSON that has errors?', 'Yes, for common mistakes. Trailing commas, missing commas, single quotes and comments are fixed automatically before minifying.'],
     ['Is my JSON uploaded?', 'No. The minifier runs in your browser and your data never leaves your device.'],
   ],
@@ -85,6 +87,7 @@ export const FAQS = {
   'json-parser': [
     ["What is a JSON parser?", "A JSON parser reads JSON text and turns it into data a program can use, like JSON.parse() in JavaScript or json.loads() in Python. This online parser also shows every value with its path and type."],
     ["How do I parse a JSON string that has escaped quotes?", "Paste it as it is, for example {\\\"a\\\":1} from a log or \"{\\\"a\\\":1}\" from code. The parser removes the escaping, even several layers, and shows the real JSON."],
+    ['How do I convert a string to JSON?', 'If your JSON is stored inside a string, such as "{\\"a\\":1}" from code or a log, paste it here and click Parse JSON. The parser removes the outer quotes and the escaping and shows the real JSON object. In code, the same step is JSON.parse(text) in JavaScript or json.loads(text) in Python.'],
     ["Why does JSON.parse change my large numbers?", "JavaScript numbers are exact only up to 9,007,199,254,740,991. Larger integers, such as 19-digit ids, are rounded. The parser warns about each one so you can send them as strings instead."],
     ["Is my JSON uploaded?", "No. Parsing happens in your browser and your data never leaves your device."],
   ],

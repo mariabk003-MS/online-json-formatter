@@ -32,7 +32,7 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-18",
       "name": "JSON Escape / Unescape",
       "url": "https://onlinejsonhub.com/json-escape",
       "description": "Escape JSON into a string or unescape it back. Includes JavaScript and Python examples and how to avoid double escaping. Free, in your browser.",
@@ -61,6 +61,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Paste the escaped text (with or without the outer quotes) and click Unescape. If the result is JSON, it is formatted for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the same as JSON.stringify online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Escape with \"Add outer quotes when escaping\" turned on gives exactly what JSON.stringify(text) returns in JavaScript: the whole input becomes one JSON string. Unescape does the opposite, sometimes called unstringify: it reads that string back like JSON.parse and returns the original text."
           }
         },
         {
