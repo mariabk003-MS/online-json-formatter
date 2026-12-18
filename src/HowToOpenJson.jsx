@@ -1,6 +1,7 @@
 import './App.css'
 import NavBar from './NavBar.jsx'
 import QuickAnswer from './QuickAnswer.jsx'
+import { Code } from './ArticlePage.jsx'
 
 function HowToOpenJson() {
   return (
@@ -13,7 +14,7 @@ function HowToOpenJson() {
       </p>
 
       <section className="seo-content">
-        <p>Last updated: November 12, 2026</p>
+        <p>Last updated: December 18, 2026</p>
         <QuickAnswer slug="how-to-open-json-file" />
 
         <h2>What Is a JSON File?</h2>
@@ -64,9 +65,10 @@ function HowToOpenJson() {
         <h2>Method 4: Open a JSON File in a Web Browser</h2>
         <p>
           You can drag a .json file into a browser window. Firefox shows JSON
-          files in a built-in viewer with collapsible sections. Chrome and Edge
-          usually show plain text, which you can copy into our{' '}
-          <a href="/json-viewer">JSON Viewer</a>.
+          files in a built-in viewer with collapsible sections. Chrome shows the
+          raw text with a <strong>Pretty-print</strong> checkbox at the top; tick
+          it to add indentation. For a tree you can open and close, copy the text
+          into our <a href="/json-viewer">JSON Viewer</a>.
         </p>
 
         <h2>Method 5: Open a JSON File in VS Code</h2>
@@ -81,6 +83,48 @@ function HowToOpenJson() {
           Phones often do not have an app for .json files. The easiest way is to
           open our <a href="/">JSON Formatter</a> in your phone's browser, tap
           Upload File, and select the file from your downloads.
+        </p>
+
+        <h2>Open a JSON File with Python or the Command Line</h2>
+        <p>
+          If Python is installed, one command prints any JSON file neatly
+          formatted, and it tells you the line and column if the file is
+          broken:
+        </p>
+        <Code label="Terminal">{`python -m json.tool data.json`}</Code>
+        <p>
+          Letters like ë are shown as <code>\u00eb</code> by default; add{' '}
+          <code>--no-ensure-ascii</code> to see them as they are. To load the
+          file in your own script:
+        </p>
+        <Code label="Python">{`import json
+
+with open("data.json", encoding="utf-8") as f:
+    data = json.load(f)
+
+print(data["name"])`}</Code>
+        <p>
+          More languages are covered in{' '}
+          <a href="/json-in-python">JSON in Python</a> and{' '}
+          <a href="/read-json-file-nodejs">Read a JSON File in Node.js</a>.
+        </p>
+
+        <h2>JSON File Opens in the Wrong App?</h2>
+        <p>
+          Windows often has no default program for .json, so it may ask every time or
+          open the file in an app you did not want. Right-click the file, choose
+          Open with, then Choose another app, pick Notepad or VS Code, and select
+          Always. From then on, a double-click opens .json files in that app.
+        </p>
+
+        <h2>Strange Characters Like Ã© or Ã¼ in the File</h2>
+        <p>
+          JSON files are saved as UTF-8. If a program reads them with an old
+          Windows encoding instead, every accented letter turns into two odd
+          characters: é becomes Ã© and ü becomes Ã¼. The file is not damaged.
+          Open it in a program that reads UTF-8 (Notepad on Windows 10 and 11,
+          VS Code, or the <a href="/">JSON Formatter</a>), and in Python always
+          pass <code>encoding="utf-8"</code> as in the example above.
         </p>
 
         <h2>How to Open a JSON File in Excel</h2>
