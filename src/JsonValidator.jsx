@@ -17,6 +17,7 @@ import {
 } from './toolUtils.js'
 import { parseExact, restoreBigNumbers } from './exactNumbers.js'
 import QuickAnswer from './QuickAnswer.jsx'
+import { Code } from './ArticlePage.jsx'
 
 // Gives a simple tip for the most common JSON mistakes.
 function getHint(text, message) {
@@ -356,6 +357,63 @@ function JsonValidator() {
           <a href="/unexpected-token-in-json">Unexpected Token in JSON</a>. Valid JSON can still hide duplicate
           keys or numbers too large for JavaScript; the <a href="/json-parser">JSON Parser</a> warns about both.
         </p>
+
+        <h2>Valid or Not? 18 Inputs I Tested</h2>
+        <p>
+          Some answers surprise people, so I ran each of these through
+          JSON.parse in Node.js 24 (the same engine as Chrome, and the same
+          check this validator uses):
+        </p>
+        <table>
+          <thead>
+            <tr><th>Input</th><th>Result</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>"hello"</code></td><td>Valid</td><td>A single string is a complete JSON document</td></tr>
+            <tr><td><code>42</code> or <code>null</code></td><td>Valid</td><td>Any single value counts, not only objects and arrays</td></tr>
+            <tr><td><code>{'{}'}</code> and <code>[]</code></td><td>Valid</td><td>Empty objects and arrays are fine</td></tr>
+            <tr><td><code>{'{"a":1,"a":2}'}</code></td><td>Valid</td><td>Duplicate keys are allowed; the last value wins</td></tr>
+            <tr><td><code>{'{"a":1,}'}</code></td><td>Invalid</td><td>Trailing comma</td></tr>
+            <tr><td><code>{"{'a':1}"}</code></td><td>Invalid</td><td>Single quotes</td></tr>
+            <tr><td><code>{'{a:1}'}</code></td><td>Invalid</td><td>Key without quotes</td></tr>
+            <tr><td><code>{'{"a":01}'}</code></td><td>Invalid</td><td>Numbers cannot start with 0</td></tr>
+            <tr><td><code>{'{"a":.5}'}</code> or <code>{'{"a":1.}'}</code></td><td>Invalid</td><td>Write 0.5 and 1.0</td></tr>
+            <tr><td><code>{'{"a":NaN}'}</code></td><td>Invalid</td><td>NaN and Infinity do not exist in JSON</td></tr>
+            <tr><td><code>{'{"a":True}'}</code></td><td>Invalid</td><td>Python style; JSON uses lowercase true</td></tr>
+            <tr><td>A real line break or tab inside a string</td><td>Invalid</td><td>Must be written as \n or \t</td></tr>
+            <tr><td><code>{'{"a":1} {"b":2}'}</code></td><td>Invalid</td><td>Two documents; use an array or <a href="/jsonl-validator">JSON Lines</a></td></tr>
+            <tr><td>An empty file</td><td>Invalid</td><td>There must be at least one value</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Validate JSON in Code</h2>
+        <p>
+          To check JSON inside a program, parse it and catch the error. The
+          message includes the position, like the report on this page.
+        </p>
+        <Code label="JavaScript">{`function isValidJson(text) {
+  try {
+    JSON.parse(text)
+    return true
+  } catch (err) {
+    console.log(err.message)
+    // Expected double-quoted property name in JSON at position 7 (line 1 column 8)
+    return false
+  }
+}`}</Code>
+        <Code label="Python">{`import json
+
+try:
+    json.loads(text)
+except json.JSONDecodeError as err:
+    print(err.lineno, err.colno, err.msg)`}</Code>
+        <p>
+          From the command line, Python can validate a file without installing
+          anything. It prints the formatted JSON if the file is valid, or the
+          error and its position if not:
+        </p>
+        <Code label="Terminal">{`python -m json.tool data.json
+# Illegal trailing comma before end of object: line 1 column 7 (char 6)`}</Code>
 
         <h2>Frequently Asked Questions</h2>
 
