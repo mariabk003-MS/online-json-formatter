@@ -3,6 +3,10 @@
 export const QUICK_ANSWERS = {
   'file-extensions-json':
     'The MIME type for JSON is application/json (defined in RFC 8259). Send it in the header Content-Type: application/json when a server returns JSON or a client posts it. JSON files use the .json extension. text/json is not a registered type, and no charset parameter is needed because JSON on the web is UTF-8.',
+  'http-status-codes-json':
+    'HTTP status codes are three-digit numbers a server returns with every response: 1xx informational, 2xx success, 3xx redirection, 4xx client error and 5xx server error. This page has all 61 in JSON, each with code, name, category and meaning. The ones JSON APIs use most are 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, 415 Unsupported Media Type, 422 Unprocessable Content and 500 Internal Server Error.',
+  'language-codes-json':
+    'ISO 639-1 language codes are two-letter codes for languages, such as en for English, ur for Urdu and de for German. This page has all 183 of them in JSON. Each item has the two-letter code, the three-letter ISO 639-2 code, the English name and the native name, for example {"code": "ur", "iso639_2": "urd", "name": "Urdu", "nativeName": "اردو"}.',
   'what-is-json':
     'JSON (JavaScript Object Notation) is a lightweight text format for storing and sending data as key-value pairs and lists. It is easy for people to read and for programs to parse, and it is the standard format for web APIs.',
   'json-syntax-rules':
