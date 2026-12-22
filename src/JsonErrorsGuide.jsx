@@ -2,16 +2,19 @@ import './App.css'
 import NavBar from './NavBar.jsx'
 import QuickAnswer from './QuickAnswer.jsx'
 
-// node and python: the exact messages that Node.js 24 (the same V8 engine as
-// Chrome) and Python 3.14 give for the wrong example, tested.
-function ErrorExample({ wrong, right, node, python }) {
+// node, firefox, safari and python: the exact messages that Node.js 24 (the
+// same V8 engine as Chrome and Edge), Firefox 162, Safari's engine (WebKit
+// 27.2) and Python 3.14 give for the wrong example, tested.
+function ErrorExample({ wrong, right, node, firefox, safari, python }) {
   return (
     <>
       <p><strong>Wrong:</strong></p>
       <pre className="result-output">{wrong}</pre>
       {node && (
         <ul>
-          <li>Chrome / Node.js: <code>{node}</code></li>
+          <li>Chrome / Edge / Node.js: <code>{node}</code></li>
+          {firefox && <li>Firefox: <code>{firefox}</code></li>}
+          {safari && <li>Safari: <code>{safari}</code></li>}
           {python && <li>Python: <code>{python}</code></li>}
         </ul>
       )}
@@ -29,7 +32,7 @@ function JsonErrorsGuide() {
       <p>Clear examples of the mistakes that break JSON, and the quick fix for each one.</p>
 
       <section className="seo-content">
-        <p className="article-meta">Last updated: December 14, 2026</p>
+        <p className="article-meta">Last updated: December 22, 2026</p>
         <QuickAnswer slug="common-json-errors" />
         <p>
           JSON looks simple, but one small mistake makes the whole file
@@ -55,6 +58,8 @@ function JsonErrorsGuide() {
   "city": "Lahore"
 }`}
           node="Expected ',' or '}' after property value in JSON at position 23 (line 3 column 3)"
+          firefox="JSON.parse: expected ',' or '}' after property value in object at line 3 column 3 of the JSON data"
+          safari="JSON Parse error: Expected '}'"
           python="Expecting ',' delimiter: line 3 column 3 (char 23)"
         />
 
@@ -72,6 +77,8 @@ function JsonErrorsGuide() {
 }`}
           node={`Unexpected token ']', ..."N", "CSV",],
 }" is not valid JSON`}
+          firefox="JSON.parse: unexpected character at line 2 column 28 of the JSON data"
+          safari="JSON Parse error: Unexpected comma at the end of array expression"
           python="Illegal trailing comma before end of array: line 2 column 27 (char 28)"
         />
         <p>
@@ -92,6 +99,8 @@ function JsonErrorsGuide() {
   "name": "Ayesha"
 }`}
           node="Expected property name or '}' in JSON at position 4 (line 2 column 3)"
+          firefox="JSON.parse: expected property name or '}' at line 2 column 3 of the JSON data"
+          safari="JSON Parse error: Single quotes (') are not allowed in JSON"
           python="Expecting property name enclosed in double quotes: line 2 column 3 (char 4)"
         />
 
@@ -110,6 +119,8 @@ function JsonErrorsGuide() {
   "age": 25
 }`}
           node="Expected property name or '}' in JSON at position 4 (line 2 column 3)"
+          firefox="JSON.parse: expected property name or '}' at line 2 column 3 of the JSON data"
+          safari="JSON Parse error: Expected '}'"
           python="Expecting property name enclosed in double quotes: line 2 column 3 (char 4)"
         />
         <h2>5. Comments in JSON</h2>
@@ -127,12 +138,16 @@ function JsonErrorsGuide() {
   "name": "Ayesha"
 }`}
           node="Expected property name or '}' in JSON at position 4 (line 2 column 3)"
+          firefox="JSON.parse: expected property name or '}' at line 2 column 3 of the JSON data"
+          safari="JSON Parse error: Unrecognized token '/'"
           python="Expecting property name enclosed in double quotes: line 2 column 3 (char 4)"
         />
         <p>
           Mistakes 3, 4 and 5 all give the same message, because in each case the
           parser expected a double quote at the start of a key. Look at the first
-          character of the line it points to.
+          character of the line it points to. Safari is the exception here: it
+          names single quotes directly, but for keys without quotes it only
+          says <code>{"Expected '}'"}</code>.
         </p>
 
         <h2 id="missing-brackets">6. Missing or Mismatched Brackets</h2>
@@ -149,6 +164,8 @@ function JsonErrorsGuide() {
   "skills": ["JSON", "CSV"]
 }`}
           node="Expected ',' or ']' after array element in JSON at position 29 (line 3 column 1)"
+          firefox="JSON.parse: expected ',' or ']' after array element at line 3 column 1 of the JSON data"
+          safari="JSON Parse error: Expected ']'"
           python="Expecting ',' delimiter: line 3 column 1 (char 29)"
         />
         <p>
@@ -178,6 +195,8 @@ function JsonErrorsGuide() {
 }`}
           node={`Unexpected token 'T', ...""active": True,
   "s"... is not valid JSON`}
+          firefox="JSON.parse: unexpected character at line 2 column 13 of the JSON data"
+          safari={"JSON Parse error: Unexpected identifier \"True\""}
           python="Expecting value: line 2 column 13 (char 14)"
         />
         <p>
@@ -203,6 +222,8 @@ function JsonErrorsGuide() {
   "path": "C:\\\\new\\\\data.json"
 }`}
           node="Expected ',' or '}' after property value in JSON at position 24 (line 2 column 23)"
+          firefox="JSON.parse: expected ',' or '}' after property value in object at line 2 column 23 of the JSON data"
+          safari="JSON Parse error: Expected '}'"
           python="Expecting ',' delimiter: line 2 column 23 (char 24)"
         />
         <p>
@@ -227,8 +248,90 @@ function JsonErrorsGuide() {
   "code": "007"
 }`}
           node="Unexpected number in JSON at position 13 (line 2 column 12)"
+          firefox="JSON.parse: expected ',' or '}' after property value in object at line 2 column 12 of the JSON data"
+          safari="JSON Parse error: Expected '}'"
           python="Expecting ',' delimiter: line 2 column 12 (char 13)"
         />
+        <h2 id="browsers">The Same Error in Chrome, Firefox and Safari</h2>
+        <p>
+          Each browser has its own parser, so the same broken text gives three
+          different messages. I ran these inputs through{' '}
+          <code>JSON.parse</code> in Node.js 24 (the V8 engine of Chrome and
+          Edge), Firefox 162 and WebKit 27.2 (the engine of Safari) and copied
+          every message as it appeared:
+        </p>
+        <table>
+          <thead>
+            <tr><th>What went wrong</th><th>Chrome / Edge / Node.js</th><th>Firefox</th><th>Safari</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Empty response (<code>{"''"}</code>)</td>
+              <td><code>Unexpected end of JSON input</code></td>
+              <td><code>JSON.parse: unexpected end of data at line 1 column 1 of the JSON data</code></td>
+              <td><code>JSON Parse error: Unexpected EOF</code></td>
+            </tr>
+            <tr>
+              <td>An HTML page instead of JSON</td>
+              <td><code>{`Unexpected token '<', "<!DOCTYPE "... is not valid JSON`}</code></td>
+              <td><code>JSON.parse: unexpected character at line 1 column 1 of the JSON data</code></td>
+              <td><code>{"JSON Parse error: Unrecognized token '<'"}</code></td>
+            </tr>
+            <tr>
+              <td>Text cut off after a colon (<code>{'{"a":'}</code>)</td>
+              <td><code>Unexpected end of JSON input</code></td>
+              <td><code>JSON.parse: unexpected end of data at line 1 column 6 of the JSON data</code></td>
+              <td><code>JSON Parse error: Unexpected EOF</code></td>
+            </tr>
+            <tr>
+              <td>A real line break inside a string</td>
+              <td><code>Bad control character in string literal in JSON at position 18 (line 1 column 19)</code></td>
+              <td><code>JSON.parse: bad control character in string literal at line 1 column 19 of the JSON data</code></td>
+              <td><code>JSON Parse error: Unterminated string</code></td>
+            </tr>
+            <tr>
+              <td>Two JSON values in a row (JSON Lines)</td>
+              <td><code>Unexpected non-whitespace character after JSON at position 8 (line 2 column 1)</code></td>
+              <td><code>JSON.parse: unexpected non-whitespace character after JSON data at line 2 column 1 of the JSON data</code></td>
+              <td><code>JSON Parse error: Unable to parse JSON string</code></td>
+            </tr>
+            <tr>
+              <td>The text <code>undefined</code></td>
+              <td><code>{'"undefined" is not valid JSON'}</code></td>
+              <td><code>JSON.parse: unexpected character at line 1 column 1 of the JSON data</code></td>
+              <td><code>{'JSON Parse error: Unexpected identifier "undefined"'}</code></td>
+            </tr>
+            <tr>
+              <td>An object, not text (<code>[object Object]</code>)</td>
+              <td><code>{'"[object Object]" is not valid JSON'}</code></td>
+              <td><code>JSON.parse: unexpected character at line 1 column 2 of the JSON data</code></td>
+              <td><code>{'JSON Parse error: Unexpected identifier "object"'}</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Three things this table shows:</p>
+        <ul>
+          <li>
+            <strong>Firefox&apos;s &quot;unexpected character at line 1 column 1&quot;</strong>{' '}
+            means the very first character is not JSON. It is usually an HTML
+            page (a wrong URL, a 404 or a login page) or the text{' '}
+            <code>undefined</code>. Log the raw text before you parse it.
+          </li>
+          <li>
+            <strong>Safari gives no line or column.</strong> For several
+            different mistakes (a missing comma, a key without quotes, a quote
+            inside a string, a leading zero) it only says{' '}
+            <code>{"Expected '}'"}</code>. Paste the same text into the{' '}
+            <a href="/json-validator">JSON Validator</a> to see the exact line.
+          </li>
+          <li>
+            <strong><code>[object Object]</code> is not valid JSON</strong>{' '}
+            means you passed an object that was already parsed, for example the
+            result of <code>response.json()</code> or a value from axios. Use
+            it directly. Only call <code>JSON.parse</code> on text.
+          </li>
+        </ul>
+
         <h2>Common JSON Error Messages and What They Mean</h2>
         <p>
           Browsers and programming languages describe the same mistakes with
@@ -397,6 +500,22 @@ if (data === null) {
           Yes. Once your JSON is valid, use the{' '}
           <a href="/json-to-csv">JSON to CSV Converter</a> to open it in Excel
           or Google Sheets.
+        </p>
+
+        <h3>{"Why does Safari only say \"Expected '}'\"?"}</h3>
+        <p>
+          Safari&apos;s JSON parser does not report a line or column, and it uses
+          this one message for a missing comma, a key without quotes, a quote
+          inside a string and a number with a leading zero. Check the same text
+          in a JSON validator, or in Chrome or Firefox, to find the exact spot.
+        </p>
+
+        <h3>What does &quot;JSON.parse: unexpected character at line 1 column 1&quot; mean?</h3>
+        <p>
+          This is Firefox&apos;s message when the first character is not valid
+          JSON. Most often the server sent an HTML page instead of JSON, or the
+          value was the text <code>undefined</code>. Print the raw response to
+          see what arrived.
         </p>
 
         <h3>What does PGRST116 mean in Supabase?</h3>

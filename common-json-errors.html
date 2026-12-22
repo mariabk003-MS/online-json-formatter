@@ -37,7 +37,7 @@
       "description": "Learn the most common JSON errors, like missing commas, trailing commas, single quotes and comments, with wrong and correct examples for each fix.",
       "url": "https://onlinejsonhub.com/common-json-errors",
       "datePublished": "2026-10-29",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-22",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -75,6 +75,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Once your JSON is valid, use the JSON to CSV Converter to open it in Excel or Google Sheets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Safari only say \"Expected '}'\"?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Safari's JSON parser does not report a line or column, and it uses this one message for a missing comma, a key without quotes, a quote inside a string and a number with a leading zero. Check the same text in a JSON validator, or in Chrome or Firefox, to find the exact spot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does \"JSON.parse: unexpected character at line 1 column 1\" mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This is Firefox's message when the first character is not valid JSON. Most often the server sent an HTML page instead of JSON, or the value was the text undefined. Print the raw response to see what arrived."
           }
         },
         {
