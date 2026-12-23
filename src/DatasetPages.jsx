@@ -190,6 +190,7 @@ export function FileExtensionsPage() {
       intro={`${FILE_EXTENSIONS.length} common file extensions with their MIME types (content types) and categories, as free JSON for servers, uploads and downloads.`}
       data={FILE_EXTENSIONS}
       fileName="file-extensions-mime-types.json"
+      updated="December 23, 2026"
       license
       faqKey="file-extensions-json"
       related={[
@@ -234,9 +235,56 @@ export function FileExtensionsPage() {
       <pre className="result-output">{`res.setHeader('Content-Type', 'application/json')
 res.end(JSON.stringify({ ok: true }))`}</pre>
       <p>
-        In Python, <code>requests.post(url, json=data)</code> turns the data into JSON and sets
-        <code>Content-Type: application/json</code> for you. If an API answers with
+        In Python, <code>requests.post(url, json=data)</code> turns the data into JSON and sets{' '}
+        <code>Content-Type: application/json</code> for you. If an API answers with{' '}
         <code>415 Unsupported Media Type</code>, check that this header is set.
+      </p>
+
+      <h2 id="wrong-content-type">What Happens When the Content-Type Is Wrong (Tested)</h2>
+      <p>
+        I sent the same body, <code>{'{"name":"Ali"}'}</code>, to an Express 5.3 server
+        using <code>express.json()</code> and to a Flask 3.1 server using{' '}
+        <code>request.get_json()</code>, changing only the <code>Content-Type</code> header:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Content-Type sent</th><th>Express (Node.js)</th><th>Flask (Python)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>application/json</code></td><td>parsed</td><td>parsed</td></tr>
+          <tr><td><code>application/json; charset=utf-8</code></td><td>parsed</td><td>parsed</td></tr>
+          <tr><td><code>Application/JSON</code></td><td>parsed</td><td>parsed</td></tr>
+          <tr><td><code>text/plain;charset=UTF-8</code> (fetch without the header)</td><td><code>req.body</code> is <code>undefined</code>, status 200</td><td>415 Unsupported Media Type</td></tr>
+          <tr><td>no Content-Type at all</td><td><code>req.body</code> is <code>undefined</code>, status 200</td><td>415 Unsupported Media Type</td></tr>
+          <tr><td><code>application/x-www-form-urlencoded</code></td><td><code>req.body</code> is <code>undefined</code>, status 200</td><td>415 Unsupported Media Type</td></tr>
+          <tr><td><code>application/vnd.api+json</code></td><td><code>req.body</code> is <code>undefined</code></td><td>parsed</td></tr>
+          <tr><td><code>application/problem+json</code></td><td><code>req.body</code> is <code>undefined</code></td><td>parsed</td></tr>
+          <tr><td><code>application/json</code> with broken JSON</td><td>400 Bad Request</td><td>400 Bad Request</td></tr>
+        </tbody>
+      </table>
+      <p>What this means in practice:</p>
+      <ul>
+        <li>
+          <strong>Forgetting the header is a silent bug in Express.</strong> If you pass a string
+          body to <code>fetch</code> without headers, fetch sends{' '}
+          <code>text/plain;charset=UTF-8</code>. Express does not complain. It answers 200, and{' '}
+          <code>req.body</code> is simply <code>undefined</code>. Flask is louder and returns 415.
+        </li>
+        <li>
+          <strong>The charset and letter case do not matter.</strong> Both servers accepted{' '}
+          <code>; charset=utf-8</code> and <code>Application/JSON</code>.
+        </li>
+        <li>
+          <strong>Types ending in <code>+json</code></strong> work in Flask out of the box. Express only
+          reads <code>application/json</code> by default, so add the other types yourself:
+        </li>
+      </ul>
+      <pre className="result-output">{`app.use(express.json({ type: ['application/json', 'application/*+json'] }))`}</pre>
+      <p>
+        In Flask, <code>request.get_json(force=True)</code> parses the body whatever the header says.
+        Use it only when you cannot fix the client. Responses are more forgiving:{' '}
+        <code>response.json()</code> in fetch parsed a JSON body that the server labelled{' '}
+        <code>text/plain</code> without any error, because it does not check the header.
       </p>
 
       <h2>How to Use This List</h2>

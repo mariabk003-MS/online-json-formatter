@@ -460,6 +460,8 @@ export const FAQS = {
     ["What MIME type should I use for JSON?", "Use application/json. For JSON Lines, application/x-ndjson is common, and for JSON-LD use application/ld+json."],
     ["Is text/json a valid MIME type?", "No. text/json is not a registered media type, although some old servers send it. The official type, defined in RFC 8259, is application/json."],
     ["Can I use this list in my code?", "Yes. Download the JSON and use it to look up content types for uploads, downloads or server responses."],
+    ["Why is req.body undefined in Express?", "express.json() only reads requests sent with Content-Type: application/json. If the header is missing, or fetch sent a string body as text/plain;charset=UTF-8, Express answers normally but leaves req.body undefined. Set the header on the client, or widen the type option of express.json()."],
+    ["Why does Flask return 415 Unsupported Media Type?", "request.get_json() refuses requests whose Content-Type is not application/json or another type ending in +json. Send the header from the client, or use request.get_json(force=True) to parse the body anyway."],
   ],
   'package-json-template': [
     ["What is package.json?", "package.json is the main settings file of a Node.js or JavaScript project. It lists the project name and version, scripts, dependencies and other metadata used by npm, yarn and pnpm."],

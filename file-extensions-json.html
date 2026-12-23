@@ -78,6 +78,22 @@
             "@type": "Answer",
             "text": "Yes. Download the JSON and use it to look up content types for uploads, downloads or server responses."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is req.body undefined in Express?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "express.json() only reads requests sent with Content-Type: application/json. If the header is missing, or fetch sent a string body as text/plain;charset=UTF-8, Express answers normally but leaves req.body undefined. Set the header on the client, or widen the type option of express.json()."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Flask return 415 Unsupported Media Type?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "request.get_json() refuses requests whose Content-Type is not application/json or another type ending in +json. Send the header from the client, or use request.get_json(force=True) to parse the body anyway."
+          }
         }
       ]
     },
