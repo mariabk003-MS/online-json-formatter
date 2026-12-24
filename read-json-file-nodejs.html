@@ -37,7 +37,7 @@
       "description": "Read and write JSON files in Node.js with fs, fs/promises, require and import, plus fixes for ENOENT, the hidden BOM and invalid JSON errors.",
       "url": "https://onlinejsonhub.com/read-json-file-nodejs",
       "datePublished": "2026-11-19",
-      "dateModified": "2026-11-19",
+      "dateModified": "2026-12-24",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -83,6 +83,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "The file probably starts with an invisible byte order mark (BOM) added by some Windows editors. Remove it with text.replace(/^\ufeff/, '') before parsing, or re-save the file as UTF-8 without BOM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does importing a JSON file fail with ERR_IMPORT_ATTRIBUTE_MISSING?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In ES modules, Node needs to be told the file is JSON. Write import config from './config.json' with { type: 'json' }. The older assert { type: 'json' } spelling gives SyntaxError: Unexpected identifier 'assert' in Node 24."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can JavaScript in the browser read a JSON file from a path?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not from a path on your computer. Load a file from your website with fetch('/data.json'), or let the user choose a file with an input of type file and read it with JSON.parse(await file.text())."
           }
         }
       ]

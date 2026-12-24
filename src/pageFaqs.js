@@ -349,6 +349,8 @@ export const FAQS = {
     ["How do I write JSON to a file in Node.js?", "Turn the object into text with JSON.stringify(data, null, 2) and save it with fs.writeFileSync('data.json', text) or await writeFile from node:fs/promises. The 2 indents the file so it is easy to read."],
     ["Why do I get ENOENT when the file exists?", "A relative path is resolved from the folder you run node in, not the folder of the script. Build the path with path.join(__dirname, 'data.json') in CommonJS or new URL('./data.json', import.meta.url) in ES modules."],
     ["Why does JSON.parse fail on the first character of a valid-looking file?", "The file probably starts with an invisible byte order mark (BOM) added by some Windows editors. Remove it with text.replace(/^\ufeff/, '') before parsing, or re-save the file as UTF-8 without BOM."],
+    ["Why does importing a JSON file fail with ERR_IMPORT_ATTRIBUTE_MISSING?", "In ES modules, Node needs to be told the file is JSON. Write import config from './config.json' with { type: 'json' }. The older assert { type: 'json' } spelling gives SyntaxError: Unexpected identifier 'assert' in Node 24."],
+    ["Can JavaScript in the browser read a JSON file from a path?", "Not from a path on your computer. Load a file from your website with fetch('/data.json'), or let the user choose a file with an input of type file and read it with JSON.parse(await file.text())."],
   ],
   'jsondecodeerror-expecting-value': [
     ["What does JSONDecodeError: Expecting value: line 1 column 1 (char 0) mean?", "Python failed on the very first character, so the text is empty or is not JSON at all. Usually an API returned an empty body or an HTML error page, or a file is empty."],
