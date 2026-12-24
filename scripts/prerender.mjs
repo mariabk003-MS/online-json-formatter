@@ -46,7 +46,7 @@ const describe = (href) => {
 }
 const line = ({ href, label }) => `- [${label.replace(' →', '')}](${site}${href}): ${describe(href)}`
 const llms = [
-  '# Online JSON Formatter',
+  '# Online JSON Hub',
   '',
   '> Free JSON tools that run entirely in the browser: format, validate, repair, compare and convert JSON, plus guides on JSON syntax and errors. No sign-up, and data is never uploaded.',
   '',
@@ -89,7 +89,7 @@ const feed = `<?xml version="1.0" encoding="utf-8"?>
   <link href="${site}/" rel="alternate" type="text/html" />
   <id>${site}/</id>
   <updated>${entries[0].lastmod}T00:00:00Z</updated>
-  <author><name>Online JSON Formatter</name></author>
+  <author><name>Online JSON Hub</name></author>
 ${entries
   .map(
     (e) => `  <entry>

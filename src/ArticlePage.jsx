@@ -91,7 +91,7 @@ export function DatasetPage({ h1, intro, updated, data, fileName, faqKey, relate
           <p>
             <strong>License:</strong>{' '}
             <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>.
-            Free to use in personal and commercial projects; please credit Online JSON Formatter with a link to
+            Free to use in personal and commercial projects; please credit Online JSON Hub with a link to
             this page.
           </p>
         )}

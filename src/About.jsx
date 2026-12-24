@@ -11,14 +11,14 @@ function About() {
   return (
     <div className="app">
       <NavBar />
-      <h1>About Online JSON Formatter</h1>
+      <h1>About Online JSON Hub</h1>
       <p>Free, fast, and private tools for working with JSON data.</p>
 
       <section className="seo-content">
         <aside className="quick-answer" aria-label="In short">
           <strong>In short</strong>
           <p>
-            Online JSON Formatter (onlinejsonhub.com) is a free collection of {TOOL_COUNT} JSON tools,{' '}
+            Online JSON Hub (onlinejsonhub.com) is a free collection of {TOOL_COUNT} JSON tools,{' '}
             {GUIDE_COUNT} guides and {DATASET_COUNT} datasets, made by Maria. Everything runs in your browser: no
             sign-up, no ads, and your data is never uploaded.
           </p>
@@ -26,7 +26,7 @@ function About() {
 
         <h2>Who Built This Site</h2>
         <p>
-          Hi, I&apos;m Maria, the maker of Online JSON Formatter. I work with JSON every day, and I kept running into
+          Hi, I&apos;m Maria, the maker of Online JSON Hub. I work with JSON every day, and I kept running into
           JSON websites that were slow, full of ads, or quietly sent my data to a server. So I started building my
           own tools, one at a time. The first version had a handful of tools; today there are more than 50, and in
           December 2026 the site moved to its own domain, onlinejsonhub.com.

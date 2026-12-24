@@ -94,10 +94,10 @@ function NavBar() {
 
   return (
     <header className={'site-header' + (mobileOpen ? ' menu-open' : '')}>
-    <a href="/" className="brand" aria-label="Online JSON Formatter home">
+    <a href="/" className="brand" aria-label="Online JSON Hub home">
       <span className="brand-mark" aria-hidden="true">{'{ }'}</span>
       <span className="brand-name">
-        Online<span className="brand-accent">JSON</span>
+        Online<span className="brand-accent">JSON</span>Hub
       </span>
     </a>
     <nav className="site-nav" aria-label="Main" ref={navRef}>

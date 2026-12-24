@@ -11,11 +11,11 @@ function PrivacyPolicy() {
     const canonical = document.querySelector('link[rel="canonical"]')
     const oldCanonical = canonical ? canonical.getAttribute('href') : ''
 
-    document.title = 'Privacy Policy - Online JSON Formatter'
+    document.title = 'Privacy Policy - Online JSON Hub'
     if (meta) {
       meta.setAttribute(
         'content',
-        'Read the Privacy Policy of Online JSON Formatter. Your JSON data is processed in your browser and is not uploaded to our servers.'
+        'Read the Privacy Policy of Online JSON Hub. Your JSON data is processed in your browser and is not uploaded to our servers.'
       )
     }
     if (canonical) {
@@ -41,7 +41,7 @@ function PrivacyPolicy() {
 
         <h2>Your Privacy Matters</h2>
         <p>
-          Online JSON Formatter helps you format and validate JSON data.
+          Online JSON Hub helps you format and validate JSON data.
           We value your privacy and aim to keep your data safe.
         </p>
 
@@ -119,7 +119,7 @@ function PrivacyPolicy() {
         </p>
 
         <p>
-          <a href="/">Back to Online JSON Formatter</a>
+          <a href="/">Back to Online JSON Hub</a>
         </p>
       </main>
     </>
