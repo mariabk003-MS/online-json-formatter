@@ -5,7 +5,7 @@ function GuideJsonSchema() {
     <ArticlePage
       h1="What Is JSON Schema? A Beginner's Guide with Examples"
       intro="JSON Schema describes what valid JSON looks like: which fields are required, what type each value has, and which values are allowed. Here is how it works, with a complete example you can test."
-      updated="December 8, 2026"
+      updated="December 27, 2026"
       faqKey="what-is-json-schema"
       related={[
         ['/json-schema-validator', 'JSON Schema Validator'],
@@ -128,6 +128,269 @@ function GuideJsonSchema() {
         </tbody>
       </table>
 
+      <h2 id="examples">JSON Schema Examples You Can Copy</h2>
+      <p>
+        Six small schemas for the cases people ask about most. Each one comes with data that breaks
+        it and the exact errors from Ajv 8.21 (JavaScript) and jsonschema 4.26 (Python), both set to
+        draft 2020-12 with format checking on. The valid data for every example passed in both.
+      </p>
+      <h3>1. An Array of Objects</h3>
+      <Code label="Schema">{`{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name"
+    ]
+  }
+}`}</Code>
+      <Code label="Invalid data">{`[
+  {
+    "id": 1,
+    "name": "Ayesha"
+  },
+  {
+    "id": "2"
+  }
+]`}</Code>
+      <ul>
+        <li>Ajv: <code>{"/1 must have required property 'name'"}</code></li>
+        <li>Ajv: <code>{"/1/id must be integer"}</code></li>
+        <li>Python: <code>{"$[1] 'name' is a required property"}</code></li>
+        <li>Python: <code>{"$[1].id '2' is not of type 'integer'"}</code></li>
+      </ul>
+      <p>The path <code>/1</code> (or <code>$[1]</code>) means the second item, because counting starts at 0.</p>
+
+      <h3>2. Allowed Values with enum</h3>
+      <Code label="Schema">{`{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ]
+    }
+  },
+  "required": [
+    "status"
+  ]
+}`}</Code>
+      <Code label="Invalid data">{`{
+  "status": "Published"
+}`}</Code>
+      <ul>
+        <li>Ajv: <code>{"/status must be equal to one of the allowed values"}</code></li>
+        <li>Python: <code>{"$.status 'Published' is not one of ['draft', 'published', 'archived']"}</code></li>
+      </ul>
+      <p>Enum values are case-sensitive, so <code>Published</code> fails. Python&apos;s message names the allowed values, Ajv&apos;s does not.</p>
+
+      <h3>3. A Nested Object</h3>
+      <Code label="Schema">{`{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "city"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "address"
+  ]
+}`}</Code>
+      <Code label="Invalid data">{`{
+  "name": "Ayesha",
+  "address": {
+    "zip": "54000"
+  }
+}`}</Code>
+      <ul>
+        <li>Ajv: <code>{"/address must have required property 'city'"}</code></li>
+        <li>Python: <code>{"$.address 'city' is a required property"}</code></li>
+      </ul>
+      <p>Each nested object has its own <code>required</code> list. A <code>required</code> at the top does not reach inside <code>address</code>.</p>
+
+      <h3>4. Strings: Length, Pattern and Email</h3>
+      <Code label="Schema">{`{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 20,
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    }
+  },
+  "required": [
+    "username",
+    "email"
+  ]
+}`}</Code>
+      <Code label="Invalid data">{`{
+  "username": "Ay",
+  "email": "ayesha.example.com"
+}`}</Code>
+      <ul>
+        <li>Ajv: <code>{"/username must NOT have fewer than 3 characters"}</code></li>
+        <li>Ajv: <code>{"/username must match pattern \"^[a-z0-9_]+$\""}</code></li>
+        <li>Ajv: <code>{"/email must match format \"email\""}</code></li>
+        <li>Python: <code>{"$.username 'Ay' is too short"}</code></li>
+        <li>Python: <code>{"$.username 'Ay' does not match '^[a-z0-9_]+$'"}</code></li>
+        <li>Python: <code>{"$.email 'ayesha.example.com' is not a 'email'"}</code></li>
+      </ul>
+      <p>The email error only appears because format checking was turned on (<code>ajv-formats</code> in JavaScript, <code>format_checker=FormatChecker()</code> in Python).</p>
+
+      <h3>5. Numbers in a Range</h3>
+      <Code label="Schema">{`{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "age": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+    },
+    "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "age",
+    "price"
+  ]
+}`}</Code>
+      <Code label="Invalid data">{`{
+  "age": 130,
+  "price": 0
+}`}</Code>
+      <ul>
+        <li>Ajv: <code>{"/age must be <= 120"}</code></li>
+        <li>Ajv: <code>{"/price must be > 0"}</code></li>
+        <li>Python: <code>{"$.age 130 is greater than the maximum of 120"}</code></li>
+        <li>Python: <code>{"$.price 0 is less than or equal to the minimum of 0"}</code></li>
+      </ul>
+      <p><code>exclusiveMinimum: 0</code> means &quot;more than 0&quot;, so 0 itself fails. Use <code>minimum</code> when 0 is allowed.</p>
+
+      <h3>6. One of Several Shapes with oneOf</h3>
+      <Code label="Schema">{`{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "payment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "card"
+            },
+            "cardNumber": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "cardNumber"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "paypal"
+            },
+            "email": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "email"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "payment"
+  ]
+}`}</Code>
+      <Code label="Invalid data">{`{
+  "payment": {
+    "method": "paypal"
+  }
+}`}</Code>
+      <ul>
+        <li>Ajv: <code>{"/payment must have required property 'cardNumber'"}</code></li>
+        <li>Ajv: <code>{"/payment/method must be equal to constant"}</code></li>
+        <li>Ajv: <code>{"/payment must have required property 'email'"}</code></li>
+        <li>Ajv: <code>{"/payment must match exactly one schema in oneOf"}</code></li>
+        <li>Python: <code>{"$.payment {'method': 'paypal'} is not valid under any of the given schemas"}</code></li>
+      </ul>
+      <p>With <code>oneOf</code>, Ajv lists why every option failed, including the card option you did not mean. Python gives one short line. Read the errors for the option you intended, here the <code>email</code> line.</p>
+
+      <h2 id="multipleof">The multipleOf: 0.01 Trap for Prices</h2>
+      <p>
+        A common way to say &quot;at most two decimals&quot; is <code>{'"multipleOf": 0.01'}</code>. It looks
+        right, but it rejects normal prices. We checked six prices in both validators:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Price</th><th>Ajv (default)</th><th>Python jsonschema</th><th>Ajv with multipleOfPrecision: 9</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>19.99</td><td>rejected</td><td>rejected</td><td>valid</td></tr>
+          <tr><td>0.07</td><td>rejected</td><td>rejected</td><td>valid</td></tr>
+          <tr><td>4.35</td><td>rejected</td><td>rejected</td><td>valid</td></tr>
+          <tr><td>0.29</td><td>rejected</td><td>rejected</td><td>valid</td></tr>
+          <tr><td>1.1</td><td>valid</td><td>valid</td><td>valid</td></tr>
+          <tr><td>10.5</td><td>valid</td><td>valid</td><td>valid</td></tr>
+        </tbody>
+      </table>
+      <p>
+        The reason is floating-point math: <code>19.99 / 0.01</code> is{' '}
+        <code>1998.9999999999998</code> in JavaScript, not 1999. Three fixes that worked:
+      </p>
+      <ul>
+        <li><strong>Ajv:</strong> <code>new Ajv2020({'{'} multipleOfPrecision: 9 {'}'})</code> rounds before checking, and all six prices passed.</li>
+        <li><strong>Python:</strong> parse with <code>json.loads(text, parse_float=Decimal)</code> and write <code>{`"multipleOf": Decimal('0.01')`}</code>. Then 19.99 passed.</li>
+        <li><strong>Anywhere:</strong> store money in cents as an integer (<code>1999</code>) with <code>{'"type": "integer"'}</code>. No decimals, no rounding problems.</li>
+      </ul>
+
       <h2>Which Version Should I Use?</h2>
       <p>
         The <code>$schema</code> line says which version of JSON Schema you
@@ -136,6 +399,12 @@ function GuideJsonSchema() {
         use <strong>draft-07</strong>, which is also widely supported. Older
         schemas use <code>definitions</code> where newer ones use <code>$defs</code>.
       </p>
+      <p>
+        The version also decides how you load Ajv. A 2020-12 schema needs{' '}
+        <code>import Ajv2020 from &apos;ajv/dist/2020&apos;</code>. With the plain{' '}
+        <code>import Ajv from &apos;ajv&apos;</code>, which is draft-07, compiling it failed with:
+      </p>
+      <Code label="Error">{`no schema with key or ref "https://json-schema.org/draft/2020-12/schema"`}</Code>
 
       <h2>Where JSON Schema Is Used</h2>
       <ul>
@@ -161,7 +430,7 @@ for error in validator.iter_errors(data):
     print(error.json_path, error.message)`}</Code>
 
       <h2>Common Mistakes</h2>
-      <p>We tested each of these with Ajv 8 and draft 2020-12:</p>
+      <p>We tested each of these with Ajv 8 and draft 2020-12, and the last two also with Python&apos;s jsonschema:</p>
       <table>
         <thead>
           <tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr>
@@ -191,6 +460,16 @@ for error in validator.iter_errors(data):
             <td>Using <code>&quot;integer&quot;</code> and sending <code>1.0</code></td>
             <td>Valid: JSON Schema treats 1.0 as an integer; only values like 1.5 fail</td>
             <td>Nothing to fix, but do not rely on the decimal point</td>
+          </tr>
+          <tr>
+            <td>A typo in a keyword, like <code>minlength</code> instead of <code>minLength</code></td>
+            <td>Ajv refuses to compile: <code>strict mode: unknown keyword: &quot;minlength&quot;</code>. Python&apos;s jsonschema ignores unknown keywords, so the rule is silently skipped and a 1-letter string passes</td>
+            <td>Keep Ajv&apos;s strict mode on, and copy keyword names exactly (they are case-sensitive)</td>
+          </tr>
+          <tr>
+            <td><code>{'"multipleOf": 0.01'}</code> for prices</td>
+            <td>Valid prices like 19.99 are rejected because of floating-point math</td>
+            <td>See <a href="#multipleof">the multipleOf trap</a> above</td>
           </tr>
         </tbody>
       </table>

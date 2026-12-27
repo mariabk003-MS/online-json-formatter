@@ -319,6 +319,7 @@ export const FAQS = {
     ["Is JSON Schema the same as JSON?", "A JSON Schema is written in JSON, but it is a set of rules for other JSON documents. The data is the JSON; the schema describes what that data must look like."],
     ["Which JSON Schema version should I use?", "Use draft 2020-12 for new projects. Draft-07 is older but still widely supported. The $schema keyword at the top says which version a schema uses."],
     ["How do I create a JSON Schema quickly?", "Paste a sample of your JSON into our free JSON Schema Generator, then add extra rules like minLength, format or enum, and test it with the JSON Schema Validator."],
+    ["Why does multipleOf 0.01 reject a price like 19.99?", "Because of floating-point math: 19.99 / 0.01 is 1998.9999999999998, not a whole number. In Ajv, set multipleOfPrecision: 9. In Python, parse numbers as Decimal. Or store prices in cents as integers."],
   ],
   'json-vs-csv': [
     ["What is the main difference between JSON and CSV?", "CSV is a flat table where every value is text. JSON is a tree that supports nested objects, arrays and real types such as numbers, booleans and null."],

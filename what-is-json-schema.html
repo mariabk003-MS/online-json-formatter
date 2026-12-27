@@ -37,7 +37,7 @@
       "description": "Learn what JSON Schema is and how it validates JSON, with a complete example, the most used keywords, $defs and $ref, and code for JavaScript and Python.",
       "url": "https://onlinejsonhub.com/what-is-json-schema",
       "datePublished": "2026-11-12",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-27",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -83,6 +83,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Paste a sample of your JSON into our free JSON Schema Generator, then add extra rules like minLength, format or enum, and test it with the JSON Schema Validator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does multipleOf 0.01 reject a price like 19.99?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because of floating-point math: 19.99 / 0.01 is 1998.9999999999998, not a whole number. In Ajv, set multipleOfPrecision: 9. In Python, parse numbers as Decimal. Or store prices in cents as integers."
           }
         }
       ]
