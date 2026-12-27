@@ -37,7 +37,7 @@
       "description": "Fix SyntaxError: Unexpected end of JSON input: empty fetch responses and strings, cut-off JSON, empty Node.js files and the npm install error. Tested fixes.",
       "url": "https://onlinejsonhub.com/unexpected-end-of-json-input",
       "datePublished": "2026-11-20",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-27",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -99,6 +99,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "If the position in the error equals the length of the text, the JSON stops early. Compare the Content-Length header with what you received, or check that the text ends with } or ]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does \"The string did not match the expected pattern\" mean in Safari?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is Safari's message when response.json() cannot parse the body. We saw the same words for an empty body, cut-off JSON and an HTML page. Read the body with response.text() and log it to see which one you got."
           }
         }
       ]

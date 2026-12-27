@@ -366,6 +366,7 @@ export const FAQS = {
     ["How do I fix npm Unexpected end of JSON input while parsing?", "npm read a JSON file that is empty or cut off, usually a damaged cache entry or a half-written package.json or package-lock.json. Run npm cache verify, then npm cache clean --force if needed, check that package.json is valid JSON, and reinstall."],
     ["Why does reading a JSON file in Node.js throw Unexpected end of JSON input?", "The file exists but is empty, so readFileSync returns an empty string. Check for an empty or missing file before calling JSON.parse and use a default value instead."],
     ["How do I know if my JSON was cut off?", "If the position in the error equals the length of the text, the JSON stops early. Compare the Content-Length header with what you received, or check that the text ends with } or ]."],
+    ["What does \"The string did not match the expected pattern\" mean in Safari?", "It is Safari's message when response.json() cannot parse the body. We saw the same words for an empty body, cut-off JSON and an HTML page. Read the body with response.text() and log it to see which one you got."],
   ],
   'object-is-not-json-serializable': [
     ["What does Object of type datetime is not JSON serializable mean?", "json.dumps() only converts dicts, lists, tuples, strings, numbers, booleans and None. A datetime is none of these, so it stops. Convert it to an ISO string with value.isoformat(), or pass a default= function that does it."],

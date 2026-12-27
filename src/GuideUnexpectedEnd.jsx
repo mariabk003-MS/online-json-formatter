@@ -4,8 +4,8 @@ function GuideUnexpectedEnd() {
   return (
     <ArticlePage
       h1="SyntaxError: Unexpected End of JSON Input (How to Fix It)"
-      intro="'Unexpected end of JSON input' means JavaScript reached the end of the text before the JSON was complete. Usually the text is empty: an API returned no body. Here are the causes, tested in Node.js 24 and Chrome's engine, and the fix for each."
-      updated="December 6, 2026"
+      intro="'Unexpected end of JSON input' means JavaScript reached the end of the text before the JSON was complete. Usually the text is empty: an API returned no body. Here are the causes, tested in Node.js 24 and in the engines of Chrome, Firefox and Safari, and the fix for each."
+      updated="December 27, 2026"
       faqKey="unexpected-end-of-json-input"
       related={[
         ['/unexpected-token-in-json', 'Unexpected Token in JSON'],
@@ -21,8 +21,40 @@ function GuideUnexpectedEnd() {
       </p>
       <Code label="Chrome, Edge, Node.js">{`SyntaxError: Unexpected end of JSON input`}</Code>
       <p>
-        Firefox says <code>JSON.parse: unexpected end of data at line 1 column 1 of the JSON data</code>,
-        and Safari says <code>JSON Parse error: Unexpected EOF</code>. Same problem, different words.
+        Other browsers use different words for the same problem. We ran the same three cases in
+        Chromium 161, Firefox 162 and WebKit 27.2 (the engine of Safari):
+      </p>
+      <table>
+        <thead>
+          <tr><th>What happened</th><th>Chrome / Edge</th><th>Firefox</th><th>Safari</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>response.json()</code> on an empty body (204, or 200 with no body)</td>
+            <td><code>Unexpected end of JSON input</code></td>
+            <td><code>JSON.parse: unexpected end of data at line 1 column 1 of the JSON data</code></td>
+            <td><code>The string did not match the expected pattern.</code></td>
+          </tr>
+          <tr>
+            <td><code>response.json()</code> on cut-off JSON (<code>{'{'}&quot;name&quot;: &quot;Emily&quot;, &quot;age&quot;:</code>)</td>
+            <td><code>Unexpected end of JSON input</code></td>
+            <td><code>JSON.parse: unexpected end of data at line 1 column 25 of the JSON data</code></td>
+            <td><code>The string did not match the expected pattern.</code></td>
+          </tr>
+          <tr>
+            <td><code>JSON.parse(&apos;&apos;)</code></td>
+            <td><code>Unexpected end of JSON input</code></td>
+            <td><code>JSON.parse: unexpected end of data at line 1 column 1 of the JSON data</code></td>
+            <td><code>JSON Parse error: Unexpected EOF</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Safari is the tricky one.</strong> Its <code>response.json()</code> message,{' '}
+        <code>The string did not match the expected pattern.</code>, does not mention JSON at all, and we
+        got exactly the same words for an HTML error page. If a fetch works in Chrome but shows this
+        message on an iPhone or a Mac, read the body with <code>response.text()</code> and log it: it is
+        empty, cut off or not JSON.
       </p>
 
       <h2>Cause 1: The Response Body Is Empty</h2>
@@ -147,6 +179,27 @@ npm install`}</Code>
         <a href="/package-json-template">package.json template</a> page.
       </p>
 
+      <h2>Not the Same: &quot;Unexpected end of input&quot; Without JSON</h2>
+      <p>
+        If the message has no &quot;JSON&quot; in it, the problem is in your JavaScript code, not in your data.
+        A missing closing bracket makes the code end too early. For{' '}
+        <code>{'function f() { return 1'}</code> (no closing <code>{'}'}</code>) we got:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Where</th><th>Error</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Chrome, Edge, Node.js</td><td><code>SyntaxError: Unexpected end of input</code></td></tr>
+          <tr><td>Firefox</td><td><code>SyntaxError: missing {'}'} after function body</code></td></tr>
+          <tr><td>Safari</td><td><code>SyntaxError: Unexpected end of script</code></td></tr>
+        </tbody>
+      </table>
+      <p>
+        Look for a <code>{'{'}</code>, <code>(</code> or <code>[</code> that is never closed, often near the
+        end of the file. Most editors highlight the matching bracket when you click next to one.
+      </p>
+
       <h2>The Same Problem in Python</h2>
       <p>
         Python reports empty text differently: <code>json.loads(&quot;&quot;)</code> raises{' '}
@@ -160,6 +213,7 @@ npm install`}</Code>
       <ol>
         <li>Log <code>response.status</code>. Is it 204, or an error code?</li>
         <li>Log the raw text with <code>await response.text()</code> before parsing. Is it empty?</li>
+        <li>Only fails in Safari with &quot;The string did not match the expected pattern&quot;? It is the same problem: check the raw text.</li>
         <li>Does the server send JSON on every path, including errors?</li>
         <li>If the text is not empty, does it end where it should, with <code>{'}'}</code> or <code>]</code>?</li>
         <li>Parsing <code>localStorage</code> or a file? Check for an empty value first.</li>
