@@ -44,21 +44,23 @@ const describe = (href) => {
   const match = html.match(/name="description"\s+content="([^"]*)"/)
   return match ? match[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>') : ''
 }
+// Pages marked noindex stay off this map too.
+const listed = (href) => !/name="robots" content="noindex/.test(readFileSync(`${root}dist/${href === '/' ? 'index' : href.slice(1)}.html`, 'utf8'))
 const line = ({ href, label }) => `- [${label.replace(' →', '')}](${site}${href}): ${describe(href)}`
 const llms = [
   '# Online JSON Hub',
   '',
   '> Free JSON tools that run entirely in the browser: format, validate, repair, compare and convert JSON, plus guides on JSON syntax and errors. No sign-up, and data is never uploaded.',
   '',
-  ...TOOL_GROUPS.flatMap((group) => ['', `## Tools: ${group.title}`, '', ...group.tools.map(line)]),
+  ...TOOL_GROUPS.flatMap((group) => ['', `## Tools: ${group.title}`, '', ...group.tools.filter((t) => listed(t.href)).map(line)]),
   '',
   '## Guides',
   '',
-  ...GUIDES.map(line),
+  ...GUIDES.filter((t) => listed(t.href)).map(line),
   '',
   '## Datasets',
   '',
-  ...DATASETS.map(line),
+  ...DATASETS.filter((t) => listed(t.href)).map(line),
   '',
 ].join('\n').replace(/\n{3,}/g, '\n\n')
 writeFileSync(`${root}dist/llms.txt`, llms)
