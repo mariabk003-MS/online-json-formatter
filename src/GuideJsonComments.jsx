@@ -18,7 +18,8 @@ function GuideJsonComments() {
       <p>
         The JSON standard (RFC 8259) has no comments. Both <code>// line</code> and
         <code> /* block */</code> comments make JSON invalid, and strict parsers
-        like <code>JSON.parse</code> or Python&apos;s <code>json.loads</code> will throw an error.
+        like <code>JSON.parse</code> or Python&apos;s <code>json.loads</code> will throw an error. The <a href="/json-syntax-rules">JSON syntax rules</a> list
+        everything else plain JSON does not allow.
       </p>
       <Code label="Invalid JSON">{`{
   // The user's display name
@@ -41,6 +42,12 @@ function GuideJsonComments() {
         These files only work with tools that expect them. If you send them to
         a normal JSON parser or an API, they will fail. To tidy up such a file
         without losing its comments, use the <a href="/json5-formatter">JSON5 and JSONC Formatter</a>.
+      </p>
+      <p>
+        Two files people often mix up: <code>tsconfig.json</code> accepts comments
+        (see our <a href="/tsconfig-json-template">tsconfig.json template</a>), but
+        <code> package.json</code> does not. npm reads it as strict JSON, so a comment
+        there breaks <code>npm install</code> (see the <a href="/package-json-template">package.json template</a>).
       </p>
 
       <h2>How to Remove Comments from JSON</h2>
@@ -67,16 +74,10 @@ function GuideJsonComments() {
         the description as a tooltip.
       </p>
 
-      <h3>3. Use YAML for config files</h3>
-      <p>
-        If people need to edit the file by hand and leave notes, YAML may be the
-        better choice. Convert with our <a href="/json-to-yaml">JSON to YAML</a> tool.
-      </p>
-
-      <h3>4. Keep notes in the README</h3>
+      <h3>3. Keep notes in the README</h3>
       <p>Document what each field means next to the file, in your project&apos;s README or docs.</p>
 
-      <h3>5. Use YAML for hand-edited config</h3>
+      <h3>4. Use YAML for hand-edited config</h3>
       <p>
         If people edit the file by hand and need comments, YAML may be a better
         fit: it supports <code># comments</code> and holds the same data. Convert

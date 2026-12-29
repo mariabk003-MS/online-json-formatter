@@ -126,6 +126,12 @@ note: |-
           Some tools, like Rust&apos;s Cargo and Python&apos;s pyproject.toml, use TOML instead:
           convert with <a href="/json-to-toml">JSON to TOML</a>.
         </p>
+        <p>
+          Going the other way? Turn a YAML file back into JSON with{' '}
+          <a href="/yaml-to-json">YAML to JSON</a>. If the converter says your input is
+          not valid JSON, the <a href="/common-json-errors">common JSON errors</a> guide
+          shows the usual causes and fixes.
+        </p>
 
         <FaqSection faqs={FAQS['json-to-yaml']} />
 

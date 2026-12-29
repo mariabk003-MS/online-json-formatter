@@ -101,7 +101,8 @@ con.commit()`}</Code>
       <p>
         The <code>:id</code>, <code>:name</code> and <code>:city</code> placeholders
         let the driver escape every value safely, so quotes in names like
-        O&apos;Neil never break the query.
+        O&apos;Neil never break the query. For more on <code>json.load</code>, see
+        <a href="/json-in-python"> JSON in Python</a>.
       </p>
 
       <h2>Or Store the Whole JSON in One Column</h2>
@@ -122,7 +123,9 @@ SELECT data->'user'->>'city' AS city FROM events;   -- London`}</Code>
       <h2>Tips</h2>
       <ul>
         <li><strong>Validate first.</strong> One trailing comma stops the whole import. Check the file with the <a href="/json-validator">JSON Validator</a>, or fix it with <a href="/json-repair">JSON Repair</a>.</li>
-        <li><strong>Flatten nested objects</strong> into columns like <code>address_city</code>, or keep them in a JSON column.</li>
+        <li><strong>Flatten nested objects</strong> into columns like <code>address_city</code> with <a href="/json-flatten">JSON Flatten</a>, or keep them in a JSON column.</li>
+        <li><strong>Very big files</strong> are easier as <a href="/json-lines">JSON Lines</a> (one object per line), so a script can insert them in batches instead of loading everything at once. Check such a file with the <a href="/jsonl-validator">JSONL Validator</a>.</li>
+        <li><strong>CSV works too.</strong> PostgreSQL <code>COPY</code> and MySQL <code>LOAD DATA</code> import CSV directly. Convert with <a href="/json-to-csv">JSON to CSV</a>, or in code with <a href="/json-to-csv-python">JSON to CSV in Python</a>.</li>
         <li><strong>Use a transaction</strong> for big files, so a failed row does not leave half the data imported.</li>
         <li><strong>Never build SQL by gluing strings together</strong> from user data; use placeholders as shown above.</li>
         <li>Need the opposite? Turn INSERT statements back into JSON with <a href="/sql-to-json">SQL to JSON</a>.</li>

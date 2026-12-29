@@ -233,7 +233,8 @@ Number(book.querySelector('year').textContent) + 1  // 2009  (every XML value is
           If a system needs XML but your data is in JSON, use our free{' '}
           <a href="/json-to-xml">JSON to XML Converter</a>. Before converting,
           check your JSON with the <a href="/json-validator">JSON Validator</a>{' '}
-          or tidy it with the <a href="/">JSON Formatter</a>.
+          or tidy it with the <a href="/">JSON Formatter</a>. If the XML you get
+          is on one long line, make it readable with the <a href="/xml-formatter">XML Formatter</a>.
         </p>
 
         <h2>What Changes When You Convert Between JSON and XML</h2>
@@ -266,7 +267,8 @@ Number(book.querySelector('year').textContent) + 1  // 2009  (every XML value is
           but uses indentation instead of brackets and allows comments. Most
           teams use JSON for APIs and data exchange, YAML for hand-edited config,
           and XML where older systems or standards require it. Read the full
-          comparison in <a href="/json-vs-yaml">JSON vs YAML</a>.
+          comparison in <a href="/json-vs-yaml">JSON vs YAML</a>. For flat tables
+          of rows, CSV is often simpler still: see <a href="/json-vs-csv">JSON vs CSV</a>.
         </p>
 
         <h2>Frequently Asked Questions</h2>
@@ -295,7 +297,8 @@ Number(book.querySelector('year').textContent) + 1  // 2009  (every XML value is
 
         <h3>Can JSON have comments?</h3>
         <p>
-          No. Standard JSON does not allow comments. See our{' '}
+          No. Standard JSON does not allow comments; our <a href="/json-comments">JSON comments guide</a>{' '}
+          shows the alternatives. See our{' '}
           <a href="/common-json-errors">Common JSON Errors guide</a> for this
           and other mistakes.
         </p>

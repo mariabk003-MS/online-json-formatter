@@ -125,6 +125,30 @@ curl -s https://api.example.com/users/1 | jq .`}</Code>
       <Code label="Go">{`pretty, _ := json.MarshalIndent(data, "", "  ")
 fmt.Println(string(pretty))`}</Code>
 
+      <h2>Pretty Print with Sorted Keys</h2>
+      <p>
+        Sorted keys make two files easy to compare line by line, because the
+        same data always comes out in the same order.
+      </p>
+      <Code label="Python">{`print(json.dumps(data, indent=2, sort_keys=True))`}</Code>
+      <Code label="Command line (jq)">{`jq -S . data.json`}</Code>
+      <p>
+        <code>JSON.stringify</code> has no option for this. Use the
+        <a href="/json-sorter"> JSON Sorter</a>, then compare two versions with
+        <a href="/json-compare"> JSON Compare</a>.
+      </p>
+
+      <h2>When Pretty Printing Fails</h2>
+      <p>
+        Every method on this page parses the JSON first, so broken JSON gives an
+        error instead of formatted output. If JavaScript throws, read
+        <a href="/unexpected-token-in-json"> Unexpected token in JSON</a>. If Python
+        says &quot;Expecting value&quot;, read
+        <a href="/jsondecodeerror-expecting-value"> JSONDecodeError: Expecting value</a>.
+        For trailing commas, single quotes and the other usual causes, see
+        <a href="/common-json-errors"> common JSON errors</a>.
+      </p>
+
       <h2>2 Spaces, 4 Spaces or Tabs?</h2>
       <p>
         All three are valid JSON. 2 spaces is the most common choice for web

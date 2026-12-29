@@ -415,6 +415,12 @@ export function TsconfigPage() {
           <a href="/json-comments">JSON comments guide</a>, and format a tsconfig.json
           that has comments with the <a href="/json5-formatter">JSON5 and JSONC Formatter</a>.
         </li>
+        <li>
+          Importing <code>.json</code> files in TypeScript needs <code>resolveJsonModule</code>.
+          See <a href="/json-in-typescript">JSON in TypeScript</a> for that and for typing
+          parsed JSON, and use the <a href="/package-json-template">package.json template</a>{' '}
+          next to this file.
+        </li>
       </ul>
     </DatasetPage>
   )

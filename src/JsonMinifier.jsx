@@ -114,6 +114,7 @@ function JsonMinifier() {
           <li><strong>Keep it formatted</strong> in files people read and edit, such as config files in a Git repository, so changes are easy to review.</li>
           <li>Servers usually also compress responses with gzip or Brotli. Minifying and compressing together give the smallest result. See both sizes with the <a href="/json-size-calculator">JSON Size Calculator</a>.</li>
           <li><strong>Sending JSON to ChatGPT or Claude?</strong> <a href="/json-to-toon">JSON to TOON</a> often makes lists of records even smaller than minified JSON, so the prompt uses fewer tokens.</li>
+          <li><strong>Minifier shows an error?</strong> It only accepts valid JSON. Paste the text into the <a href="/json-validator">JSON Validator</a> to see the line and column, and look up the cause in <a href="/common-json-errors">common JSON errors</a>.</li>
         </ul>
 
         <h2>Minify JSON in Code</h2>
@@ -123,7 +124,10 @@ minified = json.dumps(data, separators=(",", ":"))`}</Code>
         <Code label="Command line (jq)">{`jq -c . data.json > data.min.json`}</Code>
         <p>
           To do the opposite and make JSON readable again, see
-          <a href="/pretty-print-json"> how to pretty print JSON</a>.
+          <a href="/pretty-print-json"> how to pretty print JSON</a>. If you keep minified
+          files in Git, sort the keys first with the <a href="/json-sorter">JSON Sorter</a>, so
+          the same data always gives the same text. If <code>JSON.parse</code> throws in the
+          code above, the <a href="/javascript-json-parse">JSON.parse() guide</a> explains why.
         </p>
 
         <FaqSection faqs={FAQS['json-minifier']} />

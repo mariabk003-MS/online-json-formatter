@@ -207,6 +207,8 @@ val profile = moshi.adapter(Profile::class.java).fromJson(text)`}</Code>
           responses. Need another language? Try <a href="/json-to-java">JSON to Java</a>,
           <a href="/json-to-typescript"> JSON to TypeScript</a> or <a href="/json-to-go">JSON to Go</a>.
           For iOS and Flutter apps, use <a href="/json-to-swift">JSON to Swift</a> or <a href="/json-to-dart">JSON to Dart</a>.
+          On the server, try <a href="/json-to-rust">JSON to Rust</a>, <a href="/json-to-csharp">JSON to C#</a>{' '}
+          or <a href="/json-to-php">JSON to PHP</a>.
         </p>
 
         <FaqSection faqs={FAQS['json-to-kotlin']} />
