@@ -142,13 +142,76 @@ function JsonSizeCalculator() {
             <tr><td>Amazon DynamoDB item</td><td>400 KB</td></tr>
             <tr><td>Cloud Firestore document</td><td>1 MiB</td></tr>
             <tr><td>MongoDB document (BSON)</td><td>16 MB</td></tr>
-            <tr><td>Browser <code>localStorage</code></td><td>About 5 MB per site</td></tr>
+            <tr><td>Browser <code>localStorage</code></td><td>5,242,880 characters per site (tested, see below)</td></tr>
           </tbody>
         </table>
         <p>
           Limits change and can often be raised in settings, so check your provider&apos;s current documentation
           for anything close to the edge. When a request is too big you usually get HTTP <code>413 Payload Too
           Large</code>. Use the <a href="/json-minifier">JSON Minifier</a> to make your JSON smaller.
+        </p>
+
+        <h2 id="limits-tested">What Happens When JSON Is Too Big (Tested)</h2>
+        <h3>Express: request entity too large</h3>
+        <p>
+          We posted JSON bodies of different sizes to an Express 5.3 server using <code>express.json()</code> with
+          no options:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Body size</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>102,400 bytes (exactly 100 KB)</td><td>200, parsed</td></tr>
+            <tr><td>102,401 bytes</td><td>413, <code>PayloadTooLargeError: request entity too large</code></td></tr>
+            <tr><td>1,048,576 bytes (1 MB)</td><td>413, same error</td></tr>
+          </tbody>
+        </table>
+        <p>
+          One byte over 100 KB is enough. The error object also carries <code>type: &apos;entity.too.large&apos;</code>,{' '}
+          <code>limit: 102400</code> and the real <code>length</code>, which helps in logs. To accept bigger
+          bodies, raise the limit, and raise it in any proxy in front of the app (such as Nginx) too:
+        </p>
+        <Code label="Express">{`app.use(express.json({ limit: '1mb' }))`}</Code>
+
+        <h3>localStorage: QuotaExceededError</h3>
+        <p>
+          We filled <code>localStorage</code> in Chromium 161, Firefox 162 and WebKit 27.2 (the engine of Safari)
+          until it threw. All three allow <strong>5,242,880 characters per site</strong> (5 &times; 1024 &times;
+          1024), counting every key and value together. They differ in what counts as one character:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Text stored</th><th>Chrome and Firefox</th><th>Safari (WebKit)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>English letters, digits, <code>ë</code></td><td>5,242,879 fit</td><td>5,242,879 fit</td></tr>
+            <tr><td>Urdu letters like <code>ا</code></td><td>5,242,870 fit</td><td>2,621,435 fit (half)</td></tr>
+            <tr><td>Emoji like 😀</td><td>2,621,439 fit</td><td>1,310,719 fit</td></tr>
+          </tbody>
+        </table>
+        <p>
+          (The Urdu row used a 10-letter key, so 10 fewer letters fit: the key counts too.) So JSON with
+          Urdu, Arabic or Chinese text gets only half the room in Safari. The error message differs by browser:
+        </p>
+        <ul>
+          <li><strong>Chrome:</strong> <code>QuotaExceededError: Failed to execute &apos;setItem&apos; on &apos;Storage&apos;: Setting the value of &apos;k&apos; exceeded the quota.</code></li>
+          <li><strong>Firefox and Safari:</strong> <code>QuotaExceededError: The quota has been exceeded.</code></li>
+        </ul>
+        <p>Catch it by its name, which is the same everywhere:</p>
+        <Code label="JavaScript">{`try {
+  localStorage.setItem('cart', JSON.stringify(cart))
+} catch (e) {
+  if (e.name === 'QuotaExceededError') {
+    // too big: store less, or use IndexedDB for large data
+  } else {
+    throw e
+  }
+}`}</Code>
+        <p>
+          Reading a missing key returns <code>null</code>, and <code>JSON.parse(null)</code> gives{' '}
+          <code>null</code> without an error, so check for it before you use the data. For more parse errors, see{' '}
+          <a href="/common-json-errors">common JSON errors</a>.
         </p>
 
         <h2>How Much Minifying and Gzip Save: an Example</h2>

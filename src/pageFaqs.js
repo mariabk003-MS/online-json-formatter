@@ -277,6 +277,8 @@ export const FAQS = {
     ["What is the maximum size of a JSON file?", "The JSON format has no size limit. Limits come from the tools around it: for example Express accepts 100 KB request bodies by default, AWS Lambda 6 MB per synchronous request, DynamoDB 400 KB per item and MongoDB 16 MB per document."],
     ["How do I get the size of JSON in JavaScript?", "Count bytes, not characters: new TextEncoder().encode(JSON.stringify(data)).length in the browser, or Buffer.byteLength(text, 'utf8') in Node.js. string.length counts UTF-16 code units, which is wrong for emoji and many non-English letters."],
     ["Is my JSON uploaded?", "No. Everything is measured in your browser."],
+    ["What is the localStorage limit for JSON?","5,242,880 characters per site in Chrome, Firefox and Safari, counting every key and value together (we tested all three). For plain English JSON that is about 5 MB. Safari counts letters outside Latin-1, such as Urdu, Arabic or Chinese, as 2 and emoji as 4, so non-English JSON fits about half as much there. Going over throws QuotaExceededError."],
+    ["How do I fix 'PayloadTooLargeError: request entity too large' in Express?","express.json() accepts at most 100 KB by default (102,400 bytes in our test; 102,401 bytes already gives 413). Raise it with app.use(express.json({ limit: '1mb' })), and raise the limit of any proxy in front, such as Nginx client_max_body_size, too."],
   ],
   'json-in-python': [
     ["What is the difference between json.load and json.loads?", "json.load reads JSON from a file object, json.loads reads JSON from a string. The same goes for json.dump (to a file) and json.dumps (to a string)."],
