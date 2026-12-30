@@ -340,6 +340,7 @@ export const FAQS = {
     ["Why use JSON Lines instead of a JSON array?", "Each line can be read, written and processed on its own. That makes JSON Lines great for logs, big data exports and streaming, because you never need the whole file in memory."],
     ["Can a JSON Lines file have pretty printed JSON?", "No. Every record must be on a single line."],
     ["How do I convert JSON Lines to a JSON array?", "Read the file line by line, parse each non-empty line with JSON.parse or json.loads, and collect the results in a list."],
+    ["What does 'Extra data: line 2 column 1' mean when reading a .jsonl file?","You read a JSON Lines file as one JSON document, for example with json.load(f). Python parses the first line, then finds more data on line 2. Read the file line by line and call json.loads on each non-empty line, or use pandas.read_json(path, lines=True). In JavaScript the same mistake gives 'Unexpected non-whitespace character after JSON at position ... (line 2 column 1)'."],
   ],
   'curl-post-json': [
     ["How do I send JSON with curl?", "Use -d with the JSON and add the header -H \"Content-Type: application/json\", for example: curl -H \"Content-Type: application/json\" -d '{\"name\":\"Emily\"}' https://api.example.com/users. With curl 7.82 or newer, curl --json '{\"name\":\"Emily\"}' URL does the same."],

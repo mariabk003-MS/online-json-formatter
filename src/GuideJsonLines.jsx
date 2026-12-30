@@ -5,7 +5,7 @@ function GuideJsonLines() {
     <ArticlePage
       h1="JSON Lines (JSONL) and NDJSON Explained"
       intro="What JSON Lines is, why it is used for logs and big data, and how to read and write .jsonl files in Python and JavaScript."
-      updated="November 14, 2026"
+      updated="December 30, 2026"
       faqKey="json-lines"
       related={[
         ['/', 'JSON Formatter'],
@@ -92,6 +92,88 @@ with open("questions.jsonl", encoding="utf-8") as f:
         it lists every broken line with its real line number and the reason.
       </p>
 
+      <h2 id="errors">Common JSONL Errors (Tested)</h2>
+      <p>
+        We made a small two-record file and broke it in the usual ways, then read it with Python 3.14
+        (<code>json.loads</code> on each line), Node.js 24 (<code>JSON.parse</code> on each line) and pandas 3.1
+        (<code>read_json(path, lines=True)</code>):
+      </p>
+      <table>
+        <thead>
+          <tr><th>Mistake</th><th>Python</th><th>Node.js</th><th>pandas, lines=True</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Whole file read as one JSON (<code>json.load(f)</code>, <code>JSON.parse(text)</code>)</td>
+            <td><code>Extra data: line 2 column 1 (char 27)</code></td>
+            <td><code>Unexpected non-whitespace character after JSON at position 27 (line 2 column 1)</code></td>
+            <td>works</td>
+          </tr>
+          <tr>
+            <td>Empty last line, not skipped</td>
+            <td><code>Expecting value: line 2 column 1 (char 1)</code></td>
+            <td><code>Unexpected end of JSON input</code></td>
+            <td>works</td>
+          </tr>
+          <tr>
+            <td>Pretty-printed record over several lines</td>
+            <td><code>Expecting property name enclosed in double quotes: line 2 column 1 (char 2)</code></td>
+            <td><code>Expected property name or &apos;{'}'}&apos; in JSON at position 1 (line 1 column 2)</code></td>
+            <td><code>Expected object or value at position 1</code></td>
+          </tr>
+          <tr>
+            <td>Comma at the end of each line</td>
+            <td><code>Extra data: line 1 column 27 (char 26)</code></td>
+            <td><code>Unexpected non-whitespace character after JSON at position 26 (line 1 column 27)</code></td>
+            <td>not tested</td>
+          </tr>
+          <tr>
+            <td>UTF-8 BOM at the start (common from Windows tools)</td>
+            <td><code>Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)</code></td>
+            <td><code>Unexpected token &apos;&apos;</code> with an invisible character</td>
+            <td><code>Expected object or value at position 0</code></td>
+          </tr>
+          <tr>
+            <td>Windows line endings (<code>\r\n</code>)</td>
+            <td>works</td>
+            <td>works</td>
+            <td>works</td>
+          </tr>
+          <tr>
+            <td>A normal JSON array saved as .jsonl</td>
+            <td>no error, but you get 1 record: the whole list</td>
+            <td>no error, 1 record</td>
+            <td>no error, 1 row</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Two things in this table catch people out:</p>
+      <ul>
+        <li>
+          <strong>&quot;Extra data&quot; does not mean your data is broken.</strong> It means the reader expected
+          one JSON value and found more. Read line by line instead.
+        </li>
+        <li>
+          <strong>The &quot;line 2&quot; in a per-line error is not line 2 of the file.</strong> The pretty-printed
+          row says &quot;line 2&quot; because Python counts inside the one line it was given, which ended with a
+          newline. Number the lines yourself, as in the script above.
+        </li>
+      </ul>
+      <p>The fixes:</p>
+      <Code label="Python">{`# BOM: open with utf-8-sig, which also reads files without a BOM
+with open("data.jsonl", encoding="utf-8-sig") as f:
+    rows = [json.loads(line) for line in f if line.strip()]`}</Code>
+      <Code label="JavaScript">{`const rows = text
+  .replace(/^\\uFEFF/, '')          // remove a BOM
+  .split('\\n')
+  .filter((line) => line.trim())    // skip empty lines
+  .map((line) => JSON.parse(line))`}</Code>
+      <p>
+        A pretty-printed file is not JSON Lines. Turn each record into one line first: in Python with{' '}
+        <code>json.dumps(record)</code>, or on the command line with <code>jq -c &apos;.[]&apos; data.json &gt; data.jsonl</code>{' '}
+        when the file holds an array. Then check the result in the <a href="/jsonl-validator">JSONL Validator</a>.
+      </p>
+
       <h2>Read JSONL in JavaScript</h2>
       <Code label="JavaScript">{`const text = await (await fetch('/users.jsonl')).text()
 
@@ -114,7 +196,7 @@ df = pd.read_json("events.jsonl", lines=True)
 df.to_csv("events.csv", index=False)`}</Code>
       <p>
         <code>lines=True</code> tells pandas to read one JSON object per line.
-        Without it, pandas reports &quot;Trailing data&quot;. More examples are in
+        Without it, pandas reports &quot;Trailing data at position 26&quot; (pandas 3.1, our test file). More examples are in
         <a href="/json-to-csv-python"> How to Convert JSON to CSV in Python</a>.
       </p>
     </ArticlePage>

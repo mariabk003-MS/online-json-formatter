@@ -37,7 +37,7 @@
       "description": "What JSON Lines (JSONL) and NDJSON are, why they are used for logs and big data, and how to read and write .jsonl files in Python and JavaScript.",
       "url": "https://onlinejsonhub.com/json-lines",
       "datePublished": "2026-11-08",
-      "dateModified": "2026-11-14",
+      "dateModified": "2026-12-30",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -83,6 +83,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Read the file line by line, parse each non-empty line with JSON.parse or json.loads, and collect the results in a list."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does 'Extra data: line 2 column 1' mean when reading a .jsonl file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You read a JSON Lines file as one JSON document, for example with json.load(f). Python parses the first line, then finds more data on line 2. Read the file line by line and call json.loads on each non-empty line, or use pandas.read_json(path, lines=True). In JavaScript the same mistake gives 'Unexpected non-whitespace character after JSON at position ... (line 2 column 1)'."
           }
         }
       ]
