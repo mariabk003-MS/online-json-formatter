@@ -450,6 +450,8 @@ export const FAQS = {
     ["What are HTTP status codes?", "Three-digit numbers a server sends with every response to say how the request went: 2xx success, 3xx redirect, 4xx client error and 5xx server error."],
     ["Can I use this list in my project?", "Yes. Copy or download the JSON and use it freely, for example to show friendly error messages in an app."],
     ["What is the difference between 401 and 403?", "401 Unauthorized means you are not logged in or your credentials are wrong. 403 Forbidden means you are logged in but not allowed to access the resource."],
+    ["Does fetch throw an error on 404 or 500?","No. fetch only rejects when the request cannot be made at all, such as a network error. A 404 or 500 response resolves normally with response.ok set to false, so check response.ok or response.status yourself. We tested this in Chrome, Firefox and Safari."],
+    ["Why does response.json() fail on a 204 response?","204 No Content has an empty body, and parsing an empty string is not valid JSON. Chrome says 'Unexpected end of JSON input', Firefox 'JSON.parse: unexpected end of data at line 1 column 1 of the JSON data' and Safari 'The string did not match the expected pattern.' Check for 204 before calling response.json(). Express even drops the body when you call res.status(204).json(...)."],
   ],
   'programming-languages-json': [
     ["What is in this programming languages list?", "Popular languages with the year they first appeared, who created them, whether their typing is static or dynamic, and their usual file extensions."],

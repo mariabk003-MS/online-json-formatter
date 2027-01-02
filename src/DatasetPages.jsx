@@ -103,6 +103,7 @@ export function HttpStatusCodesPage() {
       intro={`All ${HTTP_STATUS_CODES.length} standard HTTP status codes with their names, categories and plain-English meanings, as free JSON to copy or download.`}
       data={HTTP_STATUS_CODES}
       fileName="http-status-codes.json"
+      updated="January 2, 2027"
       license
       faqKey="http-status-codes-json"
       related={[
@@ -120,6 +121,55 @@ export function HttpStatusCodesPage() {
         <li><strong>4xx Client Error</strong>: something is wrong with the request.</li>
         <li><strong>5xx Server Error</strong>: the server failed to handle a valid request.</li>
       </ul>
+
+      <h2 id="fetch-tested">What fetch Does With Each Status (Tested)</h2>
+      <p>
+        We pointed <code>fetch</code> at a small test server in Chromium 161, Firefox 162 and WebKit 27.2 (the
+        engine of Safari). All three behaved the same, except for the error messages:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Response</th><th>What fetch did</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>404 or 500 with a JSON body</td><td>Did not throw. <code>response.ok</code> was <code>false</code>, and <code>response.json()</code> read the body fine.</td></tr>
+          <tr><td>204 No Content</td><td><code>response.ok</code> was <code>true</code>, but <code>response.json()</code> threw, because the body is empty.</td></tr>
+          <tr><td>500 with an HTML error page</td><td><code>response.json()</code> threw, because the body is HTML.</td></tr>
+          <tr><td>POST, then 301, 302 or 303</td><td>Followed the redirect as a <strong>GET</strong> and dropped the body.</td></tr>
+          <tr><td>POST, then 307 or 308</td><td>Followed the redirect as a <strong>POST</strong> and sent the body again.</td></tr>
+        </tbody>
+      </table>
+      <p>The errors from <code>response.json()</code> differ by browser:</p>
+      <table>
+        <thead>
+          <tr><th>Browser</th><th>204 (empty body)</th><th>500 (HTML body)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Chrome</td><td><code>Unexpected end of JSON input</code></td><td><code>Unexpected token &apos;&lt;&apos;, &quot;&lt;!DOCTYPE &quot;... is not valid JSON</code></td></tr>
+          <tr><td>Firefox</td><td><code>JSON.parse: unexpected end of data at line 1 column 1 of the JSON data</code></td><td><code>JSON.parse: unexpected character at line 1 column 1 of the JSON data</code></td></tr>
+          <tr><td>Safari</td><td colSpan={2}><code>The string did not match the expected pattern.</code> (the same message for both)</td></tr>
+        </tbody>
+      </table>
+      <p>
+        On the server side, Express removes the body for you: <code>res.status(204).json({'{'} deleted: true {'}'})</code>{' '}
+        sent an empty body with no Content-Type in our test (Express 5.3). So a client that always calls{' '}
+        <code>response.json()</code> breaks on every 204. A safe helper:
+      </p>
+      <pre className="result-output">{`async function getJson(url, options) {
+  const response = await fetch(url, options)
+  if (!response.ok) {
+    throw new Error(\`HTTP \${response.status}\`)
+  }
+  if (response.status === 204) return null
+  return response.json()
+}`}</pre>
+      <p>
+        If you moved an API and clients send POST requests to the old address, redirect with 307 or 308, not
+        301 or 302, or the POST becomes a GET without its body. More on the JSON errors in{' '}
+        <a href="/unexpected-end-of-json-input">Unexpected end of JSON input</a> and{' '}
+        <a href="/unexpected-token-in-json">Unexpected token in JSON</a>.
+      </p>
+
       {groups.map((group) => (
         <div key={group}>
           <h3>{group}</h3>
